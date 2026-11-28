@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "Admin Panel",
-    "subtitle": "Property Management Panel"
+    "subtitle": "Management Panel"
   },
   "auth": {
     "login": "Sign In",
