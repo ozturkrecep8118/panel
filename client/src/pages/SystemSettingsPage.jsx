@@ -147,7 +147,7 @@ const SystemSettingsPage = () => {
             <span>{label}</span>
             <button
                 type="button"
-                className={`toggle-switch ${form[field]   'on' : ''}`}
+                className={`toggle-switch ${form[field] ? 'on' : ''}`}
                 onClick={() => toggleField(field)}
                 disabled={disabled}
                 aria-label={label}
