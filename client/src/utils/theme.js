@@ -9,7 +9,7 @@ export const isValidHex = (value) => /^#(:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA
 const clampChannel = (value) => Math.max(0, Math.min(255, value));
 
 export const normalizeHexColor = (value, fallback = '') => {
-    let color = String(value  '').trim();
+    let color = String(value ?? '').trim();
     if (!color) return fallback;
     if (!color.startsWith('#')) {
         if (/^[0-9a-fA-F]+$/.test(color)) color = `#${color}`;
