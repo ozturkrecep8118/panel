@@ -608,7 +608,7 @@ const PagesPage = () => {
                                     </label>
                                     {parentPage && <span className="pm-pill"><CornerDownRight size={12} /> {t('pages.pagesModule.under')} <strong>{parentPage.title || parentPage.slug}</strong></span>}
                                     {childCount > 0 && <span className="pm-pill info"><Folder size={12} /> {childCount} {t('pages.pagesModule.subPages')}</span>}
-                                    <span className={`pm-pill ${form.status ? 'ok' : 'muted'}`}>{form.status  t('pages.pagesModule.published') : t('pages.pagesModule.draft')}</span>
+                                    <span className={`pm-pill ${form.status ? 'ok' : 'muted'}`}>{form.status ? t('pages.pagesModule.published') : t('pages.pagesModule.draft')}</span>
                                 </div>
                             </div>
 

@@ -212,7 +212,7 @@ const MainLayout = () => {
         <div className={`app-shell sidebar-mode-${sidebarMode}${sidebarFixed ? ' sidebar-fixed' : ''}${rightPanelOpen ? ' right-panel-open' : ''}`}>
             <aside className="sidebar">
                 <NavLink to="/admin/dashboard" className="brand-box" style={{ textDecoration: 'none', cursor: 'pointer' }}>
-                    <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Salify PMS" className="brand-logo" />
+                    <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Admin Panel" className="brand-logo" />
                     <div className="brand-text">
                         <div className="brand-name">{t('brand.name')}</div>
                         <div className="brand-subtitle">{t('brand.subtitle')}</div>

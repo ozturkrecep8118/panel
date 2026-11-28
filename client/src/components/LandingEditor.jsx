@@ -46,7 +46,7 @@ const FEATURE_ICONS = [
 ];
 
 const fallbackLanding = {
-    brand: { name: 'Salify', suffix: 'PMS', tagline: 'Emlak Yönetim Yazılımı' },
+    brand: { name: 'Admin', suffix: 'Panel', tagline: 'Y?netim Paneli' },
     hero: {
         badge: '',
         title: '',
@@ -373,7 +373,7 @@ const LandingEditor = () => {
             {activeTab === 'stats' && (
                 <div className="card website-section">
                     <div className="website-section-head">
-                        <h3 className="settings-subheading">Rakamlarla Salify</h3>
+                        <h3 className="settings-subheading">Rakamlarla Panel</h3>
                         <button type="button" className="btn btn-ghost btn-sm" onClick={() => addArrayItem('stats', { value: 0, suffix: '+', label: 'Yeni', decimals: 0 })}>+ Ekle</button>
                     </div>
                     <p className="field-hint">Animasyonlu sayaçlar için değer, sonek ve etiket girin.</p>

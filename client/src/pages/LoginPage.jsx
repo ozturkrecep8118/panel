@@ -50,7 +50,7 @@ const LoginPage = () => {
         <div className="page auth-page">
             <div className="card form-box">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-                    <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Salify PMS" style={{ width: 56, height: 56, objectFit: 'contain' }} />
+                    <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Admin Panel" style={{ width: 56, height: 56, objectFit: 'contain' }} />
                     <select
                         value={i18n.language || 'tr'}
                         onChange={(e) => handleLanguageChange(e.target.value)}

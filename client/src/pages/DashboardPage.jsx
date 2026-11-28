@@ -44,7 +44,7 @@ const DashboardPage = () => {
     const [recentMessages, setRecentMessages] = useState([]);
     const [pageStats, setPageStats] = useState(null);
     const [settings, setSettings] = useState({
-        site_title: 'Salify PMS',
+        site_title: 'Admin Panel',
         site_description: 'Kurumsal Yönetim Sistemi',
         site_slogan: 'Modern ve güvenli operasyon yönetimi'
     });
@@ -80,7 +80,7 @@ const DashboardPage = () => {
                 setMessagesByType(dashboardData.messagesByType || []);
                 setRecentMessages(dashboardData.recentMessages || []);
                 setSettings({
-                    site_title: map.site_title || 'Salify PMS',
+                    site_title: map.site_title || 'Admin Panel',
                     site_description: map.site_description || 'Kurumsal Yönetim Sistemi',
                     site_slogan: map.site_slogan || 'Modern ve güvenli operasyon yönetimi'
                 });
