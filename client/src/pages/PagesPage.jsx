@@ -755,7 +755,7 @@ const PagesPage = () => {
                                                     <input ref={iconInputRef} type="file" accept="image/*,.svg" style={{ display: 'none' }} onChange={(e) => uploadIcon(e.target.files?.[0])} />
                                                     <div className="pm-icon-image-row">
                                                         {form.icon_image ? <img src={toAssetUrl(form.icon_image)} alt="" className="pm-icon-preview" /> : <span className="pm-icon-preview empty"><ImageIcon size={16} /></span>}
-                                                        <button type="button" className="btn btn-ghost btn-sm" onClick={() => iconInputRef.current.click()} disabled={iconUploading}><Upload size={14} /> {iconUploading ? '...' : (form.icon_image  t('pages.pagesModule.iconImageChange') : t('pages.pagesModule.iconImageUpload'))}</button>
+                                                        <button type="button" className="btn btn-ghost btn-sm" onClick={() => iconInputRef.current.click()} disabled={iconUploading}><Upload size={14} /> {iconUploading ? '...' : (form.icon_image ? t('pages.pagesModule.iconImageChange') : t('pages.pagesModule.iconImageUpload'))}</button>
                                                         {form.icon_image && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setForm((f) => ({ ...f, icon_image: '' }))}><X size={14} /></button>}
                                                     </div>
                                                     <input className="pm-cover-url" value={form.icon_image} onChange={(e) => setForm((f) => ({ ...f, icon_image: e.target.value }))} placeholder={t('pages.pagesModule.coverUrl')} />
