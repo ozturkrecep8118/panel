@@ -516,7 +516,7 @@ const readCookie = (key) => {
     const gtPageLang = String(data.pageLanguage || '').toLowerCase() || (languages.find((l) => l.isMain).code || 'tr').toLowerCase();
     const gtPreviewLangs = (gtSelected.length ? gtSelected : siteLangs.map((l) => String(l.code).toLowerCase()))
         .map((code) => siteLangs.find((l) => String(l.code).toLowerCase() === code) || { code, name: code.toUpperCase() })
-        .sort((a, b) => (String(a.code).toLowerCase() === gtPageLang  -1 : String(b.code).toLowerCase() === gtPageLang ? 1 : 0));
+        .sort((a, b) => (String(a.code).toLowerCase() === gtPageLang ? -1 : String(b.code).toLowerCase() === gtPageLang ? 1 : 0));
 
     return (
         <div className="page cm-page">

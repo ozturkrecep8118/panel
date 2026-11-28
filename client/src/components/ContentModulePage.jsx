@@ -501,7 +501,7 @@ const ContentModulePage = ({ module }) => {
             case 'file':
                 return (
                     <FileInput
-                        value={base && typeof base === 'object'  base : null}
+                        value={base && typeof base === 'object' ? base : null}
                         onChange={(val) => writeField(field, val)}
                         accept={field.accept || '*'}
                         maxSizeMB={field.maxSizeMB}
@@ -578,7 +578,7 @@ const ContentModulePage = ({ module }) => {
     const validateForm = () => {
         const errors = {};
         (config.fields || []).forEach((field) => {
-            const value = field.type === 'image'  drawer.form.image : (field.trans ? drawer.form.translations.[mainLang].[field.key] : drawer.form.extra?.[field.key]);
+            const value = field.type === 'image' ? drawer.form.image : (field.trans ? drawer.form?.translations?.[mainLang]?.[field.key] : drawer.form?.extra?.[field.key]);
             const error = validateField(field, value, t);
             if (error) errors[field.key] = error;
         });
