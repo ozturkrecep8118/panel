@@ -631,7 +631,7 @@ const PagesPage = () => {
                                         </label>
                                         <label className="pm-field">
                                             <span>{t('pages.pagesModule.sortOrder')}</span>
-                                            <input type="number" value={form.sort_order  0} onChange={(e) => setForm((f) => ({ ...f, sort_order: Number(e.target.value) || 0 }))} />
+                                            <input type="number" value={form.sort_order ?? 0} onChange={(e) => setForm((f) => ({ ...f, sort_order: Number(e.target.value) || 0 }))} />
                                         </label>
                                     </div>
 
@@ -671,7 +671,7 @@ const PagesPage = () => {
                                     <div className="pm-field">
                                         <span>{t('pages.pagesModule.coverImage')}</span>
                                         <input ref={coverInputRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={(e) => uploadCover(e.target.files?.[0])} />
-                                        {form.cover_image  (
+                                        {form.cover_image ? (
                                             <div className="pm-cover-compact has-image">
                                                 <img src={toAssetUrl(form.cover_image)} alt="" className="pm-cover-compact-thumb" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                                                 <div className="pm-cover-compact-body">
