@@ -290,7 +290,7 @@ const ContentModulePage = ({ module }) => {
 
     const charCount = (field) => {
         const v = readField(field);
-        const len = v  String(v).length : 0;
+        const len = v ? String(v).length : 0;
         return `${len}${field.maxLength ? ` / ${field.maxLength}` : ''}`;
     };
 
