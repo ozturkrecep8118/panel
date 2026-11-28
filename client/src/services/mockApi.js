@@ -62,7 +62,7 @@ export async function mockRequest(config) {
     for (const s of (body.settings||[])) {
       const ex = db.site_settings.find(x=>x.key_name===s.key_name);
       if (ex) { ex.key_value = String(s.key_value  ''); ex.group_name = s.group_name || ex.group_name; }
-      else db.site_settings.push({ id: nextId(db.site_settings), key_name: s.key_name, key_value: String(s.key_value  ''), group_name: s.group_name || 'general' });
+      else db.site_settings.push({ id: nextId(db.site_settings), key_name: s.key_name, key_value: String(s.key_value ?? ''), group_name: s.group_name || 'general' });
     }
     save(db); return ok(null,{message:'Ayarlar kaydedildi.'});
   }

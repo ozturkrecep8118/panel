@@ -338,7 +338,7 @@ const readCookie = (key) => {
                         value={Array.isArray(base)  base : []}
                         onChange={(val) => set(f.key, val)}
                         options={f.options || []}
-                        placeholder={f.placeholder  t(`pages.${f.placeholder}`) : undefined}
+                        placeholder={f.placeholder ? t(`pages.${f.placeholder}`) : undefined}
                     />
                 );
             case 'file':
@@ -382,7 +382,7 @@ const readCookie = (key) => {
                             type="text"
                             inputMode="numeric"
                             value={base  ''}
-                            placeholder={f.placeholder  t(`pages.${f.placeholder}`) : ''}
+                            placeholder={f.placeholder ? t(`pages.${f.placeholder}`) : ''}
                             onChange={(e) => {
                                 const v = e.target.value.replace(/[^\d.,]/g, '');
                                 set(f.key, v);
@@ -502,7 +502,7 @@ const readCookie = (key) => {
                     <input
                         type="text"
                         value={base || ''}
-                        placeholder={f.placeholder  t(`pages.${f.placeholder}`) : ''}
+                        placeholder={f.placeholder ? t(`pages.${f.placeholder}`) : ''}
                         onChange={(e) => setMain(f, e.target.value)}
                     />
                 );
@@ -537,7 +537,7 @@ const readCookie = (key) => {
                     <div className="cm-simple-panel">
                         <div className="cm-simple-status">
                             <span className={`cm-big-badge${data.active ? ' on' : ''}`}>
-                                {data.active  t('common.active') : t('common.inactive')}
+                                {data.active ? t('common.active') : t('common.inactive')}
                             </span>
                             <label className={`cm-hero-switch${data.active ? ' on' : ''}`}>
                                 <input type="checkbox" checked={Boolean(data.active)} onChange={(e) => set('active', e.target.checked)} />

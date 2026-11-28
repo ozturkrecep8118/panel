@@ -368,8 +368,8 @@ const ContentModulePage = ({ module }) => {
                         <input
                             type="text"
                             inputMode="numeric"
-                            value={base  ''}
-                            placeholder={field.placeholder  t(`pages.${field.placeholder}`) : ''}
+                            value={base ?? ''}
+                            placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : ''}
                             onChange={(e) => {
                                 const v = e.target.value.replace(/[^\d.,]/g, '');
                                 writeField(field, v);
@@ -457,7 +457,7 @@ const ContentModulePage = ({ module }) => {
                 return (
                     <div className="cm-select-wrap">
                         <select value={base || ''} onChange={(e) => writeField(field, e.target.value)}>
-                            <option value="">{field.emptyLabel  t(`pages.${field.emptyLabel}`) : t('pages.cmSelectPlaceholder')}</option>
+                            <option value="">{field.emptyLabel ? t(`pages.${field.emptyLabel}`) : t('pages.cmSelectPlaceholder')}</option>
                             {(field.options || []).map((opt) => (
                                 <option key={opt.value} value={opt.value}>{t(`pages.${opt.label}`)}</option>
                             ))}
@@ -495,7 +495,7 @@ const ContentModulePage = ({ module }) => {
                         value={Array.isArray(base)  base : []}
                         onChange={(val) => writeField(field, val)}
                         options={field.options || []}
-                        placeholder={field.placeholder  t(`pages.${field.placeholder}`) : undefined}
+                        placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : undefined}
                     />
                 );
             case 'file':
@@ -542,7 +542,7 @@ const ContentModulePage = ({ module }) => {
                         <input
                             type="text"
                             value={base || ''}
-                            placeholder={field.placeholder  t(`pages.${field.placeholder}`) : t('pages.cmColorPh')}
+                            placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : t('pages.cmColorPh')}
                             onChange={(e) => writeField(field, e.target.value)}
                             className="cm-color-text"
                         />
@@ -967,7 +967,7 @@ const ContentModulePage = ({ module }) => {
         const f = (config.fields || []).find((x) => x.key === key);
         if (!f || f.type !== 'select') return '';
         const opt = (f.options || []).find((o) => o.value === item.extra.[key]);
-        return opt  t(`pages.${opt.label}`) : item.extra.[key] || '';
+        return opt ? t(`pages.${opt.label}`) : (item.extra?.[key] || '');
     };
 
     return (
