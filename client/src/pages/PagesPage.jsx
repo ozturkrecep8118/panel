@@ -617,7 +617,7 @@ const PagesPage = () => {
                                     <h3 className="pm-section-title"><FileText size={15} /> {t('pages.pagesModule.sectionContent')}</h3>
                                     <label className="pm-field">
                                         <span>{t('pages.pagesModule.titleLabel')}</span>
-                                        <input value={form.title} onChange={(e) => { const title = e.target.value; setForm((f) => ({ ...f, title, slug: f.id || f.slug  f.slug : slugify(title) })); }} placeholder={t('pages.pagesModule.titleLabel')} />
+                                        <input value={form.title} onChange={(e) => { const title = e.target.value; setForm((f) => ({ ...f, title, slug: f.id || f.slug ? f.slug : slugify(title) })); }} placeholder={t('pages.pagesModule.titleLabel')} />
                                     </label>
                                     <TranslationInputs getValue={(c) => getTr(c, 'title')} onChange={(c, v) => setTr(c, 'title', v)} />
 
