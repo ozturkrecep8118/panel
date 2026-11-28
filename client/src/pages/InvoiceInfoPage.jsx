@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
 import FloatingSaveBar from '../components/FloatingSaveBar';
@@ -15,20 +15,20 @@ const defaultInvoice = {
 };
 
 const fieldLabels = {
-    commercial_title: 'Ticari Ünvan',
-    short_title: 'Bilinen Kısa Ünvan',
+    commercial_title: 'Ticari Ãœnvan',
+    short_title: 'Bilinen KÄ±sa Ãœnvan',
     tax_office: 'Vergi Dairesi',
-    tax_number: 'Vergi Numarası',
-    trade_registry_no: 'Ticaret Sicil Numarası',
-    mersis_no: 'Mersis Numarası'
+    tax_number: 'Vergi NumarasÄ±',
+    trade_registry_no: 'Ticaret Sicil NumarasÄ±',
+    mersis_no: 'Mersis NumarasÄ±'
 };
 
 const identityFields = ['commercial_title', 'short_title', 'tax_office', 'tax_number', 'trade_registry_no', 'mersis_no'];
 
 const fieldPlaceholders = {
-    commercial_title: 'ÖZTÜRK TİCARET ANONİM ŞİRKETİ',
-    short_title: 'Öztürk A.Ş.',
-    tax_office: 'Kadıköy',
+    commercial_title: 'Ã–ZTÃœRK TÄ°CARET ANONÄ°M ÅÄ°RKETÄ°',
+    short_title: 'Ã–ztÃ¼rk A.Å.',
+    tax_office: 'KadÄ±kÃ¶y',
     tax_number: '1234567890',
     trade_registry_no: '123456-0',
     mersis_no: '0123456789000001'
@@ -133,7 +133,7 @@ const InvoiceInfoPage = () => {
     };
 
     if (loading) {
-        return <div className="page"><div className="card"><p>Yükleniyor...</p></div></div>;
+        return <div className="page"><div className="card"><p>YÃ¼kleniyor...</p></div></div>;
     }
 
     return (
@@ -156,12 +156,12 @@ const InvoiceInfoPage = () => {
                         ))}
 
                         <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
-                            <span className="toggle-label">E-Fatura Kayıtlı</span>
+                            <span className="toggle-label">E-Fatura KayÄ±tlÄ±</span>
                             <button
                                 type="button"
                                 className={`toggle-switch ${form.e_invoice_registered ? 'on' : ''}`}
                                 onClick={() => setForm((prev) => ({ ...prev, e_invoice_registered: !prev.e_invoice_registered }))}
-                                aria-label="E-fatura kayıt durumunu değiştir"
+                                aria-label="E-fatura kayÄ±t durumunu deÄŸiÅŸtir"
                             >
                                 <span className="toggle-thumb" />
                             </button>
@@ -176,9 +176,9 @@ const InvoiceInfoPage = () => {
                         </div>
                         <div className="image-preview" style={{ minHeight: 120 }}>
                             {siteLogos.logo_light ? (
-                                <img src={siteLogos.logo_light} alt="Site logosu (açık zemin)" />
+                                <img src={siteLogos.logo_light} alt="Site logosu (aÃ§Ä±k zemin)" />
                             ) : (
-                                <span>Önizleme yok</span>
+                                <span>Ã–nizleme yok</span>
                             )}
                         </div>
                         {siteLogos.logo_dark && (
@@ -186,8 +186,8 @@ const InvoiceInfoPage = () => {
                                 <img src={siteLogos.logo_dark} alt="Site logosu (koyu zemin)" />
                             </div>
                         )}
-                        <p className="invoice-logo-note">Logo Site Ayarları'nda yönetilir.</p>
-                        <Link to="/admin/settings" className="btn btn-secondary invoice-logo-link">Site Ayarları'na Git</Link>
+                        <p className="invoice-logo-note">Logo Site AyarlarÄ±'nda yÃ¶netilir.</p>
+                        <Link to="/admin/settings" className="btn btn-secondary invoice-logo-link">Site AyarlarÄ±'na Git</Link>
                     </div>
                 </aside>
             </div>
@@ -202,3 +202,4 @@ const InvoiceInfoPage = () => {
 };
 
 export default InvoiceInfoPage;
+

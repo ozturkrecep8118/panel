@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { Trash2, Pencil, GripVertical, Recycle, Copy } from 'lucide-react';
 import api from '../services/api';
 import EmptyState from '../components/EmptyState';
@@ -23,7 +23,7 @@ const initialAccount = {
 const currencyOptions = ['TRY', 'USD', 'EUR', 'GBP'];
 
 const sortedAccounts = (list) => [...list].sort((a, b) => {
-    const statusDiff = Number(b.status ?? 1) - Number(a.status ?? 1);
+    const statusDiff = Number(b.status ? 1 : 0) - Number(a.status ? 1 : 0);
     if (statusDiff !== 0) return statusDiff;
     const orderDiff = (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
     if (orderDiff !== 0) return orderDiff;
@@ -32,7 +32,7 @@ const sortedAccounts = (list) => [...list].sort((a, b) => {
 
 const bankOptions = [
     'Akbank',
-    'Albaraka Türk',
+    'Albaraka TÃ¼rk',
     'Alternatif Bank',
     'Burgan Bank',
     'DenizBank',
@@ -41,24 +41,24 @@ const bankOptions = [
     'Halkbank',
     'HSBC',
     'ICBC Turkey',
-    'İş Bankası',
+    'Ä°ÅŸ BankasÄ±',
     'ING Bank',
-    'Kuveyt Türk',
+    'Kuveyt TÃ¼rk',
     'Odeabank',
     'PTT',
     'QNB Finansbank',
     'TEB',
-    'Türkiye Finans',
-    'VakıfBank',
-    'Vakıf Katılım',
-    'Yapı Kredi',
-    'Ziraat Bankası',
-    'Ziraat Katılım'
+    'TÃ¼rkiye Finans',
+    'VakÄ±fBank',
+    'VakÄ±f KatÄ±lÄ±m',
+    'YapÄ± Kredi',
+    'Ziraat BankasÄ±',
+    'Ziraat KatÄ±lÄ±m'
 ];
 
 const BANK_META = {
     'Akbank': { domain: 'akbank.com', color: '#DA291C', accLen: 12 },
-    'Albaraka Türk': { domain: 'albaraka.com.tr', color: '#0E8F82', accLen: 14 },
+    'Albaraka TÃ¼rk': { domain: 'albaraka.com.tr', color: '#0E8F82', accLen: 14 },
     'Alternatif Bank': { domain: 'alternatifbank.com.tr', color: '#EE7623', accLen: 11 },
     'Burgan Bank': { domain: 'burganbank.com', color: '#003DA5', accLen: 12 },
     'DenizBank': { domain: 'denizbank.com', color: '#1B3D8F', accLen: 12 },
@@ -67,24 +67,24 @@ const BANK_META = {
     'Halkbank': { domain: 'halkbank.com.tr', color: '#00447C', accLen: 12 },
     'HSBC': { domain: 'hsbc.com.tr', color: '#DB0011', accLen: 12 },
     'ICBC Turkey': { domain: 'icbc.com.tr', color: '#C7000B', accLen: 12 },
-    'İş Bankası': { domain: 'isbank.com.tr', color: '#0B67B2', accLen: 15 },
+    'Ä°ÅŸ BankasÄ±': { domain: 'isbank.com.tr', color: '#0B67B2', accLen: 15 },
     'ING Bank': { domain: 'ing.com.tr', color: '#FF6200', accLen: 12 },
-    'Kuveyt Türk': { domain: 'kuveytturk.com.tr', color: '#009266', accLen: 14 },
+    'Kuveyt TÃ¼rk': { domain: 'kuveytturk.com.tr', color: '#009266', accLen: 14 },
     'Odeabank': { domain: 'odeabank.com.tr', color: '#8E24AA', accLen: 12 },
     'PTT': { domain: 'ptt.gov.tr', color: '#005BAC', accLen: 12 },
     'QNB Finansbank': { domain: 'qnbfinansbank.com', color: '#5F259F', accLen: 15 },
     'TEB': { domain: 'teb.com.tr', color: '#009DDC', accLen: 12 },
-    'Türkiye Finans': { domain: 'turkiyefinans.com.tr', color: '#00843D', accLen: 12 },
-    'VakıfBank': { domain: 'vakifbank.com.tr', color: '#123262', accLen: 15 },
-    'Vakıf Katılım': { domain: 'vakifkatilim.com.tr', color: '#00968F', accLen: 14 },
-    'Yapı Kredi': { domain: 'yapikredi.com.tr', color: '#0F4C9C', accLen: 16 },
-    'Ziraat Bankası': { domain: 'ziraatbank.com.tr', color: '#7A1F3D', accLen: 13 },
-    'Ziraat Katılım': { domain: 'ziraatkatilim.com.tr', color: '#00806B', accLen: 14 }
+    'TÃ¼rkiye Finans': { domain: 'turkiyefinans.com.tr', color: '#00843D', accLen: 12 },
+    'VakÄ±fBank': { domain: 'vakifbank.com.tr', color: '#123262', accLen: 15 },
+    'VakÄ±f KatÄ±lÄ±m': { domain: 'vakifkatilim.com.tr', color: '#00968F', accLen: 14 },
+    'YapÄ± Kredi': { domain: 'yapikredi.com.tr', color: '#0F4C9C', accLen: 16 },
+    'Ziraat BankasÄ±': { domain: 'ziraatbank.com.tr', color: '#7A1F3D', accLen: 13 },
+    'Ziraat KatÄ±lÄ±m': { domain: 'ziraatkatilim.com.tr', color: '#00806B', accLen: 14 }
 };
 
 const accLengthFor = (bankName) => BANK_META[bankName]?.accLen || 16;
 
-const maskPattern = (len) => ('•'.repeat(len)).replace(/(.{4})/g, '$1 ').trim();
+const maskPattern = (len) => ('â€¢'.repeat(len)).replace(/(.{4})/g, '$1 ').trim();
 
 const BankAccountsPage = () => {
     const [accounts, setAccounts] = useState([]);
@@ -165,7 +165,7 @@ const BankAccountsPage = () => {
             currency: account.currency || 'TRY',
             description: account.description || '',
             sort_order: Number(account.sort_order) || 0,
-            status: account.status ?? 1
+            status: account.status ? 1 : 0
         });
         setSavedForm({
             bank_name: account.bank_name || '',
@@ -177,17 +177,17 @@ const BankAccountsPage = () => {
             currency: account.currency || 'TRY',
             description: account.description || '',
             sort_order: Number(account.sort_order) || 0,
-            status: account.status ?? 1
+            status: account.status ? 1 : 0
         });
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     const handleDelete = async (id) => {
         const confirmed = await confirm({
-            title: 'Banka hesabını sil?',
-            message: 'Bu işlem geri alınamaz. Hesabı silmek istediğinize emin misiniz?',
+            title: 'Banka hesabÄ±nÄ± sil?',
+            message: 'Bu iÅŸlem geri alÄ±namaz. HesabÄ± silmek istediÄŸinize emin misiniz?',
             confirmText: 'Sil',
-            cancelText: 'İptal',
+            cancelText: 'Ä°ptal',
             variant: 'danger'
         });
 
@@ -239,10 +239,10 @@ const BankAccountsPage = () => {
 
     const handlePurge = async (account) => {
         const confirmed = await confirm({
-            title: 'Kalıcı olarak sil?',
-            message: `"${account.bank_name}" hesabı çöp kutusundan kalıcı olarak silinecek. Bu işlem geri alınamaz.`,
-            confirmText: 'Kalıcı Sil',
-            cancelText: 'İptal',
+            title: 'KalÄ±cÄ± olarak sil?',
+            message: `"${account.bank_name}" hesabÄ± Ã§Ã¶p kutusundan kalÄ±cÄ± olarak silinecek. Bu iÅŸlem geri alÄ±namaz.`,
+            confirmText: 'KalÄ±cÄ± Sil',
+            cancelText: 'Ä°ptal',
             variant: 'danger'
         });
 
@@ -260,7 +260,7 @@ const BankAccountsPage = () => {
     };
 
     const handleStatusToggle = async (account) => {
-        const nextStatus = Number(account.status ?? 1) === 1 ? 0 : 1;
+        const nextStatus = Number(account.status ? 1 : 0) === 1 ? 0 : 1;
 
         try {
             const token = localStorage.getItem('authToken');
@@ -342,7 +342,7 @@ const BankAccountsPage = () => {
     };
 
     if (loading) {
-        return <div className="page"><div className="card"><p>Yükleniyor...</p></div></div>;
+        return <div className="page"><div className="card"><p>YÃ¼kleniyor...</p></div></div>;
     }
 
     const previewBank = form.bank_name.trim();
@@ -365,20 +365,20 @@ const BankAccountsPage = () => {
     return (
         <div className="page">
             <div className="page-header-row">
-                <h2 className="page-title">Banka Hesap Numaraları</h2>
+                <h2 className="page-title">Banka Hesap NumaralarÄ±</h2>
             </div>
 
             <div className="branch-layout" style={{ marginBottom: 24 }}>
                 <div className="card branch-main-card">
-                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>{editingId ? 'Hesabı Düzenle' : 'Yeni Banka Hesabı'}</h3>
+                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>{editingId ? 'HesabÄ± DÃ¼zenle' : 'Yeni Banka HesabÄ±'}</h3>
                     <form
                         onSubmit={handleSubmit}
                         style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 16, width: '100%' }}
                     >
                     <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                        <span>Banka Adı *</span>
+                        <span>Banka AdÄ± *</span>
                         <select value={form.bank_name} onChange={(e) => setForm({ ...form, bank_name: e.target.value })} required>
-                            <option value="" disabled>Banka seçin</option>
+                            <option value="" disabled>Banka seÃ§in</option>
                             {bankOptions.map((bank) => (
                                 <option key={bank} value={bank}>{bank}</option>
                             ))}
@@ -388,15 +388,15 @@ const BankAccountsPage = () => {
                         </select>
                     </label>
                     <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                        <span>Şube</span>
-                        <input value={form.branch_name} onChange={(e) => setForm({ ...form, branch_name: e.target.value })} placeholder="Merkez Şubesi" />
+                        <span>Åube</span>
+                        <input value={form.branch_name} onChange={(e) => setForm({ ...form, branch_name: e.target.value })} placeholder="Merkez Åubesi" />
                     </label>
                     <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                         <span>Hesap Sahibi *</span>
                         <input value={form.account_holder} onChange={(e) => setForm({ ...form, account_holder: e.target.value })} required />
                     </label>
                     <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                        <span>Hesap Numarası *</span>
+                        <span>Hesap NumarasÄ± *</span>
                         <input
                             value={groupCode(form.account_number)}
                             onChange={(e) => setForm({ ...form, account_number: e.target.value.replace(/\s+/g, '').slice(0, currentAccLen) })}
@@ -405,7 +405,7 @@ const BankAccountsPage = () => {
                             required
                         />
                         {BANK_META[form.bank_name] && (
-                            <span className="field-hint">{form.bank_name} için {currentAccLen} hane</span>
+                            <span className="field-hint">{form.bank_name} iÃ§in {currentAccLen} hane</span>
                         )}
                     </label>
                     <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -421,7 +421,7 @@ const BankAccountsPage = () => {
                         <input value={form.swift} onChange={(e) => setForm({ ...form, swift: e.target.value })} placeholder="TCZBTR2A" />
                     </label>
                     <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                        <span>Döviz Cinsi</span>
+                        <span>DÃ¶viz Cinsi</span>
                         <select value={form.currency} onChange={(e) => setForm({ ...form, currency: e.target.value })}>
                             {currencyOptions.map((currency) => (
                                 <option key={currency} value={currency}>{currency}</option>
@@ -429,15 +429,15 @@ const BankAccountsPage = () => {
                         </select>
                     </label>
                     <label style={{ gridColumn: '1 / -1', display: 'flex', flexDirection: 'column', gap: 6 }}>
-                        <span>Açıklama</span>
+                        <span>AÃ§Ä±klama</span>
                         <input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
                     </label>
                 </form>
                 </div>
 
                 <div className="card branch-location-card">
-                    <h3 style={{ textAlign: 'center' }}>Kart Önizleme</h3>
-                    <p className="branch-map-hint" style={{ textAlign: 'center', margin: '0 0 18px' }}>Bilgileri yazdıkça kart canlı olarak doldurulur.</p>
+                    <h3 style={{ textAlign: 'center' }}>Kart Ã–nizleme</h3>
+                    <p className="branch-map-hint" style={{ textAlign: 'center', margin: '0 0 18px' }}>Bilgileri yazdÄ±kÃ§a kart canlÄ± olarak doldurulur.</p>
 
                     <div
                         className="bank-card-preview"
@@ -453,13 +453,13 @@ const BankAccountsPage = () => {
                                         onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                                     />
                                 )}
-                                <span className={`bcp-bank${previewBank ? '' : ' bcp-empty'}`}>{previewBank || 'Banka Adı'}</span>
+                                <span className={`bcp-bank${previewBank ? '' : ' bcp-empty'}`}>{previewBank || 'Banka AdÄ±'}</span>
                             </div>
                             <span className="bcp-currency">{form.currency}</span>
                         </div>
 
                         <div>
-                            <div className="bcp-label">Hesap Numarası</div>
+                            <div className="bcp-label">Hesap NumarasÄ±</div>
                             <div className={`bcp-number${previewAccount ? '' : ' bcp-empty'}`}>
                                 {previewAccount || maskPattern(currentAccLen)}
                             </div>
@@ -468,7 +468,7 @@ const BankAccountsPage = () => {
                         <div className="bcp-row">
                             <div style={{ minWidth: 0 }}>
                                 <div className="bcp-label">Hesap Sahibi</div>
-                                <div className={`bcp-holder${previewHolder ? '' : ' bcp-empty'}`}>{previewHolder || 'Ad Soyad / Ünvan'}</div>
+                                <div className={`bcp-holder${previewHolder ? '' : ' bcp-empty'}`}>{previewHolder || 'Ad Soyad / Ãœnvan'}</div>
                             </div>
                             {(form.swift.trim() || form.branch_name.trim()) && (
                                 <div style={{ textAlign: 'right' }}>
@@ -480,7 +480,7 @@ const BankAccountsPage = () => {
                                     )}
                                     {form.branch_name.trim() && (
                                         <>
-                                            <div className="bcp-label">Şube</div>
+                                            <div className="bcp-label">Åube</div>
                                             <div className="bcp-swift">{form.branch_name}</div>
                                         </>
                                     )}
@@ -493,13 +493,13 @@ const BankAccountsPage = () => {
                         <div style={{ minWidth: 0 }}>
                             <span className="iban-copy-title">IBAN</span>
                             <div className={`iban-copy-value${previewIban ? '' : ' iban-copy-empty'}`}>
-                                {previewIban || 'TR•• •••• •••• •••• •••• •••• ••'}
+                                {previewIban || 'TRâ€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢'}
                             </div>
                         </div>
                         {previewIban && (
                             <button type="button" className="map-select-btn" onClick={handleCopyIban}>
                                 <Copy size={14} />
-                                {copiedIban ? 'Kopyalandı' : 'Kopyala'}
+                                {copiedIban ? 'KopyalandÄ±' : 'Kopyala'}
                             </button>
                         )}
                     </div>
@@ -513,13 +513,13 @@ const BankAccountsPage = () => {
                         <table className="bank-accounts-table">
                             <thead>
                                 <tr>
-                                    <th className="col-sort">Sıra</th>
+                                    <th className="col-sort">SÄ±ra</th>
                                     <th>Banka</th>
                                     <th>Hesap Sahibi</th>
                                     <th>Hesap No / IBAN</th>
-                                    <th>Döviz</th>
+                                    <th>DÃ¶viz</th>
                                     <th className="text-center">Durum</th>
-                                    <th className="text-center col-actions">İşlem</th>
+                                    <th className="text-center col-actions">Ä°ÅŸlem</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -544,16 +544,16 @@ const BankAccountsPage = () => {
                                                     min="1"
                                                     value={Number(account.sort_order) || index + 1}
                                                     onChange={(e) => handleManualSortChange(account.id, e.target.value)}
-                                                    aria-label={`${account.bank_name} sırası`}
+                                                    aria-label={`${account.bank_name} sÄ±rasÄ±`}
                                                 />
                                             </div>
                                         </td>
                                         <td>
                                             <div className="cell-main">{account.bank_name}</div>
-                                            <div className="cell-sub">{account.branch_name || '—'}</div>
+                                            <div className="cell-sub">{account.branch_name || 'â€”'}</div>
                                         </td>
                                         <td>
-                                            <div className="cell-main">{account.account_holder || '—'}</div>
+                                            <div className="cell-main">{account.account_holder || 'â€”'}</div>
                                             {account.description && <div className="cell-sub">{account.description}</div>}
                                         </td>
                                         <td>
@@ -563,19 +563,19 @@ const BankAccountsPage = () => {
                                         <td className="text-center">
                                             <button
                                                 type="button"
-                                                className={`badge badge-clickable ${Number(account.status ?? 1) === 1 ? 'badge-success' : ''}`}
-                                                title="Durumu değiştir"
-                                                aria-label={`${account.bank_name} durumunu değiştir`}
+                                                className={`badge badge-clickable ${Number(account.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
+                                                title="Durumu deÄŸiÅŸtir"
+                                                aria-label={`${account.bank_name} durumunu deÄŸiÅŸtir`}
                                                 onClick={() => handleStatusToggle(account)}
                                             >
-                                                {Number(account.status ?? 1) === 1 ? 'Aktif' : 'Pasif'}
+                                                {Number(account.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
                                             </button>
                                         </td>
                                         <td className="text-center col-actions">
-                                            <button type="button" className="icon-action-btn" title="Düzenle" aria-label={`${account.bank_name} hesabını düzenle`} onClick={() => handleEdit(account)}>
+                                            <button type="button" className="icon-action-btn" title="DÃ¼zenle" aria-label={`${account.bank_name} hesabÄ±nÄ± dÃ¼zenle`} onClick={() => handleEdit(account)}>
                                                 <Pencil size={15} />
                                             </button>
-                                            <button type="button" className="icon-action-btn danger" title="Sil" aria-label={`${account.bank_name} hesabını sil`} onClick={() => handleDelete(account.id)}>
+                                            <button type="button" className="icon-action-btn danger" title="Sil" aria-label={`${account.bank_name} hesabÄ±nÄ± sil`} onClick={() => handleDelete(account.id)}>
                                                 <Trash2 size={15} />
                                             </button>
                                         </td>
@@ -585,7 +585,7 @@ const BankAccountsPage = () => {
                         </table>
                     </div>
                 ) : (
-                    <EmptyState title="Kayıt Bulunamadı" description="Henüz banka hesabı eklenmemiş." />
+                    <EmptyState title="KayÄ±t BulunamadÄ±" description="HenÃ¼z banka hesabÄ± eklenmemiÅŸ." />
                 )}
             </div>
 
@@ -601,11 +601,11 @@ const BankAccountsPage = () => {
             {editingId && !isDirty && (
                 <div className="floating-save-bar">
                     <div className="floating-save-bar__content">
-                        <span className="floating-save-bar__message">Bir hesabı düzenliyorsunuz</span>
+                        <span className="floating-save-bar__message">Bir hesabÄ± dÃ¼zenliyorsunuz</span>
                         <div className="floating-save-bar__actions">
                             <button type="button" className="btn btn-secondary" onClick={resetToNew}>
                                 <Pencil size={14} style={{ marginRight: 6 }} />
-                                Yeni Kayıta Geç
+                                Yeni KayÄ±ta GeÃ§
                             </button>
                         </div>
                     </div>
@@ -614,13 +614,13 @@ const BankAccountsPage = () => {
 
             <SaveSuccessModal visible={showSuccess} />
 
-            <button type="button" className="trash-fab" title="Geri Dönüşüm" aria-label="Geri dönüşüm kutusunu aç" onClick={openTrash}>
+            <button type="button" className="trash-fab" title="Geri DÃ¶nÃ¼ÅŸÃ¼m" aria-label="Geri dÃ¶nÃ¼ÅŸÃ¼m kutusunu aÃ§" onClick={openTrash}>
                 <Recycle size={20} />
             </button>
 
             <TrashModal
                 visible={showTrash}
-                title="Geri Dönüşüm - Banka Hesapları"
+                title="Geri DÃ¶nÃ¼ÅŸÃ¼m - Banka HesaplarÄ±"
                 items={trashedAccounts}
                 getSecondary={(item) => item.account_holder || ''}
                 onClose={() => setShowTrash(false)}
@@ -632,3 +632,7 @@ const BankAccountsPage = () => {
 };
 
 export default BankAccountsPage;
+
+
+
+

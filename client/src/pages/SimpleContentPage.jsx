@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 import ReactQuill from 'react-quill';
@@ -57,12 +57,12 @@ const DERIVE = {
 };
 
 const DEFAULT_COOKIE_TITLE = {
-    tr: 'Çerez Aydınlatma Metni',
+    tr: 'Ã‡erez AydÄ±nlatma Metni',
     en: 'Cookie Policy'
 };
 
 const DEFAULT_COOKIE_CONTENT = {
-    tr: '<p>Bu web sitesi, size en iyi deneyimi sunmak ve ziyaretçi trafiğini analiz etmek amacıyla çerezler kullanmaktadır. Oturum çerezleri siteyi sorunsuz kullanabilmeniz için gereklidir; analitik çerezler ise içeriğimizi geliştirmemize yardımcı olur. Çerezleri kabul ederek daha verimli bir gezinme deneyimi elde edebilir, dilerseniz tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştirebilirsiniz.</p>',
+    tr: '<p>Bu web sitesi, size en iyi deneyimi sunmak ve ziyaretÃ§i trafiÄŸini analiz etmek amacÄ±yla Ã§erezler kullanmaktadÄ±r. Oturum Ã§erezleri siteyi sorunsuz kullanabilmeniz iÃ§in gereklidir; analitik Ã§erezler ise iÃ§eriÄŸimizi geliÅŸtirmemize yardÄ±mcÄ± olur. Ã‡erezleri kabul ederek daha verimli bir gezinme deneyimi elde edebilir, dilerseniz tarayÄ±cÄ± ayarlarÄ±nÄ±zdan Ã§erez tercihlerinizi dilediÄŸiniz zaman deÄŸiÅŸtirebilirsiniz.</p>',
     en: '<p>This website uses cookies to give you the best experience and to analyse visitor traffic. Session cookies are necessary for the site to work smoothly, while analytics cookies help us improve our content. By accepting cookies you can enjoy a more efficient browsing experience, and you may change your cookie preferences in your browser settings at any time.</p>'
 };
 
@@ -308,7 +308,7 @@ const readCookie = (key) => {
             case 'select':
                 return (
                     <select value={base || ''} onChange={(e) => set(f.key, e.target.value)}>
-                        <option value="">—</option>
+                        <option value="">â€”</option>
                         {(f.options || []).map((o) => (
                             <option key={o.value} value={o.value}>{t(`pages.${o.label}`)}</option>
                         ))}
@@ -377,7 +377,7 @@ const readCookie = (key) => {
             case 'money':
                 return (
                     <div className="cm-field-with-unit">
-                        <span className="cm-field-unit cm-field-unit--prefix">{f.currency || '₺'}</span>
+                        <span className="cm-field-unit cm-field-unit--prefix">{f.currency || 'â‚º'}</span>
                         <input
                             type="text"
                             inputMode="numeric"
@@ -455,7 +455,7 @@ const readCookie = (key) => {
                             min={f.min ?? 0}
                             max={f.max ?? 100}
                             step={f.step ?? 1}
-                            value={Number(base) ?? (f.min ?? 0)}
+                            value={Number(base) || (f.min ?? 0)}
                             onChange={(e) => set(f.key, Number(e.target.value))}
                         />
                         <div className="cm-slider-scale">
@@ -491,7 +491,7 @@ const readCookie = (key) => {
             case 'lang':
                 return (
                     <select value={base || ''} onChange={(e) => set(f.key, e.target.value)}>
-                        <option value="">—</option>
+                        <option value="">â€”</option>
                         {languages.filter((l) => l.active !== false).map((l) => (
                             <option key={l.code} value={String(l.code).toLowerCase()}>{l.name}</option>
                         ))}
@@ -758,3 +758,9 @@ const ImageTone = () => (
 );
 
 export default SimpleContentPage;
+
+
+
+
+
+

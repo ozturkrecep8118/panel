@@ -1,4 +1,4 @@
-export const DEFAULT_THEME = {
+﻿export const DEFAULT_THEME = {
     primary: '#4f46e5',
     secondary: '#10b981',
     fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
@@ -28,7 +28,7 @@ export const normalizeHexColor = (value, fallback = '') => {
         return `#${body.slice(0, 6)}`;
     }
 
-    // Yazarken anlık önizleme: eksik haneleri sıfırla tamamla (#f -> #f00000)
+    // Yazarken anlÄ±k Ã¶nizleme: eksik haneleri sÄ±fÄ±rla tamamla (#f -> #f00000)
     if (/^[0-9a-fA-F]{1,5}$/.test(body)) {
         const padded = body.padEnd(6, '0');
         if (body.length <= 5 && padded.length === 6) {
@@ -71,3 +71,4 @@ export const applyTheme = ({ primary, secondary, fontFamily } = {}) => {
         root.style.setProperty('--theme-font', String(fontFamily).trim());
     }
 };
+

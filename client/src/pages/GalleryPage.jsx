@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Trash2, Recycle, Maximize2 } from 'lucide-react';
 import { toast } from 'react-toastify';
@@ -7,7 +7,7 @@ import TrashModal from '../components/TrashModal';
 import { useConfirm } from '../components/ConfirmModal';
 
 const sortGalleryItems = (list) => [...list].sort((a, b) => {
-    const statusDiff = Number(b.status ?? 1) - Number(a.status ?? 1);
+    const statusDiff = Number(b.status ? 1 : 0) - Number(a.status ? 1 : 0);
     if (statusDiff !== 0) return statusDiff;
     const orderDiff = (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
     if (orderDiff !== 0) return orderDiff;
@@ -99,7 +99,7 @@ const GalleryPage = () => {
                 timeout: 0
             });
 
-            toast.success(`${files.length} fotoğraf yüklendi.`);
+            toast.success(`${files.length} fotoÄŸraf yÃ¼klendi.`);
             await loadData();
         } catch (error) {
             console.error('Gallery upload failed:', error);
@@ -111,10 +111,10 @@ const GalleryPage = () => {
 
     const handleDelete = async (id) => {
         const confirmed = await confirm({
-            title: 'Fotoğrafı sil?',
-            message: 'Fotoğraf çöp kutusuna taşınacak. Geri dönüşüm kutusundan geri yükleyebilirsiniz. Silmek istediğinize emin misiniz?',
+            title: 'FotoÄŸrafÄ± sil?',
+            message: 'FotoÄŸraf Ã§Ã¶p kutusuna taÅŸÄ±nacak. Geri dÃ¶nÃ¼ÅŸÃ¼m kutusundan geri yÃ¼kleyebilirsiniz. Silmek istediÄŸinize emin misiniz?',
             confirmText: 'Sil',
-            cancelText: 'İptal',
+            cancelText: 'Ä°ptal',
             variant: 'danger'
         });
 
@@ -132,10 +132,10 @@ const GalleryPage = () => {
         if (!selectedIds.length) return;
 
         const confirmed = await confirm({
-            title: 'Seçilenleri sil?',
-            message: `${selectedIds.length} fotoğraf çöp kutusuna taşınacak. Geri dönüşüm kutusundan geri yükleyebilirsiniz. Devam etmek istiyor musunuz?`,
+            title: 'SeÃ§ilenleri sil?',
+            message: `${selectedIds.length} fotoÄŸraf Ã§Ã¶p kutusuna taÅŸÄ±nacak. Geri dÃ¶nÃ¼ÅŸÃ¼m kutusundan geri yÃ¼kleyebilirsiniz. Devam etmek istiyor musunuz?`,
             confirmText: 'Sil',
-            cancelText: 'İptal',
+            cancelText: 'Ä°ptal',
             variant: 'danger'
         });
 
@@ -164,7 +164,7 @@ const GalleryPage = () => {
                 { status },
                 getAuthHeaders()
             )));
-            toast.success(status === 1 ? 'Seçilen fotoğraflar aktife alındı.' : 'Seçilen fotoğraflar pasife alındı.');
+            toast.success(status === 1 ? 'SeÃ§ilen fotoÄŸraflar aktife alÄ±ndÄ±.' : 'SeÃ§ilen fotoÄŸraflar pasife alÄ±ndÄ±.');
             setSelectedIds([]);
             loadData();
         } catch (error) {
@@ -175,7 +175,7 @@ const GalleryPage = () => {
     };
 
     const handleToggle = async (item) => {
-        const nextStatus = Number(item.status ?? 1) === 1 ? 0 : 1;
+        const nextStatus = Number(item.status ? 1 : 0) === 1 ? 0 : 1;
 
         try {
             await api.put(`/admin/gallery/photos/${item.id}/status`, { status: nextStatus }, getAuthHeaders());
@@ -237,10 +237,10 @@ const GalleryPage = () => {
 
     const handlePurgePhoto = async (item) => {
         const confirmed = await confirm({
-            title: 'Kalıcı olarak sil?',
-            message: 'Bu fotoğraf çöp kutusundan kalıcı olarak silinecek. Bu işlem geri alınamaz.',
-            confirmText: 'Kalıcı Sil',
-            cancelText: 'İptal',
+            title: 'KalÄ±cÄ± olarak sil?',
+            message: 'Bu fotoÄŸraf Ã§Ã¶p kutusundan kalÄ±cÄ± olarak silinecek. Bu iÅŸlem geri alÄ±namaz.',
+            confirmText: 'KalÄ±cÄ± Sil',
+            cancelText: 'Ä°ptal',
             variant: 'danger'
         });
 
@@ -280,8 +280,8 @@ const GalleryPage = () => {
                         onChange={(e) => handleUpload(e.target.files)}
                         disabled={uploading}
                     />
-                    <span className="upload-dropzone__icon">⇪</span>
-                    <span>{uploading ? 'Yükleniyor...' : 'Fotoğraf yükle (tıkla veya dosyaları buraya sürükle)'}</span>
+                    <span className="upload-dropzone__icon">â‡ª</span>
+                    <span>{uploading ? 'YÃ¼kleniyor...' : 'FotoÄŸraf yÃ¼kle (tÄ±kla veya dosyalarÄ± buraya sÃ¼rÃ¼kle)'}</span>
                 </label>
 
                 {items.length ? (
@@ -290,15 +290,15 @@ const GalleryPage = () => {
                             <input
                                 type="text"
                                 className="gallery-search"
-                                placeholder="Başlığa göre ara..."
+                                placeholder="BaÅŸlÄ±ÄŸa gÃ¶re ara..."
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                             />
                             <label className="gallery-select-all">
                                 <input type="checkbox" checked={allSelected} onChange={toggleSelectAll} />
-                                <span>Tümünü Seç</span>
+                                <span>TÃ¼mÃ¼nÃ¼ SeÃ§</span>
                             </label>
-                            <span className="gallery-selected-count">{selectedCount ? `${selectedCount} fotoğraf seçildi` : ''}</span>
+                            <span className="gallery-selected-count">{selectedCount ? `${selectedCount} fotoÄŸraf seÃ§ildi` : ''}</span>
                             <div className="gallery-bulk-actions">
                                 <button
                                     type="button"
@@ -306,7 +306,7 @@ const GalleryPage = () => {
                                     disabled={!selectedCount || bulkStatusBusy || deletingBulk}
                                     onClick={() => handleBulkStatus(1)}
                                 >
-                                    Aktife Çıkar
+                                    Aktife Ã‡Ä±kar
                                 </button>
                                 <button
                                     type="button"
@@ -322,7 +322,7 @@ const GalleryPage = () => {
                                     disabled={!selectedCount || deletingBulk}
                                     onClick={handleBulkDelete}
                                 >
-                                    {deletingBulk ? 'Siliniyor...' : 'Seçilenleri Sil'}
+                                    {deletingBulk ? 'Siliniyor...' : 'SeÃ§ilenleri Sil'}
                                 </button>
                             </div>
                         </div>
@@ -332,7 +332,7 @@ const GalleryPage = () => {
                             {visibleItems.map((item) => (
                                 <div
                                     key={item.id}
-                                    className={`gallery-tile${Number(item.status ?? 1) === 1 ? '' : ' gallery-tile--passive'}${selectedIds.includes(item.id) ? ' gallery-tile--selected' : ''}`}
+                                    className={`gallery-tile${Number(item.status ? 1 : 0) === 1 ? '' : ' gallery-tile--passive'}${selectedIds.includes(item.id) ? ' gallery-tile--selected' : ''}`}
                                     draggable
                                     onClick={() => navigate(`/admin/gallery/${item.id}`)}
                                     onDragStart={(e) => {
@@ -354,32 +354,32 @@ const GalleryPage = () => {
                                             checked={selectedIds.includes(item.id)}
                                             onChange={() => toggleSelect(item.id)}
                                             onClick={(e) => e.stopPropagation()}
-                                            aria-label="Fotoğrafı seç"
+                                            aria-label="FotoÄŸrafÄ± seÃ§"
                                         />
                                     </label>
                                     <img
                                         src={photoSrc(item.image)}
                                         alt={item.title || ''}
-                                        title="Detayını görüntüle"
+                                        title="DetayÄ±nÄ± gÃ¶rÃ¼ntÃ¼le"
                                     />
                                     {item.title && <span className="gallery-tile__title">{item.title}</span>}
                                     <div className="gallery-tile__overlay">
                                         <button
                                             type="button"
-                                            className={`badge badge-clickable ${Number(item.status ?? 1) === 1 ? 'badge-success' : ''}`}
-                                            title={Number(item.status ?? 1) === 1 ? 'Pasife al' : 'Aktife al'}
+                                            className={`badge badge-clickable ${Number(item.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
+                                            title={Number(item.status ? 1 : 0) === 1 ? 'Pasife al' : 'Aktife al'}
                                             onClick={(e) => {
                                                 e.stopPropagation();
                                                 handleToggle(item);
                                             }}
                                         >
-                                            {Number(item.status ?? 1) === 1 ? 'Aktif' : 'Pasif'}
+                                            {Number(item.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
                                         </button>
                                         <div className="gallery-tile__actions">
                                             <button
                                                 type="button"
                                                 className="gallery-tile__detail"
-                                                title="Detayına git"
+                                                title="DetayÄ±na git"
                                                 onClick={(e) => {
                                                     e.stopPropagation();
                                                     navigate(`/admin/gallery/${item.id}`);
@@ -404,23 +404,23 @@ const GalleryPage = () => {
                             ))}
                             </div>
                         ) : (
-                            <p className="field-hint" style={{ textAlign: 'center' }}>Aramanıza uygun fotoğraf bulunamadı.</p>
+                            <p className="field-hint" style={{ textAlign: 'center' }}>AramanÄ±za uygun fotoÄŸraf bulunamadÄ±.</p>
                         )}
                     </>
                 ) : (
-                    <p className="field-hint" style={{ textAlign: 'center' }}>Henüz fotoğraf eklenmemiş.</p>
+                    <p className="field-hint" style={{ textAlign: 'center' }}>HenÃ¼z fotoÄŸraf eklenmemiÅŸ.</p>
                 )}
             </div>
 
-            <button type="button" className="trash-fab" title="Geri Dönüşüm" aria-label="Geri dönüşüm kutusunu aç" onClick={openTrash}>
+            <button type="button" className="trash-fab" title="Geri DÃ¶nÃ¼ÅŸÃ¼m" aria-label="Geri dÃ¶nÃ¼ÅŸÃ¼m kutusunu aÃ§" onClick={openTrash}>
                 <Recycle size={20} />
             </button>
 
             <TrashModal
                 visible={showTrash}
-                title="Geri Dönüşüm - Foto Galeri"
+                title="Geri DÃ¶nÃ¼ÅŸÃ¼m - Foto Galeri"
                 items={trashedItems}
-                getPrimary={(item) => item.title?.trim() || 'Fotoğraf'}
+                getPrimary={(item) => item.title?.trim() || 'FotoÄŸraf'}
                 getSecondary={() => 'Galeri'}
                 getThumbnail={(item) => item.image}
                 onClose={() => setShowTrash(false)}
@@ -432,3 +432,6 @@ const GalleryPage = () => {
 };
 
 export default GalleryPage;
+
+
+

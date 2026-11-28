@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Save, RotateCcw, RotateCw, Trash2, Copy, Crop, Scaling } from 'lucide-react';
 import { toast } from 'react-toastify';
@@ -105,7 +105,7 @@ const GalleryPhotoDetailPage = () => {
         const width = Number(resizeForm.width);
 
         if (!Number.isFinite(width) || width < 16) {
-            toast.error('Geçerli bir genişlik girin (en az 16 px).');
+            toast.error('GeÃ§erli bir geniÅŸlik girin (en az 16 px).');
             return;
         }
 
@@ -119,7 +119,7 @@ const GalleryPhotoDetailPage = () => {
                 width,
                 height
             });
-            toast.success('Görsel yeniden boyutlandırıldı.');
+            toast.success('GÃ¶rsel yeniden boyutlandÄ±rÄ±ldÄ±.');
             setCacheBust(Date.now());
             resetCropLines();
         } catch (error) {
@@ -152,7 +152,7 @@ const GalleryPhotoDetailPage = () => {
 
     const applyCrop = async () => {
         if (!lines || lines.right - lines.left < 2 || lines.bottom - lines.top < 2) {
-            toast.error('Kırpma alanı çok küçük görünüyor, çizgileri biraz daha açın.');
+            toast.error('KÄ±rpma alanÄ± Ã§ok kÃ¼Ã§Ã¼k gÃ¶rÃ¼nÃ¼yor, Ã§izgileri biraz daha aÃ§Ä±n.');
             return;
         }
 
@@ -165,7 +165,7 @@ const GalleryPhotoDetailPage = () => {
                 width: Number((lines.right - lines.left).toFixed(2)),
                 height: Number((lines.bottom - lines.top).toFixed(2))
             });
-            toast.success('Görsel kırpıldı.');
+            toast.success('GÃ¶rsel kÄ±rpÄ±ldÄ±.');
             setCacheBust(Date.now());
             resetCropLines();
         } catch (error) {
@@ -181,7 +181,7 @@ const GalleryPhotoDetailPage = () => {
                 const response = await api.get(`/admin/gallery/photos/${id}`);
                 const item = response.data.data;
                 if (!item) {
-                    toast.error('Fotoğraf bulunamadı.');
+                    toast.error('FotoÄŸraf bulunamadÄ±.');
                     navigate('/admin/gallery', { replace: true });
                     return;
                 }
@@ -193,7 +193,7 @@ const GalleryPhotoDetailPage = () => {
                 setTranslations(item.translations || {});
             } catch (error) {
                 console.error('Gallery photo fetch failed:', error);
-                toast.error('Fotoğraf yüklenirken bir hata oluştu.');
+                toast.error('FotoÄŸraf yÃ¼klenirken bir hata oluÅŸtu.');
                 navigate('/admin/gallery', { replace: true });
             } finally {
                 setLoading(false);
@@ -208,7 +208,7 @@ const GalleryPhotoDetailPage = () => {
             setRotating(true);
             await api.post(`/admin/gallery/photos/${id}/rotate`, { angle });
             setCacheBust(Date.now());
-            toast.success('Fotoğraf döndürüldü.');
+            toast.success('FotoÄŸraf dÃ¶ndÃ¼rÃ¼ldÃ¼.');
         } catch (error) {
             console.error('Gallery photo rotate failed:', error);
         } finally {
@@ -217,12 +217,12 @@ const GalleryPhotoDetailPage = () => {
     };
 
     const handleToggleStatus = async () => {
-        const nextStatus = Number(photo?.status ?? 1) === 1 ? 0 : 1;
+        const nextStatus = Number(photo?.status ? 1 : 0) === 1 ? 0 : 1;
 
         try {
             await api.put(`/admin/gallery/photos/${id}/status`, { status: nextStatus });
             setPhoto((prev) => ({ ...prev, status: nextStatus }));
-            toast.success(nextStatus === 1 ? 'Fotoğraf aktife alındı.' : 'Fotoğraf pasife alındı.');
+            toast.success(nextStatus === 1 ? 'FotoÄŸraf aktife alÄ±ndÄ±.' : 'FotoÄŸraf pasife alÄ±ndÄ±.');
         } catch (error) {
             console.error('Gallery photo status update failed:', error);
         }
@@ -233,7 +233,7 @@ const GalleryPhotoDetailPage = () => {
 
         try {
             await navigator.clipboard.writeText((resolveAssetUrl(photo.image)||photo.image||''));
-            toast.success('Resim adresi kopyalandı.');
+            toast.success('Resim adresi kopyalandÄ±.');
         } catch (error) {
             console.error('Copy image url failed:', error);
         }
@@ -241,10 +241,10 @@ const GalleryPhotoDetailPage = () => {
 
     const handleDelete = async () => {
         const confirmed = await confirm({
-            title: 'Fotoğrafı sil?',
-            message: 'Fotoğraf çöp kutusuna taşınacak. Geri dönüşüm kutusundan geri yükleyebilirsiniz. Silmek istediğinize emin misiniz?',
+            title: 'FotoÄŸrafÄ± sil?',
+            message: 'FotoÄŸraf Ã§Ã¶p kutusuna taÅŸÄ±nacak. Geri dÃ¶nÃ¼ÅŸÃ¼m kutusundan geri yÃ¼kleyebilirsiniz. Silmek istediÄŸinize emin misiniz?',
             confirmText: 'Sil',
-            cancelText: 'İptal',
+            cancelText: 'Ä°ptal',
             variant: 'danger'
         });
 
@@ -252,7 +252,7 @@ const GalleryPhotoDetailPage = () => {
 
         try {
             await api.delete(`/admin/gallery/photos/${id}`);
-            toast.success('Fotoğraf çöp kutusuna taşındı.');
+            toast.success('FotoÄŸraf Ã§Ã¶p kutusuna taÅŸÄ±ndÄ±.');
             navigate('/admin/gallery', { state: { imgVersion: Date.now() } });
         } catch (error) {
             console.error('Gallery photo delete failed:', error);
@@ -267,7 +267,7 @@ const GalleryPhotoDetailPage = () => {
                 description: form.description.trim(),
                 translations
             });
-            toast.success('Fotoğraf bilgileri kaydedildi.');
+            toast.success('FotoÄŸraf bilgileri kaydedildi.');
             navigate('/admin/gallery', { state: { imgVersion: Date.now() } });
         } catch (error) {
             console.error('Gallery photo update failed:', error);
@@ -279,9 +279,9 @@ const GalleryPhotoDetailPage = () => {
     if (loading) {
         return (
             <div className="page">
-                <h2>Fotoğraf Detayı</h2>
+                <h2>FotoÄŸraf DetayÄ±</h2>
                 <div className="card">
-                    <p className="field-hint" style={{ textAlign: 'center' }}>Yükleniyor...</p>
+                    <p className="field-hint" style={{ textAlign: 'center' }}>YÃ¼kleniyor...</p>
                 </div>
             </div>
         );
@@ -289,14 +289,14 @@ const GalleryPhotoDetailPage = () => {
 
     return (
         <div className="page">
-            <h2>Fotoğraf Detayı</h2>
+            <h2>FotoÄŸraf DetayÄ±</h2>
 
             <div className="card gallery-detail-grid">
                 <div className="gallery-detail-preview-wrap">
                     <div className="gallery-detail-preview">
                         <img
                             src={bustedImage}
-                            alt={form.title || 'Galeri fotoğrafı'}
+                            alt={form.title || 'Galeri fotoÄŸrafÄ±'}
                         />
                     </div>
                     <div className="gallery-detail-toolbar">
@@ -307,7 +307,7 @@ const GalleryPhotoDetailPage = () => {
                             onClick={() => handleRotate(270)}
                         >
                             <RotateCcw size={15} />
-                            Sola Döndür
+                            Sola DÃ¶ndÃ¼r
                         </button>
                         <button
                             type="button"
@@ -316,7 +316,7 @@ const GalleryPhotoDetailPage = () => {
                             onClick={() => handleRotate(90)}
                         >
                             <RotateCw size={15} />
-                            Sağa Döndür
+                            SaÄŸa DÃ¶ndÃ¼r
                         </button>
                         <button
                             type="button"
@@ -329,18 +329,18 @@ const GalleryPhotoDetailPage = () => {
                     </div>
                     {photo?.created_at && (
                         <p className="gallery-detail-meta">
-                            Yüklenme: {new Date(photo.created_at).toLocaleString('tr-TR')}
+                            YÃ¼klenme: {new Date(photo.created_at).toLocaleString('tr-TR')}
                         </p>
                     )}
                 </div>
 
                 <div className="gallery-detail-form">
                     <label>
-                        <span>Başlık</span>
+                        <span>BaÅŸlÄ±k</span>
                         <input
                             type="text"
                             value={form.title}
-                            placeholder="Fotoğraf başlığı"
+                            placeholder="FotoÄŸraf baÅŸlÄ±ÄŸÄ±"
                             onChange={(e) => setForm((prev) => ({ ...prev, title: e.target.value }))}
                         />
                         <TranslationInputs
@@ -350,11 +350,11 @@ const GalleryPhotoDetailPage = () => {
                     </label>
 
                     <label>
-                        <span>Açıklama</span>
+                        <span>AÃ§Ä±klama</span>
                         <textarea
                             rows={5}
                             value={form.description}
-                            placeholder="Fotoğraf açıklaması"
+                            placeholder="FotoÄŸraf aÃ§Ä±klamasÄ±"
                             onChange={(e) => setForm((prev) => ({ ...prev, description: e.target.value }))}
                         />
                         <TranslationInputs
@@ -369,11 +369,11 @@ const GalleryPhotoDetailPage = () => {
                         <div className="gallery-detail-actions-group">
                             <button
                                 type="button"
-                                className={`badge badge-clickable ${Number(photo?.status ?? 1) === 1 ? 'badge-success' : ''}`}
-                                title={Number(photo?.status ?? 1) === 1 ? 'Pasife al' : 'Aktife al'}
+                                className={`badge badge-clickable ${Number(photo?.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
+                                title={Number(photo?.status ? 1 : 0) === 1 ? 'Pasife al' : 'Aktife al'}
                                 onClick={handleToggleStatus}
                             >
-                                {Number(photo?.status ?? 1) === 1 ? 'Aktif' : 'Pasif'}
+                                {Number(photo?.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
                             </button>
                             <button type="button" className="btn btn-danger" onClick={handleDelete}>
                                 <Trash2 size={15} />
@@ -387,7 +387,7 @@ const GalleryPhotoDetailPage = () => {
                                 onClick={() => navigate('/admin/gallery', { state: { imgVersion: Date.now() } })}
                             >
                                 <ArrowLeft size={15} />
-                                Geri Dön
+                                Geri DÃ¶n
                             </button>
                             <button
                                 type="button"
@@ -404,30 +404,30 @@ const GalleryPhotoDetailPage = () => {
             </div>
 
             <div className="card gallery-edit-card">
-                <h3>Görsel Düzenleme</h3>
+                <h3>GÃ¶rsel DÃ¼zenleme</h3>
                 <div className="gallery-edit-grid">
                     <div className="gallery-resize-panel">
-                        <h4><Scaling size={15} /> Boyutlandır</h4>
+                        <h4><Scaling size={15} /> BoyutlandÄ±r</h4>
                         <p className="gallery-detail-meta" style={{ textAlign: 'left' }}>
-                            Mevcut boyut: {natural ? `${natural.w} × ${natural.h} px` : '...'}
+                            Mevcut boyut: {natural ? `${natural.w} Ã— ${natural.h} px` : '...'}
                         </p>
                         <label>
-                            <span>Genişlik (px)</span>
+                            <span>GeniÅŸlik (px)</span>
                             <input
                                 type="text"
                                 inputMode="numeric"
                                 value={resizeForm.width}
-                                placeholder="Örn. 1200"
+                                placeholder="Ã–rn. 1200"
                                 onChange={(e) => handleResizeInput('width', e.target.value)}
                             />
                         </label>
                         <label>
-                            <span>Yükseklik (px)</span>
+                            <span>YÃ¼kseklik (px)</span>
                             <input
                                 type="text"
                                 inputMode="numeric"
                                 value={resizeForm.height}
-                                placeholder={resizeForm.lock ? 'Otomatik' : 'Boş bırakılırsa orana göre'}
+                                placeholder={resizeForm.lock ? 'Otomatik' : 'BoÅŸ bÄ±rakÄ±lÄ±rsa orana gÃ¶re'}
                                 onChange={(e) => handleResizeInput('height', e.target.value)}
                             />
                         </label>
@@ -437,7 +437,7 @@ const GalleryPhotoDetailPage = () => {
                                 checked={resizeForm.lock}
                                 onChange={() => handleResizeInput('lock')}
                             />
-                            <span>En-boy oranını koru</span>
+                            <span>En-boy oranÄ±nÄ± koru</span>
                         </label>
                         <button
                             type="button"
@@ -445,17 +445,17 @@ const GalleryPhotoDetailPage = () => {
                             disabled={editing || !resizeForm.width}
                             onClick={applyResize}
                         >
-                            Boyutlandır ve Kaydet
+                            BoyutlandÄ±r ve Kaydet
                         </button>
                     </div>
 
                     <div className="gallery-crop-panel">
-                        <h4><Crop size={15} /> Kırp</h4>
+                        <h4><Crop size={15} /> KÄ±rp</h4>
                         <div className="gallery-crop-presets">
                             <button type="button" className="btn btn-secondary btn-sm" onClick={() => applyAspectPreset(1)}>1:1</button>
                             <button type="button" className="btn btn-secondary btn-sm" onClick={() => applyAspectPreset(4 / 3)}>4:3</button>
                             <button type="button" className="btn btn-secondary btn-sm" onClick={() => applyAspectPreset(16 / 9)}>16:9</button>
-                            <button type="button" className="btn btn-secondary btn-sm" onClick={resetCropLines}>Alanı Sıfırla</button>
+                            <button type="button" className="btn btn-secondary btn-sm" onClick={resetCropLines}>AlanÄ± SÄ±fÄ±rla</button>
                         </div>
 
                         {bustedImage && (
@@ -465,7 +465,7 @@ const GalleryPhotoDetailPage = () => {
                                 onPointerMove={handleCropPointerMove}
                                 onPointerUp={handleCropPointerUp}
                             >
-                                <img src={bustedImage} alt="Kırpma önizleme" draggable={false} />
+                                <img src={bustedImage} alt="KÄ±rpma Ã¶nizleme" draggable={false} />
 
                                 <div className="crop-shade" style={{ left: 0, right: 0, top: 0, height: `${lines.top}%` }} />
                                 <div className="crop-shade" style={{ left: 0, right: 0, top: `${lines.bottom}%`, bottom: 0 }} />
@@ -519,7 +519,7 @@ const GalleryPhotoDetailPage = () => {
                         )}
 
                         <p className="gallery-detail-meta" style={{ textAlign: 'left' }}>
-                            Üstten alta ve yandan yana uzanan çizgileri sürükleyerek kırpma alanını belirleyin.
+                            Ãœstten alta ve yandan yana uzanan Ã§izgileri sÃ¼rÃ¼kleyerek kÄ±rpma alanÄ±nÄ± belirleyin.
                         </p>
                         <button
                             type="button"
@@ -527,7 +527,7 @@ const GalleryPhotoDetailPage = () => {
                             disabled={editing}
                             onClick={applyCrop}
                         >
-                            Kırp ve Kaydet
+                            KÄ±rp ve Kaydet
                         </button>
                     </div>
                 </div>
@@ -537,3 +537,5 @@ const GalleryPhotoDetailPage = () => {
 };
 
 export default GalleryPhotoDetailPage;
+
+

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 import ReactQuill from 'react-quill';
@@ -40,7 +40,7 @@ const stripHtml = (html = '') => {
 
 const trimText = (text = '', max = 110) => {
     const s = stripHtml(text);
-    return s.length > max ? s.slice(0, max).trim() + '…' : s;
+    return s.length > max ? s.slice(0, max).trim() + 'â€¦' : s;
 };
 
 const uploadMedia = async (file) => {
@@ -364,7 +364,7 @@ const ContentModulePage = ({ module }) => {
             case 'money':
                 return (
                     <div className="cm-field-with-unit">
-                        <span className="cm-field-unit cm-field-unit--prefix">{field.currency || '₺'}</span>
+                        <span className="cm-field-unit cm-field-unit--prefix">{field.currency || 'â‚º'}</span>
                         <input
                             type="text"
                             inputMode="numeric"
@@ -427,7 +427,7 @@ const ContentModulePage = ({ module }) => {
                             min={field.min ?? 0}
                             max={field.max ?? 100}
                             step={field.step ?? 1}
-                            value={Number(base) ?? (field.min ?? 0)}
+                            value={Number(base) || (field.min ?? 0)}
                             onChange={(e) => writeField(field, Number(e.target.value))}
                         />
                         <div className="cm-slider-scale">
@@ -649,7 +649,7 @@ const ContentModulePage = ({ module }) => {
                 try {
                     const token = localStorage.getItem('authToken');
                     await api.delete(`${endpoint}/${item.id}`, { headers: { Authorization: `Bearer ${token}` } });
-                    toast.success(item.title + ' → ' + t('common.save'));
+                    toast.success(item.title + ' â†’ ' + t('common.save'));
                     await load();
                 } catch (err) {
                     toast.error(t('common.error'));
@@ -954,8 +954,8 @@ const ContentModulePage = ({ module }) => {
             ) : (
                 <div className="cm-card-actions">
                     <span className="cm-drag-handle" title={t('pages.cmDragToReorder')}><GripVertical size={15} /></span>
-                    <button type="button" className="cm-icon-btn" title="Yukarı" onClick={() => canEdit && move(item, -1)}><ArrowUp size={15} /></button>
-                    <button type="button" className="cm-icon-btn" title="Aşağı" onClick={() => canEdit && move(item, 1)}><ArrowDown size={15} /></button>
+                    <button type="button" className="cm-icon-btn" title="YukarÄ±" onClick={() => canEdit && move(item, -1)}><ArrowUp size={15} /></button>
+                    <button type="button" className="cm-icon-btn" title="AÅŸaÄŸÄ±" onClick={() => canEdit && move(item, 1)}><ArrowDown size={15} /></button>
                     <button type="button" className="cm-icon-btn" title={t('common.save')} onClick={() => openEdit(item)}><Pencil size={15} /></button>
                     <button type="button" className="cm-icon-btn cm-icon-btn--danger" title={t('common.save')} onClick={() => softDelete(item)}><Trash2 size={15} /></button>
                 </div>
@@ -1101,8 +1101,8 @@ const ContentModulePage = ({ module }) => {
                                 </div>
                                 <span className={`cm-status${item.active ? ' on' : ''}`}>{item.active ? t('pages.cmActive') : t('pages.cmInactive')}</span>
                                 <div className="cm-card-actions">
-                                    <button type="button" className="cm-icon-btn" title="Yukarı" onClick={() => canEdit && move(item, -1)}><ArrowUp size={15} /></button>
-                                    <button type="button" className="cm-icon-btn" title="Aşağı" onClick={() => canEdit && move(item, 1)}><ArrowDown size={15} /></button>
+                                    <button type="button" className="cm-icon-btn" title="YukarÄ±" onClick={() => canEdit && move(item, -1)}><ArrowUp size={15} /></button>
+                                    <button type="button" className="cm-icon-btn" title="AÅŸaÄŸÄ±" onClick={() => canEdit && move(item, 1)}><ArrowDown size={15} /></button>
                                     <button type="button" className="cm-icon-btn" title={t('common.save')} onClick={() => openEdit(item)}><Pencil size={15} /></button>
                                     <button type="button" className="cm-icon-btn cm-icon-btn--danger" title={t('common.save')} onClick={() => softDelete(item)}><Trash2 size={15} /></button>
                                 </div>
@@ -1231,3 +1231,10 @@ const ContentModulePage = ({ module }) => {
 };
 
 export default ContentModulePage;
+
+
+
+
+
+
+

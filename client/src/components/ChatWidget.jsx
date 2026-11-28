@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { Bot, Send, X, Copy, Check, Eraser, RotateCcw, Plus, Sparkles, ArrowRight } from 'lucide-react';
 import api from '../services/api';
 import { renderMarkdown } from '../utils/markdown';
@@ -23,26 +23,26 @@ const PLATFORM_ALIASES = {
 const WELCOME_MESSAGE = (ctxSummary) => ({
     id: 'welcome',
     role: 'bot',
-    content: `Merhaba! Ben **Öztürk AI**, yönetim panelinin asistanıyım.
+    content: `Merhaba! Ben **Ã–ztÃ¼rk AI**, yÃ¶netim panelinin asistanÄ±yÄ±m.
 
-Sana şu konularda yardımcı olabilirim:
-- Sistem özeti — "kaç şube var?" gibi güncel veriler
-- En son mesajlar, İK başvuruları, e-bülten aboneleri
-- Şube, banka hesabı, departman ve sayfa işlemleri
-- Koyu mod ve sağ widget paneli
+Sana ÅŸu konularda yardÄ±mcÄ± olabilirim:
+- Sistem Ã¶zeti â€” "kaÃ§ ÅŸube var?" gibi gÃ¼ncel veriler
+- En son mesajlar, Ä°K baÅŸvurularÄ±, e-bÃ¼lten aboneleri
+- Åube, banka hesabÄ±, departman ve sayfa iÅŸlemleri
+- Koyu mod ve saÄŸ widget paneli
 
-Bana kayıt da oluşturabilirsin; örneğin **"Sosyal medya hesabı ekle"** dersen birkaç soruyla hesabı site ayarlarına eklerim.`,
-    chips: ['Sistem özetini göster', 'Son mesajlar', 'Sosyal medya hesabı ekle', 'Sağ panel nedir?']
+Bana kayÄ±t da oluÅŸturabilirsin; Ã¶rneÄŸin **"Sosyal medya hesabÄ± ekle"** dersen birkaÃ§ soruyla hesabÄ± site ayarlarÄ±na eklerim.`,
+    chips: ['Sistem Ã¶zetini gÃ¶ster', 'Son mesajlar', 'Sosyal medya hesabÄ± ekle', 'SaÄŸ panel nedir?']
 });
 
 const normalizeTr = (value) => String(value || '')
     .toLocaleLowerCase('tr')
-    .replace(/[ıİ]/g, 'i')
-    .replace(/[şŞ]/g, 's')
-    .replace(/[ğĞ]/g, 'g')
-    .replace(/[üÜ]/g, 'u')
-    .replace(/[öÖ]/g, 'o')
-    .replace(/[çÇ]/g, 'c');
+    .replace(/[Ä±Ä°]/g, 'i')
+    .replace(/[ÅŸÅ]/g, 's')
+    .replace(/[ÄŸÄ]/g, 'g')
+    .replace(/[Ã¼Ãœ]/g, 'u')
+    .replace(/[Ã¶Ã–]/g, 'o')
+    .replace(/[Ã§Ã‡]/g, 'c');
 
 const includesAny = (text, words) => words.some((word) => text.includes(word));
 
@@ -56,7 +56,7 @@ const findPlatform = (text) => {
     return null;
 };
 
-const isCancelText = (text) => includesAny(text, ['iptal', 'vazgec', 'vazgeç', 'istemiyorum']);
+const isCancelText = (text) => includesAny(text, ['iptal', 'vazgec', 'vazgeÃ§', 'istemiyorum']);
 
 const buildProfileUrl = (platformValue, rawValue) => {
     const trimmed = String(rawValue || '').trim();
@@ -158,22 +158,22 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
     };
 
     const suggestionChips = [
-        { label: 'Sistem özeti', text: 'Sistem özetini göster' },
-        { label: 'Son mesajlar', text: 'Son mesajları göster' },
-        { label: 'Şube ekle', text: 'Yeni şube nasıl eklenir?' },
-        { label: 'İK başvuruları', text: 'İK başvuruları var mı?' },
-        { label: 'Şirket istatistiği', text: 'Kullanıcı ve e-bülten adedi nedir?' }
+        { label: 'Sistem Ã¶zeti', text: 'Sistem Ã¶zetini gÃ¶ster' },
+        { label: 'Son mesajlar', text: 'Son mesajlarÄ± gÃ¶ster' },
+        { label: 'Åube ekle', text: 'Yeni ÅŸube nasÄ±l eklenir?' },
+        { label: 'Ä°K baÅŸvurularÄ±', text: 'Ä°K baÅŸvurularÄ± var mÄ±?' },
+        { label: 'Åirket istatistiÄŸi', text: 'KullanÄ±cÄ± ve e-bÃ¼lten adedi nedir?' }
     ];
 
-    // ---- Sosyal medya akışı ----
+    // ---- Sosyal medya akÄ±ÅŸÄ± ----
     const startSocialFlow = (presetPlatform) => {
         if (presetPlatform) {
             setFlow({ name: 'social', step: 'username', data: { platform: presetPlatform.value } });
-            pushBot(`${presetPlatform.label} için yeni hesap ekliyoruz. Kullanıcı adını veya profil linkini yazar mısın? (@isim ya da tam link)\n\n(Vazgeçmek için "iptal" yaz)`);
+            pushBot(`${presetPlatform.label} iÃ§in yeni hesap ekliyoruz. KullanÄ±cÄ± adÄ±nÄ± veya profil linkini yazar mÄ±sÄ±n? (@isim ya da tam link)\n\n(VazgeÃ§mek iÃ§in "iptal" yaz)`);
             return;
         }
         setFlow({ name: 'social', step: 'platform', data: { platform: '' } });
-        pushBot('Harika! Hangi platform için hesap eklemek istersin?', PLATFORMS.map((platform) => platform.label));
+        pushBot('Harika! Hangi platform iÃ§in hesap eklemek istersin?', PLATFORMS.map((platform) => platform.label));
     };
 
     const saveSocialAccount = async (data) => {
@@ -196,10 +196,10 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
             });
 
             setFlow(null);
-            pushBot(`Tamamdır! **${data.label}** hesabı kaydedildi:\n\`${data.url}\`\n\nSite Ayarları > Sosyal Medya Hesapları bölümünden görebilir, sıralayabilir veya silebilirsin.`);
+            pushBot(`TamamdÄ±r! **${data.label}** hesabÄ± kaydedildi:\n\`${data.url}\`\n\nSite AyarlarÄ± > Sosyal Medya HesaplarÄ± bÃ¶lÃ¼mÃ¼nden gÃ¶rebilir, sÄ±ralayabilir veya silebilirsin.`);
         } catch (error) {
             console.error('Chat social save failed:', error);
-            pushBot('Kaydı oluştururken bir sorun oluştu. Lütfen tekrar dener misin?');
+            pushBot('KaydÄ± oluÅŸtururken bir sorun oluÅŸtu. LÃ¼tfen tekrar dener misin?');
         } finally {
             setLoading(false);
         }
@@ -211,31 +211,31 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
 
         if (flow.step !== 'confirm' && isCancelText(normalized)) {
             setFlow(null);
-            pushBot('Tamam, akışı iptal ettim. Başka bir konuda yardımcı olabilirim.');
+            pushBot('Tamam, akÄ±ÅŸÄ± iptal ettim. BaÅŸka bir konuda yardÄ±mcÄ± olabilirim.');
             return;
         }
 
         if (flow.step === 'platform') {
             const match = findPlatform(normalized);
             if (!match) {
-                pushBot('Bu platformu tanıyamadım. Listeden bir tane seçer misin?', PLATFORMS.map((item) => item.label));
+                pushBot('Bu platformu tanÄ±yamadÄ±m. Listeden bir tane seÃ§er misin?', PLATFORMS.map((item) => item.label));
                 return;
             }
             setFlow({ ...flow, step: 'username', data: { platform: match.value } });
-            pushBot(`${match.label} seçildi. Kullanıcı adı veya profil linkini yazar mısın? (@isim ya da tam link)`);
+            pushBot(`${match.label} seÃ§ildi. KullanÄ±cÄ± adÄ± veya profil linkini yazar mÄ±sÄ±n? (@isim ya da tam link)`);
             return;
         }
 
         if (flow.step === 'username') {
             const rawValue = text.trim();
             if (!rawValue) {
-                pushBot('Boş bıraktın gibi görünüyor. Kullanıcı adını yazar mısın?');
+                pushBot('BoÅŸ bÄ±raktÄ±n gibi gÃ¶rÃ¼nÃ¼yor. KullanÄ±cÄ± adÄ±nÄ± yazar mÄ±sÄ±n?');
                 return;
             }
             const url = buildProfileUrl(flow.data.platform, rawValue);
             const nextData = { ...flow.data, url, label: platform?.label || flow.data.platform };
             setFlow({ ...flow, step: 'confirm', data: nextData });
-            pushBot(`Kayıt özeti:\n• **Platform:** ${nextData.label}\n• **Adres:** \`${url}\`\n\nOnaylıyor musun?`, ['Kaydet', 'Vazgeç']);
+            pushBot(`KayÄ±t Ã¶zeti:\nâ€¢ **Platform:** ${nextData.label}\nâ€¢ **Adres:** \`${url}\`\n\nOnaylÄ±yor musun?`, ['Kaydet', 'VazgeÃ§']);
             return;
         }
 
@@ -245,7 +245,7 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
                 return;
             }
             setFlow(null);
-            pushBot('Tamam, kayıt oluşturmadım. İstediğin zaman tekrar söylemen yeterli.');
+            pushBot('Tamam, kayÄ±t oluÅŸturmadÄ±m. Ä°stediÄŸin zaman tekrar sÃ¶ylemen yeterli.');
         }
     };
 
@@ -279,12 +279,12 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
             const response = await api.post('/admin/ai-chat', { message: text, history }, {
                 headers: { Authorization: `Bearer ${token}` }
             });
-            const reply = response.data?.data?.reply || 'Şu anda yanıt alamadım, birazdan tekrar dener misin?';
+            const reply = response.data?.data?.reply || 'Åu anda yanÄ±t alamadÄ±m, birazdan tekrar dener misin?';
             const actions = response.data?.data?.actions || [];
             pushBot(reply, undefined, actions);
         } catch (error) {
             console.error('AI chat failed:', error);
-            pushBot('Üzgünüm, şu anda bir sorun oluştu. Lütfen tekrar dene.');
+            pushBot('ÃœzgÃ¼nÃ¼m, ÅŸu anda bir sorun oluÅŸtu. LÃ¼tfen tekrar dene.');
         }
     };
 
@@ -316,8 +316,8 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
             <button
                 type="button"
                 className={`chat-launcher${open ? ' open' : ''}`}
-                title="Öztürk AI"
-                aria-label={open ? 'Öztürk AI sohbetini kapat' : 'Öztürk AI sohbetini aç'}
+                title="Ã–ztÃ¼rk AI"
+                aria-label={open ? 'Ã–ztÃ¼rk AI sohbetini kapat' : 'Ã–ztÃ¼rk AI sohbetini aÃ§'}
                 onClick={() => setOpen((prev) => !prev)}
             >
                 {open ? <X size={22} /> : <Bot size={24} />}
@@ -331,8 +331,8 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
                             <Bot size={20} />
                         </div>
                         <div className="chat-header__info">
-                            <strong>Öztürk AI</strong>
-                            <span><i className="chat-online-dot" /> Çevrimiçi</span>
+                            <strong>Ã–ztÃ¼rk AI</strong>
+                            <span><i className="chat-online-dot" /> Ã‡evrimiÃ§i</span>
                         </div>
                         <button type="button" className="chat-icon-btn" title="Yeni sohbet" aria-label="Yeni sohbet" onClick={newChat}>
                             <Plus size={17} />
@@ -344,7 +344,7 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
 
                     <div className="chat-quickbar">
                         <button type="button" className="chat-quick-toggle" onClick={() => setShowQuick((prev) => !prev)}>
-                            <Sparkles size={13} /> Öneriler
+                            <Sparkles size={13} /> Ã–neriler
                         </button>
                         {showQuick && (
                             <div className="chat-quick-menu">
@@ -367,7 +367,7 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
                         {messages.length === 0 && (
                             <div className="chat-empty">
                                 <Bot size={26} />
-                                <span>Merhaba! Sana nasıl yardımcı olabilirim?</span>
+                                <span>Merhaba! Sana nasÄ±l yardÄ±mcÄ± olabilirim?</span>
                             </div>
                         )}
                         {messages.map((message) => (
@@ -388,7 +388,7 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
                                             onClick={() => copyMessage(message)}
                                         >
                                             {copiedId === message.id ? <Check size={12} /> : <Copy size={12} />}
-                                            <span>{copiedId === message.id ? 'Kopyalandı' : 'Kopyala'}</span>
+                                            <span>{copiedId === message.id ? 'KopyalandÄ±' : 'Kopyala'}</span>
                                         </button>
                                     )}
                                     {message.time && <span className="chat-time">{message.time}</span>}
@@ -458,7 +458,7 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
                                 }
                             }}
                         />
-                        <button type="button" className="chat-send-btn" aria-label="Gönder" disabled={!input.trim() || loading} onClick={() => send()}>
+                        <button type="button" className="chat-send-btn" aria-label="GÃ¶nder" disabled={!input.trim() || loading} onClick={() => send()}>
                             <Send size={17} />
                         </button>
                     </div>

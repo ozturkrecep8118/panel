@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
@@ -60,7 +60,7 @@ const emptyForm = {
 };
 
 const slugify = (text) => {
-    const map = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'Ç': 'c', 'Ğ': 'g', 'İ': 'i', 'Ö': 'o', 'Ş': 's', 'Ü': 'u' };
+    const map = { 'Ã§': 'c', 'ÄŸ': 'g', 'Ä±': 'i', 'Ã¶': 'o', 'ÅŸ': 's', 'Ã¼': 'u', 'Ã‡': 'c', 'Ä': 'g', 'Ä°': 'i', 'Ã–': 'o', 'Å': 's', 'Ãœ': 'u' };
     return String(text || '')
         .split('')
         .map((ch) => map[ch] || ch)
@@ -465,7 +465,7 @@ const PagesPage = () => {
             const url = res.data?.data?.url;
             if (url) setForm((f) => ({ ...f, cover_image: url }));
         } catch (e) {
-            toast.error(t('pages.pagesModule.uploadFailed') || 'Yükleme başarısız');
+            toast.error(t('pages.pagesModule.uploadFailed') || 'YÃ¼kleme baÅŸarÄ±sÄ±z');
         } finally {
             setCoverUploading(false);
             if (coverInputRef.current) coverInputRef.current.value = '';
@@ -602,7 +602,7 @@ const PagesPage = () => {
                                         <select value={form.parent_id} onChange={(e) => { const v = e.target.value; setForm((f) => ({ ...f, parent_id: v })); if (v) setExpanded((p) => ({ ...p, [Number(v)]: true })); }}>
                                             <option value="">{t('pages.pagesModule.noParentRoot')}</option>
                                             {parentOptions.map((o) => (
-                                                <option key={o.id} value={o.id}>{`${'— '.repeat(o.depth)}${o.title}`}</option>
+                                                <option key={o.id} value={o.id}>{`${'â€” '.repeat(o.depth)}${o.title}`}</option>
                                             ))}
                                         </select>
                                     </label>
@@ -803,3 +803,8 @@ const PagesPage = () => {
 };
 
 export default PagesPage;
+
+
+
+
+
