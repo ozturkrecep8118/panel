@@ -9,8 +9,8 @@ import { DEFAULT_THEME, normalizeHexColor } from '../utils/theme';
 const SITE_LOGO_FALLBACK = `${import.meta.env.BASE_URL}logo.svg`;
 
 const SIDE_LOGO_OPTIONS = [
-    { key: 'logo_light', label: 'Açık Zemin', desc: 'Site Ayarlarındaki açık zemin logosu', icon: Sun },
-    { key: 'logo_dark', label: 'Koyu Zemin', desc: 'Site Ayarlarındaki koyu zemin logosu', icon: Moon }
+    { key: 'logo_light', label: 'Açık Zemin', desc: 'Site Ayarlar?ındaki açık zemin logosu', icon: Sun },
+    { key: 'logo_dark', label: 'Koyu Zemin', desc: 'Site Ayarlar?ındaki koyu zemin logosu', icon: Moon }
 ];
 
 const defaultSignature = {
@@ -1725,7 +1725,7 @@ const MailSignaturePage = () => {
                         {activeSection && (
                             <div className={`sig-menu-pop${menuUp ? ' sig-menu-pop--up' : ''}`} style={{ left: menuLeft }}>
                                 <div className="sig-menu-pop-head">
-                                    <span>{EDITOR_MENUS.find((m) => m.key === activeSection)?.label || 'Ayarlar'}</span>
+                                    <span>{EDITOR_MENUS.find((m) => m.key === activeSection)?.label || 'Ayarlar?'}</span>
                                     <button type="button" className="sig-menu-close" onClick={() => setActiveSection('')} aria-label="Kapat">✕</button>
                                 </div>
                                 <div className="sig-editor-panel" style={{ maxHeight: Math.max(80, menuMaxH - 40) }}>

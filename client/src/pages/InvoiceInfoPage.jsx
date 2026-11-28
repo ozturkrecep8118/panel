@@ -186,8 +186,8 @@ const InvoiceInfoPage = () => {
                                 <img src={siteLogos.logo_dark} alt="Site logosu (koyu zemin)" />
                             </div>
                         )}
-                        <p className="invoice-logo-note">Logo Site AyarlarÄ±'nda yÃ¶netilir.</p>
-                        <Link to="/admin/settings" className="btn btn-secondary invoice-logo-link">Site AyarlarÄ±'na Git</Link>
+                        <p className="invoice-logo-note">Logo Site Ayarlar?Ä±'nda yÃ¶netilir.</p>
+                        <Link to="/admin/settings" className="btn btn-secondary invoice-logo-link">Site Ayarlar?Ä±'na Git</Link>
                     </div>
                 </aside>
             </div>

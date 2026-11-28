@@ -196,7 +196,7 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
             });
 
             setFlow(null);
-            pushBot(`TamamdÄ±r! **${data.label}** hesabÄ± kaydedildi:\n\`${data.url}\`\n\nSite AyarlarÄ± > Sosyal Medya HesaplarÄ± bÃ¶lÃ¼mÃ¼nden gÃ¶rebilir, sÄ±ralayabilir veya silebilirsin.`);
+            pushBot(`TamamdÄ±r! **${data.label}** hesabÄ± kaydedildi:\n\`${data.url}\`\n\nSite Ayarlar?Ä± > Sosyal Medya HesaplarÄ± bÃ¶lÃ¼mÃ¼nden gÃ¶rebilir, sÄ±ralayabilir veya silebilirsin.`);
         } catch (error) {
             console.error('Chat social save failed:', error);
             pushBot('KaydÄ± oluÅŸtururken bir sorun oluÅŸtu. LÃ¼tfen tekrar dener misin');
