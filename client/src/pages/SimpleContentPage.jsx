@@ -381,7 +381,7 @@ const readCookie = (key) => {
                         <input
                             type="text"
                             inputMode="numeric"
-                            value={base  ''}
+                            value={base ?? ''}
                             placeholder={f.placeholder ? t(`pages.${f.placeholder}`) : ''}
                             onChange={(e) => {
                                 const v = e.target.value.replace(/[^\d.,]/g, '');
