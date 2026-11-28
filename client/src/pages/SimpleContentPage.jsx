@@ -128,7 +128,7 @@ const SimpleContentPage = ({ module, embedded = false }) => {
                 const res = await api.get(endpoint, { headers: { Authorization: `Bearer ${token}` } });
                 if (!cancelled) {
                     let loadedData = res.data.data || {};
-                    loadedData = { ...loadedData, active: loadedData.active === undefined  true : Boolean(loadedData.active) };
+                    loadedData = { ...loadedData, active: loadedData.active === undefined ? true : Boolean(loadedData.active) };
                     if (module === 'cookiePolicy') {
                         const saved = loadedData.translations[mainLang] || {};
                         loadedData = {
@@ -248,7 +248,7 @@ const readCookie = (key) => {
     const validateForm = () => {
         const errors = {};
         (config.fields || []).forEach((field) => {
-            const value = field.trans  data.translations.[mainLang].[field.key] : data.[field.key];
+            const value = field.trans ? data.translations.[mainLang].[field.key] : data.[field.key];
             const error = validateField(field, value, t);
             if (error) errors[field.key] = error;
         });
@@ -317,9 +317,9 @@ const readCookie = (key) => {
             case 'tags':
                 return (
                     <TagsInput
-                        value={Array.isArray(base)  base : []}
+                        value={Array.isArray(base) ? base : []}
                         onChange={(tags) => set(f.key, tags)}
-                        placeholder={f.placeholder  t(`pages.${f.placeholder}`) : t('pages.cmAddTag')}
+                        placeholder={f.placeholder ? t(`pages.${f.placeholder}`) : t('pages.cmAddTag')}
                         sensitive={f.sensitive}
                     />
                 );
@@ -327,7 +327,7 @@ const readCookie = (key) => {
                 if (f.optionsFrom === 'languages') {
                     return (
                         <LanguagePicker
-                            value={Array.isArray(base)  base : []}
+                            value={Array.isArray(base) ? base : []}
                             onChange={(val) => set(f.key, val)}
                             siteLanguages={languages}
                         />
@@ -335,10 +335,10 @@ const readCookie = (key) => {
                 }
                 return (
                     <MultiSelect
-                        value={Array.isArray(base)  base : []}
+                        value={Array.isArray(base) ? base : []}
                         onChange={(val) => set(f.key, val)}
                         options={f.options || []}
-                        placeholder={f.placeholder  t(`pages.${f.placeholder}`) : undefined}
+                        placeholder={f.placeholder ? t(`pages.${f.placeholder}`) : undefined}
                     />
                 );
             case 'file':
@@ -370,7 +370,7 @@ const readCookie = (key) => {
                                 <input type="checkbox" checked={Boolean(base)} onChange={(e) => set(f.key, e.target.checked)} />
                                 <span className="cm-toggle-thumb" />
                             </div>
-                            <span className="cm-toggle-status">{Boolean(base)  t('pages.cmActive') : t('pages.cmInactive')}</span>
+                            <span className="cm-toggle-status">{Boolean(base) ? t('pages.cmActive') : t('pages.cmInactive')}</span>
                         </label>
                     </div>
                 );
@@ -382,7 +382,7 @@ const readCookie = (key) => {
                             type="text"
                             inputMode="numeric"
                             value={base  ''}
-                            placeholder={f.placeholder  t(`pages.${f.placeholder}`) : ''}
+                            placeholder={f.placeholder ? t(`pages.${f.placeholder}`) : ''}
                             onChange={(e) => {
                                 const v = e.target.value.replace(/[^\d.,]/g, '');
                                 set(f.key, v);
@@ -502,7 +502,7 @@ const readCookie = (key) => {
                     <input
                         type="text"
                         value={base || ''}
-                        placeholder={f.placeholder  t(`pages.${f.placeholder}`) : ''}
+                        placeholder={f.placeholder ? t(`pages.${f.placeholder}`) : ''}
                         onChange={(e) => setMain(f, e.target.value)}
                     />
                 );
@@ -511,12 +511,12 @@ const readCookie = (key) => {
 
     const gtLayout = String(data.layout || 'floating');
     const gtPos = String(data.position || 'bottom-right');
-    const gtSelected = (Array.isArray(data.languages)  data.languages : []).map((c) => String(c).toLowerCase()).filter(Boolean);
+    const gtSelected = (Array.isArray(data.languages) ? data.languages : []).map((c) => String(c).toLowerCase()).filter(Boolean);
     const siteLangs = languages.filter((l) => l.active !== false);
     const gtPageLang = String(data.pageLanguage || '').toLowerCase() || (languages.find((l) => l.isMain).code || 'tr').toLowerCase();
-    const gtPreviewLangs = (gtSelected.length  gtSelected : siteLangs.map((l) => String(l.code).toLowerCase()))
+    const gtPreviewLangs = (gtSelected.length ? gtSelected : siteLangs.map((l) => String(l.code).toLowerCase()))
         .map((code) => siteLangs.find((l) => String(l.code).toLowerCase() === code) || { code, name: code.toUpperCase() })
-        .sort((a, b) => (String(a.code).toLowerCase() === gtPageLang  -1 : String(b.code).toLowerCase() === gtPageLang  1 : 0));
+        .sort((a, b) => (String(a.code).toLowerCase() === gtPageLang ? -1 : String(b.code).toLowerCase() === gtPageLang  1 : 0));
 
     return (
         <div className="page cm-page">
@@ -537,7 +537,7 @@ const readCookie = (key) => {
                     <div className="cm-simple-panel">
                         <div className="cm-simple-status">
                             <span className={`cm-big-badge${data.active  ' on' : ''}`}>
-                                {data.active  t('common.active') : t('common.inactive')}
+                                {data.active ? t('common.active') : t('common.inactive')}
                             </span>
                             <label className={`cm-hero-switch${data.active  ' on' : ''}`}>
                                 <input type="checkbox" checked={Boolean(data.active)} onChange={(e) => set('active', e.target.checked)} />
@@ -640,7 +640,7 @@ const readCookie = (key) => {
                                                     )}
                                                     <iframe className="cm-ig-frame" src={srcMatch[1]} title="instagram-preview" width="100%" height="480" onLoad={() => setIgLoaded(true)} />
                                                 </>
-                                            ) : data.embedCode  (
+                                            ) : data.embedCode ? (
                                                 <div dangerouslySetInnerHTML={{ __html: data.embedCode }} />
                                             ) : (
                                                 <div className="cm-ig-grid">{Array.from({ length: 6 }).map((_, i) => <div className="cm-ig-tile" key={i}><ImageTone /></div>)}</div>

@@ -32,7 +32,7 @@ export const normalizeHexColor = (value, fallback = '') => {
     if (/^[0-9a-fA-F]{1,5}$/.test(body)) {
         const padded = body.padEnd(6, '0');
         if (body.length <= 5 && padded.length === 6) {
-            return body.length >= 2  `#${padded}` : fallback;
+            return body.length >= 2 ? `#${padded}` : fallback;
         }
     }
 

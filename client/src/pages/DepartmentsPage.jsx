@@ -179,7 +179,7 @@ const DepartmentsPage = () => {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setDepartments((prev) => sortedDepartments(prev.map((item) => (
-                item.id === department.id  { ...item, status: nextStatus } : item
+                item.id === department.id ? { ...item, status: nextStatus } : item
             ))));
         } catch (error) {
             console.error('Department status update failed:', error);
@@ -360,7 +360,7 @@ const DepartmentsPage = () => {
                                         aria-label={showPassword ? 'ParolayÄ± gizle' : 'ParolayÄ± gÃ¶ster'}
                                         onClick={() => setShowPassword((prev) => !prev)}
                                     >
-                                        {showPassword  <EyeOff size={16} /> : <Eye size={16} />}
+                                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                                     </button>
                                 </div>
                             </label>
@@ -402,7 +402,7 @@ const DepartmentsPage = () => {
                                         <tr
                                             key={department.id}
                                             draggable
-                                            className={draggedDepartmentId === department.id  'dragging' : ''}
+                                            className={draggedDepartmentId === department.id ? 'dragging' : ''}
                                             onDragStart={() => setDraggedDepartmentId(department.id)}
                                             onDragOver={(event) => event.preventDefault()}
                                             onDrop={() => {

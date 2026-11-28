@@ -40,12 +40,12 @@ const GalleryPage = () => {
     const allSelected = visibleItems.length > 0 && visibleIds.every((id) => selectedIds.includes(id));
 
     const toggleSelect = (id) => {
-        setSelectedIds((prev) => (prev.includes(id)  prev.filter((entry) => entry !== id) : [...prev, id]));
+        setSelectedIds((prev) => (prev.includes(id) ? prev.filter((entry) => entry !== id) : [...prev, id]));
     };
 
     const toggleSelectAll = () => {
         setSelectedIds((prev) => (allSelected
-             prev.filter((id) => !visibleIds.includes(id))
+            ? prev.filter((id) => !visibleIds.includes(id))
             : [...new Set([...prev, ...visibleIds])]));
     };
 
@@ -54,7 +54,7 @@ const GalleryPage = () => {
     });
 
     const photoSrc = (url) => (
-        url + (imageVersion  `${url.includes('')  '&' : ''}v=${imageVersion}` : '')
+        url + (imageVersion ? `${url.includes('')  '&' : ''}v=${imageVersion}` : '')
     );
 
     const loadData = async () => {
@@ -180,7 +180,7 @@ const GalleryPage = () => {
         try {
             await api.put(`/admin/gallery/photos/${item.id}/status`, { status: nextStatus }, getAuthHeaders());
             setItems((prev) => sortGalleryItems(prev.map((entry) => (
-                entry.id === item.id  { ...entry, status: nextStatus } : entry
+                entry.id === item.id ? { ...entry, status: nextStatus } : entry
             ))));
         } catch (error) {
             console.error('Gallery status update failed:', error);
@@ -298,7 +298,7 @@ const GalleryPage = () => {
                                 <input type="checkbox" checked={allSelected} onChange={toggleSelectAll} />
                                 <span>TÃ¼mÃ¼nÃ¼ SeÃ§</span>
                             </label>
-                            <span className="gallery-selected-count">{selectedCount  `${selectedCount} fotoÄŸraf seÃ§ildi` : ''}</span>
+                            <span className="gallery-selected-count">{selectedCount ? `${selectedCount} fotoÄŸraf seÃ§ildi` : ''}</span>
                             <div className="gallery-bulk-actions">
                                 <button
                                     type="button"

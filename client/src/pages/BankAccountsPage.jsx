@@ -268,7 +268,7 @@ const BankAccountsPage = () => {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setAccounts((prev) => sortedAccounts(prev.map((item) => (
-                item.id === account.id  { ...item, status: nextStatus } : item
+                item.id === account.id ? { ...item, status: nextStatus } : item
             ))));
         } catch (error) {
             console.error('Bank account status update failed:', error);
@@ -338,7 +338,7 @@ const BankAccountsPage = () => {
 
     const groupCode = (value = '') => {
         const clean = formatIban(value);
-        return clean  clean.replace(/(.{4})/g, '$1 ').trim() : '';
+        return clean ? clean.replace(/(.{4})/g, '$1 ').trim() : '';
     };
 
     if (loading) {
@@ -347,8 +347,8 @@ const BankAccountsPage = () => {
 
     const previewBank = form.bank_name.trim();
     const previewHolder = form.account_holder.trim();
-    const previewAccount = form.account_number.trim()  groupCode(form.account_number) : '';
-    const previewIban = form.iban.trim()  groupCode(form.iban) : '';
+    const previewAccount = form.account_number.trim() ? groupCode(form.account_number) : '';
+    const previewIban = form.iban.trim() ? groupCode(form.iban) : '';
     const selectedBankMeta = BANK_META[form.bank_name] || null;
     const currentAccLen = accLengthFor(form.bank_name);
 
@@ -441,7 +441,7 @@ const BankAccountsPage = () => {
 
                     <div
                         className="bank-card-preview"
-                        style={selectedBankMeta  { background: `linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.3) 100%), ${selectedBankMeta.color}` } : undefined}
+                        style={selectedBankMeta ? { background: `linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.3) 100%), ${selectedBankMeta.color}` } : undefined}
                     >
                         <div className="bcp-row">
                             <div className="bcp-bank-side">
@@ -527,7 +527,7 @@ const BankAccountsPage = () => {
                                     <tr
                                         key={account.id}
                                         draggable
-                                        className={draggedAccountId === account.id  'dragging' : ''}
+                                        className={draggedAccountId === account.id ? 'dragging' : ''}
                                         onDragStart={() => setDraggedAccountId(account.id)}
                                         onDragOver={(event) => event.preventDefault()}
                                         onDrop={() => {

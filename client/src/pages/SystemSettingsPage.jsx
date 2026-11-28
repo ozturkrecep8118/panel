@@ -24,7 +24,7 @@ const SYSTEM_SETTINGS_GROUP = 'system';
 const toBoolean = (value) => value === '1' || value === true || value === 'true';
 
 const stableStringify = (value) => {
-    if (value === null || typeof value !== 'object') return JSON.stringify(value  null);
+    if (value === null || typeof value !== 'object') return JSON.stringify(value ?? null);
     if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
     return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
 };
@@ -67,7 +67,7 @@ const SystemSettingsPage = () => {
                     smtp_port: values.smtp_port || '',
                     smtp_username: '',
                     smtp_password: '',
-                    smtp_secure: values.smtp_secure === undefined  false : toBoolean(values.smtp_secure),
+                    smtp_secure: values.smtp_secure === undefined ? false : toBoolean(values.smtp_secure),
                     smtp_sender_name: values.smtp_sender_name || ''
                 };
 
@@ -275,7 +275,7 @@ const SystemSettingsPage = () => {
                                             onClick={() => setShowSmtpPassword((prev) => !prev)}
                                             aria-label={showSmtpPassword ? 'Åifreyi gizle' : 'Åifreyi gÃ¶ster'}
                                         >
-                                            {showSmtpPassword  <EyeOff size={15} /> : <Eye size={15} />}
+                                            {showSmtpPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                                         </button>
                                     </div>
                                     <small className="smtp-keep-hint">BoÅŸ bÄ±rakÄ±lÄ±rsa kayÄ±tlÄ± ÅŸifre korunur</small>

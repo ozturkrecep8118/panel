@@ -63,7 +63,7 @@ const buildProfileUrl = (platformValue, rawValue) => {
     if (/^https:\/\//i.test(trimmed)) return trimmed;
     const platform = PLATFORMS.find((item) => item.value === platformValue);
     const handle = trimmed.replace(/^@/, '').replace(/^\/+/, '');
-    return platform  platform.build(handle) : trimmed;
+    return platform ? platform.build(handle) : trimmed;
 };
 
 const STORAGE_KEY = 'chatHistory';
@@ -85,7 +85,7 @@ const nowTime = () => new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', 
 
 const ChatWidget = ({ open: openProp, onOpenChange }) => {
     const [internalOpen, setInternalOpen] = useState(false);
-    const open = openProp !== undefined  openProp : internalOpen;
+    const open = openProp !== undefined ? openProp : internalOpen;
     const setOpen = (value) => {
         if (onOpenChange) {
             onOpenChange(typeof value === 'function'  value(open) : value);
@@ -183,7 +183,7 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
             try {
                 const settingsResponse = await api.get('/admin/settings');
                 const list = settingsResponse.data.data.socialMedia || [];
-                sortOrder = list.length  Math.max(...list.map((item) => Number(item.sort_order) || 1)) + 1 : 1;
+                sortOrder = list.length ? Math.max(...list.map((item) => Number(item.sort_order) || 1)) + 1 : 1;
             } catch (settingsError) {
                 console.error('Settings fetch failed during social save:', settingsError);
             }
@@ -320,7 +320,7 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
                 aria-label={open ? 'Ã–ztÃ¼rk AI sohbetini kapat' : 'Ã–ztÃ¼rk AI sohbetini aÃ§'}
                 onClick={() => setOpen((prev) => !prev)}
             >
-                {open  <X size={22} /> : <Bot size={24} />}
+                {open ? <X size={22} /> : <Bot size={24} />}
                 {!open && <span className="chat-launcher-dot" />}
             </button>
 
@@ -387,7 +387,7 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
                                             title="Kopyala"
                                             onClick={() => copyMessage(message)}
                                         >
-                                            {copiedId === message.id  <Check size={12} /> : <Copy size={12} />}
+                                            {copiedId === message.id ? <Check size={12} /> : <Copy size={12} />}
                                             <span>{copiedId === message.id ? 'KopyalandÄ±' : 'Kopyala'}</span>
                                         </button>
                                     )}

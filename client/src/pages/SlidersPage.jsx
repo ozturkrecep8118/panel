@@ -147,7 +147,7 @@ const SlidersPage = () => {
         try {
             await api.put(`/admin/sliders/${item.id}/status`, { status: nextStatus }, getAuthHeaders());
             setItems((prev) => sortSliderItems(prev.map((entry) => (
-                entry.id === item.id  { ...entry, status: nextStatus } : entry
+                entry.id === item.id ? { ...entry, status: nextStatus } : entry
             ))));
         } catch (error) {
             console.error('Slider status update failed:', error);
@@ -333,7 +333,7 @@ const SlidersPage = () => {
                                     <span>{uploadingField === 'web_image'  'YÃ¼kleniyor...' : form.web_image ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                 </label>
                                 <div className="image-preview slider-image-preview">
-                                    {form.web_image  <img src={form.web_image} alt="Web gÃ¶rseli Ã¶nizleme" /> : <span>Ã–nizleme yok</span>}
+                                    {form.web_image ? <img src={form.web_image} alt="Web gÃ¶rseli Ã¶nizleme" /> : <span>Ã–nizleme yok</span>}
                                 </div>
                             </div>
 
@@ -353,7 +353,7 @@ const SlidersPage = () => {
                                     <span>{uploadingField === 'mobile_image'  'YÃ¼kleniyor...' : form.mobile_image ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                 </label>
                                 <div className="image-preview slider-image-preview">
-                                    {form.mobile_image  <img src={form.mobile_image} alt="Mobil gÃ¶rseli Ã¶nizleme" /> : <span>Ã–nizleme yok</span>}
+                                    {form.mobile_image ? <img src={form.mobile_image} alt="Mobil gÃ¶rseli Ã¶nizleme" /> : <span>Ã–nizleme yok</span>}
                                 </div>
                             </div>
                         </div>
@@ -416,7 +416,7 @@ const SlidersPage = () => {
                     {form.type === 'slider'  (
                         <div
                             className={`sp-slider${previewImage  '' : ' sp-empty'}${device === 'mobile'  ' sp-mobile' : ''}`}
-                            style={previewImage  { backgroundImage: `url(${previewImage})` } : undefined}
+                            style={previewImage ? { backgroundImage: `url(${previewImage})` } : undefined}
                         >
                             <div className="sp-overlay">
                                 {previewKicker && <span className="sp-kicker">{previewKicker}</span>}
@@ -430,7 +430,7 @@ const SlidersPage = () => {
                     ) : (
                         <div
                             className={`sp-banner${previewImage  '' : ' sp-empty'}${device === 'mobile'  ' sp-mobile' : ''}`}
-                            style={previewImage  { backgroundImage: `url(${previewImage})` } : undefined}
+                            style={previewImage ? { backgroundImage: `url(${previewImage})` } : undefined}
                         >
                             <div className="sp-overlay sp-overlay--banner">
                                 <div className="sp-banner-text">
