@@ -1071,7 +1071,7 @@ const ContentModulePage = ({ module }) => {
                     </div>
                 ) : filtered.length === 0 ? (
                     <EmptyState title={t(`pages.${config.emptyText}`)} description={t('pages.cmEmptyDesc')} />
-                ) : view === 'grid'  (
+                ) : view === 'grid' ? (
                     <div className="cm-grid">{filtered.map((item) => renderItemCard(item))}</div>
                 ) : (
                     <div className="cm-list">
