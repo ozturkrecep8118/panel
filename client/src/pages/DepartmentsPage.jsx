@@ -127,7 +127,7 @@ const DepartmentsPage = () => {
         username: department.user_username || '',
         password: '',
         role_id: String(department.user_role_id || ''),
-        status: department.status  1 : 0,
+        status: department.status ? 1 : 0,
         sort_order: Number(department.sort_order) || 0
     });
 

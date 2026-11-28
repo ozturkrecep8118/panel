@@ -294,7 +294,7 @@ const PagesPage = () => {
                 ...form,
                 slug,
                 parent_id: form.parent_id  Number(form.parent_id) : null,
-                status: form.status  1 : 0,
+                status: form.status ? 1 : 0,
                 show_in_menu: form.show_in_menu  1 : 0,
                 show_in_footer: form.show_in_footer  1 : 0,
                 is_indexed: form.is_indexed  1 : 0,

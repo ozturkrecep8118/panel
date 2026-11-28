@@ -165,7 +165,7 @@ const BankAccountsPage = () => {
             currency: account.currency || 'TRY',
             description: account.description || '',
             sort_order: Number(account.sort_order) || 0,
-            status: account.status  1 : 0
+            status: account.status ? 1 : 0
         });
         setSavedForm({
             bank_name: account.bank_name || '',
@@ -177,7 +177,7 @@ const BankAccountsPage = () => {
             currency: account.currency || 'TRY',
             description: account.description || '',
             sort_order: Number(account.sort_order) || 0,
-            status: account.status  1 : 0
+            status: account.status ? 1 : 0
         });
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
