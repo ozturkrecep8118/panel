@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
@@ -32,7 +32,7 @@ const LoginPage = () => {
             setUser(user);
             navigate('/admin/dashboard');
         } catch (err) {
-            const message = err.response.data.message || 'Giri? ba?ar?s?z oldu.';
+            const message = err?.response?.data?.message || 'GiriÅŸ baÅŸarÄ±sÄ±z oldu.';
             setError(message);
             toast.error(message);
         } finally {
@@ -84,7 +84,7 @@ const LoginPage = () => {
                         placeholder={t('auth.password')}
                     />
                     <button className="btn" type="submit" disabled={loading}>
-                        {loading  t('auth.loading') : t('auth.submit')}
+                        {loading ? t('auth.loading') : t('auth.submit')}
                     </button>
                 </form>
             </div>
