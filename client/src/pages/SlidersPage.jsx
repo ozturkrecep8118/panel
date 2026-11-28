@@ -505,8 +505,8 @@ const SlidersPage = () => {
                                             {item.subtitle && <div className="cell-sub">{item.subtitle}</div>}
                                         </td>
                                         <td>
-                                            <span className={`badge ${item.type === 'banner'  'badge-warn' : 'badge-success'}`}>
-                                                {item.type === 'banner'  'Banner' : 'Slider'}
+                                            <span className={`badge ${item.type === 'banner' ? 'badge-warn' : 'badge-success'}`}>
+                                                {item.type === 'banner' ? 'Banner' : 'Slider'}
                                             </span>
                                         </td>
                                         <td>{item.link_url || 'â€”'}</td>
@@ -562,7 +562,7 @@ const SlidersPage = () => {
                 title="Geri DÃ¶nÃ¼ÅŸÃ¼m - FotoÄŸraf YÃ¶netimi"
                 items={trashedItems}
                 getPrimary={(item) => item.title || ''}
-                getSecondary={(item) => (item.type === 'banner'  'Banner' : 'Slider')}
+                getSecondary={(item) => (item.type === 'banner' ? 'Banner' : 'Slider')}
                 getThumbnail={(item) => item.web_image || item.mobile_image}
                 onClose={() => setShowTrash(false)}
                 onRestore={handleRestoreItem}
