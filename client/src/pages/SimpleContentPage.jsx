@@ -573,7 +573,7 @@ const readCookie = (key) => {
                                                     {foreignLangs.map((lang) => (
                                                         <div className="cm-trans-row" key={lang.code}>
                                                             <span className="cm-trans-flag"><Flag lang={lang.code} size="sm" /></span>
-                                                            {f.type === 'richtext'  (
+                                                            {f.type === 'richtext' ? (
                                                                 <div className="cm-richtext cm-richtext--sm">
                                                                     <ReactQuill theme="snow" value={readTrans(lang.code.toLowerCase(), f) || ''} onChange={(v) => setTrans(lang.code.toLowerCase(), f.key, v)} />
                                                                 </div>
@@ -633,7 +633,7 @@ const readCookie = (key) => {
                                             const srcMatch = String(data.embedCode || '').match(/src="([^"]+)"/) || null;
                                             return (
                                                 <div className="cm-ig-embed-wrap">
-                                                    {srcMatch  (
+                                                    {srcMatch ? (
                                                         <>
                                                             {!igLoaded && (
                                                                 <div className="cm-ig-grid cm-ig-grid-back">
