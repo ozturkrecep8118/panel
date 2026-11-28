@@ -231,7 +231,7 @@ const GT_LANGUAGES = [
     { code: 'cs', name: 'Čeština' },
     { code: 'sk', name: 'Slovenčina' },
     { code: 'hu', name: 'Magyar' },
-    { code: 'ro', name: 'Română' },
+    { code: 'ro', name: 'Rom?n?' },
     { code: 'bg', name: 'Български' },
     { code: 'sr', name: 'Српски' },
     { code: 'hr', name: 'Hrvatski' },
