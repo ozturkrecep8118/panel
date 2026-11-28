@@ -966,7 +966,7 @@ const ContentModulePage = ({ module }) => {
     const readDisplay = (item, key) => {
         const f = (config.fields || []).find((x) => x.key === key);
         if (!f || f.type !== 'select') return '';
-        const opt = (f.options || []).find((o) => o.value === item.extra.[key]);
+        const opt = (f.options || []).find((o) => o.value === item.extra?.[key]);
         return opt ? t(`pages.${opt.label}`) : (item.extra?.[key] || '');
     };
 
