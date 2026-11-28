@@ -110,7 +110,7 @@ const InvoiceInfoPage = () => {
             const payload = {
                 settings: Object.entries(form).map(([key_name, key_value]) => ({
                     key_name,
-                    key_value: typeof key_value === 'boolean' ? (key_value ? '1' : '0') : String(key_value ?? ''),
+                    key_value: typeof key_value === 'boolean'  (key_value ? '1' : '0') : String(key_value  ''),
                     group_name: 'institution'
                 }))
             };
@@ -159,7 +159,7 @@ const InvoiceInfoPage = () => {
                             <span className="toggle-label">E-Fatura KayÄ±tlÄ±</span>
                             <button
                                 type="button"
-                                className={`toggle-switch ${form.e_invoice_registered ? 'on' : ''}`}
+                                className={`toggle-switch ${form.e_invoice_registered  'on' : ''}`}
                                 onClick={() => setForm((prev) => ({ ...prev, e_invoice_registered: !prev.e_invoice_registered }))}
                                 aria-label="E-fatura kayÄ±t durumunu deÄŸiÅŸtir"
                             >
@@ -175,8 +175,8 @@ const InvoiceInfoPage = () => {
                             <label className="upload-label">Kurum Logosu</label>
                         </div>
                         <div className="image-preview" style={{ minHeight: 120 }}>
-                            {siteLogos.logo_light ? (
-                                <img src={siteLogos.logo_light} alt="Site logosu (a??k zemin)" />
+                            {siteLogos.logo_light  (
+                                <img src={siteLogos.logo_light} alt="Site logosu (ak zemin)" />
                             ) : (
                                 <span>Ã–nizleme yok</span>
                             )}

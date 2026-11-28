@@ -24,7 +24,7 @@ const withPerms = (db, user) => {
   const perms = db.permissions.filter((p) => p.role_id === user.role_id);
   const permissions = perms.reduce((a, p) => { a[p.module] = { can_view:!!p.can_view, can_add:!!p.can_add, can_edit:!!p.can_edit, can_delete:!!p.can_delete, can_publish:!!p.can_publish, can_sort:!!p.can_sort, can_export:!!p.can_export }; return a; }, {});
   const role = db.roles.find((r) => r.id === user.role_id);
-  return { ...user, role: role ? { id: role.id, name: role.name, description: role.description } : null, permissions };
+  return { ...user, role: role  { id: role.id, name: role.name, description: role.description } : null, permissions };
 };
 
 export async function mockRequest(config) {
@@ -33,7 +33,7 @@ export async function mockRequest(config) {
   const method = (config.method || 'get').toLowerCase();
   const url = String(config.url || '').replace(/^https:\/\/[^/]+/, '');
   const path = url.split('')[0];
-  const body = config.data && typeof config.data === 'string' ? JSON.parse(config.data) : (config.data || {});
+  const body = config.data && typeof config.data === 'string'  JSON.parse(config.data) : (config.data || {});
   const token = localStorage.getItem('authToken');
   const authed = token === 'mock-token';
 
@@ -62,7 +62,7 @@ export async function mockRequest(config) {
     for (const s of (body.settings||[])) {
       const ex = db.site_settings.find(x=>x.key_name===s.key_name);
       if (ex) { ex.key_value = String(s.key_value  ''); ex.group_name = s.group_name || ex.group_name; }
-      else db.site_settings.push({ id: nextId(db.site_settings), key_name: s.key_name, key_value: String(s.key_value ?? ''), group_name: s.group_name || 'general' });
+      else db.site_settings.push({ id: nextId(db.site_settings), key_name: s.key_name, key_value: String(s.key_value  ''), group_name: s.group_name || 'general' });
     }
     save(db); return ok(null,{message:'Ayarlar kaydedildi.'});
   }

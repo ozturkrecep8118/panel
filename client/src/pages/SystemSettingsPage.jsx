@@ -24,7 +24,7 @@ const SYSTEM_SETTINGS_GROUP = 'system';
 const toBoolean = (value) => value === '1' || value === true || value === 'true';
 
 const stableStringify = (value) => {
-    if (value === null || typeof value !== 'object') return JSON.stringify(value ?? null);
+    if (value === null || typeof value !== 'object') return JSON.stringify(value  null);
     if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
     return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
 };
@@ -67,7 +67,7 @@ const SystemSettingsPage = () => {
                     smtp_port: values.smtp_port || '',
                     smtp_username: '',
                     smtp_password: '',
-                    smtp_secure: values.smtp_secure === undefined ? false : toBoolean(values.smtp_secure),
+                    smtp_secure: values.smtp_secure === undefined  false : toBoolean(values.smtp_secure),
                     smtp_sender_name: values.smtp_sender_name || ''
                 };
 
@@ -119,11 +119,11 @@ const SystemSettingsPage = () => {
                 settings: Object.entries(form)
                     .filter(([keyName, keyValue]) => !(
                         (keyName === 'smtp_username' || keyName === 'smtp_password')
-                        && String(keyValue ?? '').trim() === ''
+                        && String(keyValue  '').trim() === ''
                     ))
                     .map(([keyName, keyValue]) => ({
                         key_name: keyName,
-                        key_value: typeof keyValue === 'boolean' ? (keyValue ? '1' : '0') : String(keyValue ?? ''),
+                        key_value: typeof keyValue === 'boolean'  (keyValue ? '1' : '0') : String(keyValue  ''),
                         group_name: SYSTEM_SETTINGS_GROUP
                     }))
             };
@@ -143,11 +143,11 @@ const SystemSettingsPage = () => {
     };
 
     const renderToggleRow = (field, label, disabled = false, title) => (
-        <div className={`sys-toggle-row${disabled ? ' disabled' : ''}`} title={title}>
+        <div className={`sys-toggle-row${disabled  ' disabled' : ''}`} title={title}>
             <span>{label}</span>
             <button
                 type="button"
-                className={`toggle-switch ${form[field] ? 'on' : ''}`}
+                className={`toggle-switch ${form[field]  'on' : ''}`}
                 onClick={() => toggleField(field)}
                 disabled={disabled}
                 aria-label={label}
@@ -161,8 +161,8 @@ const SystemSettingsPage = () => {
         <div className="page">
             <h2>Sistem AyarlarÄ±</h2>
 
-            {loading ? (
-                <div className="card"><p>Y?kleniyor...</p></div>
+            {loading  (
+                <div className="card"><p>Ykleniyor...</p></div>
             ) : (
                 <>
                     <div className="card sys-card">
@@ -185,12 +185,12 @@ const SystemSettingsPage = () => {
                                             )}
                                         </div>
                                         <label className="upload-dropzone">
-                                            <input type="file" accept="image/*" onChange={(e) => handleImageUpload(field, e.target.files?.[0])} />
+                                            <input type="file" accept="image/*" onChange={(e) => handleImageUpload(field, e.target.files.[0])} />
                                             <span className="upload-dropzone__icon">â‡ª</span>
                                             <span>{form[field] ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                         </label>
                                         <div className="image-preview">
-                                            {form[field] ?
+                                            {form[field] 
                                                 <img src={form[field]} alt={`${index}. resim`} />
                                                 : <span className="image-placeholder">{index}. Resim</span>}
                                         </div>
@@ -275,7 +275,7 @@ const SystemSettingsPage = () => {
                                             onClick={() => setShowSmtpPassword((prev) => !prev)}
                                             aria-label={showSmtpPassword ? 'Åifreyi gizle' : 'Åifreyi gÃ¶ster'}
                                         >
-                                            {showSmtpPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                                            {showSmtpPassword  <EyeOff size={15} /> : <Eye size={15} />}
                                         </button>
                                     </div>
                                     <small className="smtp-keep-hint">BoÅŸ bÄ±rakÄ±lÄ±rsa kayÄ±tlÄ± ÅŸifre korunur</small>

@@ -127,7 +127,7 @@ const DepartmentsPage = () => {
         username: department.user_username || '',
         password: '',
         role_id: String(department.user_role_id || ''),
-        status: department.status ? 1 : 0,
+        status: department.status  1 : 0,
         sort_order: Number(department.sort_order) || 0
     });
 
@@ -171,7 +171,7 @@ const DepartmentsPage = () => {
     };
 
     const handleStatusToggle = async (department) => {
-        const nextStatus = Number(department.status ? 1 : 0) === 1 ? 0 : 1;
+        const nextStatus = Number(department.status ? 1 : 0) === 1  0 : 1;
 
         try {
             const token = localStorage.getItem('authToken');
@@ -179,7 +179,7 @@ const DepartmentsPage = () => {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setDepartments((prev) => sortedDepartments(prev.map((item) => (
-                item.id === department.id ? { ...item, status: nextStatus } : item
+                item.id === department.id  { ...item, status: nextStatus } : item
             ))));
         } catch (error) {
             console.error('Department status update failed:', error);
@@ -360,7 +360,7 @@ const DepartmentsPage = () => {
                                         aria-label={showPassword ? 'ParolayÄ± gizle' : 'ParolayÄ± gÃ¶ster'}
                                         onClick={() => setShowPassword((prev) => !prev)}
                                     >
-                                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                                        {showPassword  <EyeOff size={16} /> : <Eye size={16} />}
                                     </button>
                                 </div>
                             </label>
@@ -380,7 +380,7 @@ const DepartmentsPage = () => {
 
             <div className="card">
                 <h3>Departmanlar</h3>
-                {departments.length ? (
+                {departments.length  (
                     <div className="table-scroll">
                         <table className="departments-table">
                             <thead>
@@ -402,7 +402,7 @@ const DepartmentsPage = () => {
                                         <tr
                                             key={department.id}
                                             draggable
-                                            className={draggedDepartmentId === department.id ? 'dragging' : ''}
+                                            className={draggedDepartmentId === department.id  'dragging' : ''}
                                             onDragStart={() => setDraggedDepartmentId(department.id)}
                                             onDragOver={(event) => event.preventDefault()}
                                             onDrop={() => {
@@ -439,12 +439,12 @@ const DepartmentsPage = () => {
                                             <td className="text-center">
                                                 <button
                                                     type="button"
-                                                    className={`badge badge-clickable ${Number(department.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
+                                                    className={`badge badge-clickable ${Number(department.status ? 1 : 0) === 1  'badge-success' : ''}`}
                                                     title="Durumu deÄŸiÅŸtir"
                                                     aria-label={`${department.name} durumunu deÄŸiÅŸtir`}
                                                     onClick={() => handleStatusToggle(department)}
                                                 >
-                                                    {Number(department.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
+                                                    {Number(department.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
                                                 </button>
                                             </td>
                                             <td className="text-center col-actions">

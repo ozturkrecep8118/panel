@@ -165,7 +165,7 @@ const BankAccountsPage = () => {
             currency: account.currency || 'TRY',
             description: account.description || '',
             sort_order: Number(account.sort_order) || 0,
-            status: account.status ? 1 : 0
+            status: account.status  1 : 0
         });
         setSavedForm({
             bank_name: account.bank_name || '',
@@ -177,7 +177,7 @@ const BankAccountsPage = () => {
             currency: account.currency || 'TRY',
             description: account.description || '',
             sort_order: Number(account.sort_order) || 0,
-            status: account.status ? 1 : 0
+            status: account.status  1 : 0
         });
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -260,7 +260,7 @@ const BankAccountsPage = () => {
     };
 
     const handleStatusToggle = async (account) => {
-        const nextStatus = Number(account.status ? 1 : 0) === 1 ? 0 : 1;
+        const nextStatus = Number(account.status ? 1 : 0) === 1  0 : 1;
 
         try {
             const token = localStorage.getItem('authToken');
@@ -268,7 +268,7 @@ const BankAccountsPage = () => {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setAccounts((prev) => sortedAccounts(prev.map((item) => (
-                item.id === account.id ? { ...item, status: nextStatus } : item
+                item.id === account.id  { ...item, status: nextStatus } : item
             ))));
         } catch (error) {
             console.error('Bank account status update failed:', error);
@@ -338,7 +338,7 @@ const BankAccountsPage = () => {
 
     const groupCode = (value = '') => {
         const clean = formatIban(value);
-        return clean ? clean.replace(/(.{4})/g, '$1 ').trim() : '';
+        return clean  clean.replace(/(.{4})/g, '$1 ').trim() : '';
     };
 
     if (loading) {
@@ -347,8 +347,8 @@ const BankAccountsPage = () => {
 
     const previewBank = form.bank_name.trim();
     const previewHolder = form.account_holder.trim();
-    const previewAccount = form.account_number.trim() ? groupCode(form.account_number) : '';
-    const previewIban = form.iban.trim() ? groupCode(form.iban) : '';
+    const previewAccount = form.account_number.trim()  groupCode(form.account_number) : '';
+    const previewIban = form.iban.trim()  groupCode(form.iban) : '';
     const selectedBankMeta = BANK_META[form.bank_name] || null;
     const currentAccLen = accLengthFor(form.bank_name);
 
@@ -441,7 +441,7 @@ const BankAccountsPage = () => {
 
                     <div
                         className="bank-card-preview"
-                        style={selectedBankMeta ? { background: `linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.3) 100%), ${selectedBankMeta.color}` } : undefined}
+                        style={selectedBankMeta  { background: `linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.3) 100%), ${selectedBankMeta.color}` } : undefined}
                     >
                         <div className="bcp-row">
                             <div className="bcp-bank-side">
@@ -453,14 +453,14 @@ const BankAccountsPage = () => {
                                         onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                                     />
                                 )}
-                                <span className={`bcp-bank${previewBank ? '' : ' bcp-empty'}`}>{previewBank || 'Banka AdÄ±'}</span>
+                                <span className={`bcp-bank${previewBank  '' : ' bcp-empty'}`}>{previewBank || 'Banka AdÄ±'}</span>
                             </div>
                             <span className="bcp-currency">{form.currency}</span>
                         </div>
 
                         <div>
                             <div className="bcp-label">Hesap NumarasÄ±</div>
-                            <div className={`bcp-number${previewAccount ? '' : ' bcp-empty'}`}>
+                            <div className={`bcp-number${previewAccount  '' : ' bcp-empty'}`}>
                                 {previewAccount || maskPattern(currentAccLen)}
                             </div>
                         </div>
@@ -468,7 +468,7 @@ const BankAccountsPage = () => {
                         <div className="bcp-row">
                             <div style={{ minWidth: 0 }}>
                                 <div className="bcp-label">Hesap Sahibi</div>
-                                <div className={`bcp-holder${previewHolder ? '' : ' bcp-empty'}`}>{previewHolder || 'Ad Soyad / Ãœnvan'}</div>
+                                <div className={`bcp-holder${previewHolder  '' : ' bcp-empty'}`}>{previewHolder || 'Ad Soyad / Ãœnvan'}</div>
                             </div>
                             {(form.swift.trim() || form.branch_name.trim()) && (
                                 <div style={{ textAlign: 'right' }}>
@@ -492,7 +492,7 @@ const BankAccountsPage = () => {
                     <div className="iban-copy-row">
                         <div style={{ minWidth: 0 }}>
                             <span className="iban-copy-title">IBAN</span>
-                            <div className={`iban-copy-value${previewIban ? '' : ' iban-copy-empty'}`}>
+                            <div className={`iban-copy-value${previewIban  '' : ' iban-copy-empty'}`}>
                                 {previewIban || 'TRâ€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢'}
                             </div>
                         </div>
@@ -508,7 +508,7 @@ const BankAccountsPage = () => {
 
             <div className="card">
                 <h3>Hesaplar</h3>
-                {accounts.length ? (
+                {accounts.length  (
                     <div className="table-scroll">
                         <table className="bank-accounts-table">
                             <thead>
@@ -527,7 +527,7 @@ const BankAccountsPage = () => {
                                     <tr
                                         key={account.id}
                                         draggable
-                                        className={draggedAccountId === account.id ? 'dragging' : ''}
+                                        className={draggedAccountId === account.id  'dragging' : ''}
                                         onDragStart={() => setDraggedAccountId(account.id)}
                                         onDragOver={(event) => event.preventDefault()}
                                         onDrop={() => {
@@ -563,12 +563,12 @@ const BankAccountsPage = () => {
                                         <td className="text-center">
                                             <button
                                                 type="button"
-                                                className={`badge badge-clickable ${Number(account.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
+                                                className={`badge badge-clickable ${Number(account.status ? 1 : 0) === 1  'badge-success' : ''}`}
                                                 title="Durumu deÄŸiÅŸtir"
                                                 aria-label={`${account.bank_name} durumunu deÄŸiÅŸtir`}
                                                 onClick={() => handleStatusToggle(account)}
                                             >
-                                                {Number(account.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
+                                                {Number(account.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
                                             </button>
                                         </td>
                                         <td className="text-center col-actions">
