@@ -232,11 +232,11 @@ const SimpleContentPage = ({ module, embedded = false }) => {
 
     const readField = (field) => {
         if (!data) return '';
-        if (field.trans) return data.translations.[mainLang].[field.key]  '';
-        return data[field.key]  '';
+        if (field.trans) return data?.translations?.[mainLang]?.[field.key] ?? '';
+        return data[field.key] ?? '';
     };
 
-    const readTrans = (lang, field) => data.translations.[lang].[field.key]  '';
+    const readTrans = (lang, field) => data?.translations?.[lang]?.[field.key] ?? '';
 
 const readCookie = (key) => {
     const saved = readField({ key, trans: true }) || (data && data[key]);
@@ -248,7 +248,7 @@ const readCookie = (key) => {
     const validateForm = () => {
         const errors = {};
         (config.fields || []).forEach((field) => {
-            const value = field.trans  data.translations.[mainLang].[field.key] : data.[field.key];
+            const value = field.trans ? data?.translations?.[mainLang]?.[field.key] : data?.[field.key];
             const error = validateField(field, value, t);
             if (error) errors[field.key] = error;
         });
