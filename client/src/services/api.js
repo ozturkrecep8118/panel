@@ -12,6 +12,18 @@ const api = axios.create({
 export const getApiOrigin = () => String(import.meta.env.VITE_API_URL || 'http://localhost:5000/api')
     .replace(/\/api\/?$/, '');
 
+export const resolveAssetUrl = (url) => {
+    if (!url) return '';
+    if (/^(https?:\/\/|data:|blob:)/i.test(url)) return url;
+    if (USE_MOCK) {
+        // Static demo: local /uploads files are not available on GitHub Pages.
+        if (url.startsWith('/uploads')) return '';
+        const base = import.meta.env.BASE_URL || '/';
+        return `${base}${url.replace(/^\/+/, '')}`;
+    }
+    return `${getApiOrigin()}${url.startsWith('/') ? '' : '/'}${url}`;
+};
+
 if (USE_MOCK) {
     api.defaults.adapter = (config) => mockRequest(config);
 }

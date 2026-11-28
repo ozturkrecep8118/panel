@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, Menu, Pin, PinOff, PanelLeftOpen, PanelRight } from 'lucide-react';
@@ -12,8 +12,8 @@ import ChatWidget from './ChatWidget';
 import RightPanel from './RightPanel';
 
 const languageOptions = [
-    { value: 'tr', label: 'Türkçe', flag: '🇹🇷' },
-    { value: 'en', label: 'English', flag: '🇬🇧' }
+    { value: 'tr', label: 'TÃ¼rkÃ§e', flag: 'ğŸ‡¹ğŸ‡·' },
+    { value: 'en', label: 'English', flag: 'ğŸ‡¬ğŸ‡§' }
 ];
 
 const MainLayout = () => {
@@ -212,7 +212,7 @@ const MainLayout = () => {
         <div className={`app-shell sidebar-mode-${sidebarMode}${sidebarFixed ? ' sidebar-fixed' : ''}${rightPanelOpen ? ' right-panel-open' : ''}`}>
             <aside className="sidebar">
                 <NavLink to="/admin/dashboard" className="brand-box" style={{ textDecoration: 'none', cursor: 'pointer' }}>
-                    <img src="/logo.svg" alt="Salify PMS" className="brand-logo" />
+                    <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Salify PMS" className="brand-logo" />
                     <div className="brand-text">
                         <div className="brand-name">{t('brand.name')}</div>
                         <div className="brand-subtitle">{t('brand.subtitle')}</div>
@@ -230,8 +230,8 @@ const MainLayout = () => {
                         <button
                             type="button"
                             className="icon-btn"
-                            title="Sol barı daralt / genişlet"
-                            aria-label="Sol barı daralt / genişlet"
+                            title="Sol barÄ± daralt / geniÅŸlet"
+                            aria-label="Sol barÄ± daralt / geniÅŸlet"
                             onClick={() =>
                                 setSidebarMode((prev) =>
                                     prev === 'full' ? 'compact' : prev === 'compact' ? 'hidden' : 'full'
@@ -243,8 +243,8 @@ const MainLayout = () => {
                         <button
                             type="button"
                             className={`icon-btn${sidebarFixed ? ' active' : ''}`}
-                            title={sidebarFixed ? 'Sol barı sabitliği kaldır' : 'Sol barı sayfaya sabitle'}
-                            aria-label="Sol barı sabitle"
+                            title={sidebarFixed ? 'Sol barÄ± sabitliÄŸi kaldÄ±r' : 'Sol barÄ± sayfaya sabitle'}
+                            aria-label="Sol barÄ± sabitle"
                             onClick={() => setSidebarFixed((prev) => !prev)}
                         >
                             {sidebarFixed ? <PinOff size={18} /> : <Pin size={18} />}
@@ -252,8 +252,8 @@ const MainLayout = () => {
                         <button
                             type="button"
                             className={`icon-btn${rightPanelOpen ? ' active' : ''}`}
-                            title="Sağ paneli aç / kapat"
-                            aria-label="Sağ paneli aç / kapat"
+                            title="SaÄŸ paneli aÃ§ / kapat"
+                            aria-label="SaÄŸ paneli aÃ§ / kapat"
                             onClick={() => setRightPanelOpen((prev) => !prev)}
                         >
                             <PanelRight size={18} />
@@ -296,7 +296,7 @@ const MainLayout = () => {
                             onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
                             aria-label="Toggle theme"
                         >
-                            {theme === 'dark' ? '☀️' : '🌙'}
+                            {theme === 'dark' ? 'â˜€ï¸' : 'ğŸŒ™'}
                         </button>
 
                         <div className="user-chip">

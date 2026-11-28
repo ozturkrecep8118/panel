@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import api, { getApiOrigin } from '../services/api';
+import api, { resolveAssetUrl } from '../services/api';
 
 const PAGE_SIZE = 5;
 
@@ -62,7 +62,7 @@ const HrApplicationsPage = () => {
                                 <div style={{ color: '#475569', fontSize: 12 }}>{app.email} · {app.phone}</div>
                                 <div style={{ marginTop: 8 }}>
                                     {app.cv_file ? (
-                                        <a href={`${getApiOrigin()}${app.cv_file}`} target="_blank" rel="noreferrer">CV indir</a>
+                                        <a href={(resolveAssetUrl(app.cv_file)||'#')} target="_blank" rel="noreferrer">CV indir</a>
                                     ) : (
                                         <span>CV ekli değil</span>
                                     )}

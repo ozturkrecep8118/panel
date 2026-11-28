@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Save, RotateCcw, RotateCw, Trash2, Copy, Crop, Scaling } from 'lucide-react';
 import { toast } from 'react-toastify';
-import api, { getApiOrigin } from '../services/api';
+import api, { resolveAssetUrl } from '../services/api';
 import { useConfirm } from '../components/ConfirmModal';
 import TranslationInputs from '../components/TranslationInputs';
 
@@ -232,7 +232,7 @@ const GalleryPhotoDetailPage = () => {
         if (!photo?.image) return;
 
         try {
-            await navigator.clipboard.writeText(`${getApiOrigin()}${photo.image}`);
+            await navigator.clipboard.writeText((resolveAssetUrl(photo.image)||photo.image||''));
             toast.success('Resim adresi kopyalandı.');
         } catch (error) {
             console.error('Copy image url failed:', error);

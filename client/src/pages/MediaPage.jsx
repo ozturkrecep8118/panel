@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import api, { getApiOrigin } from '../services/api';
+import api, { resolveAssetUrl } from '../services/api';
 
 const MediaPage = () => {
     const [items, setItems] = useState([]);
@@ -48,7 +48,7 @@ const MediaPage = () => {
                     {items.map((item) => (
                         <div key={item.id} style={{ border: '1px solid var(--border)', borderRadius: 10, padding: 10 }}>
                             <img
-                                src={`${getApiOrigin()}${item.filename ? `/uploads/${item.filename}` : ''}`}
+                                src={resolveAssetUrl(item.filename ? `/uploads/${item.filename}` : item.url || '')}
                                 alt={item.alt_text || item.original_name}
                                 style={{ width: '100%', height: 120, objectFit: 'cover', borderRadius: 8 }}
                             />

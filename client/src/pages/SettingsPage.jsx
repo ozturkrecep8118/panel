@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useEffect, useMemo, useRef, useState } from 'react';
 import {
     FaInstagram,
     FaFacebookF,
@@ -15,7 +15,7 @@ import {
     FaGlobe
 } from 'react-icons/fa6';
 import { GripVertical, Trash2, ChevronDown, Plus, Mail } from 'lucide-react';
-import api from '../services/api';
+import api, { resolveAssetUrl } from '../services/api';
 import { applyTheme, normalizeHexColor } from '../utils/theme';
 import FloatingSaveBar from '../components/FloatingSaveBar';
 import SaveSuccessModal from '../components/SaveSuccessModal';
@@ -361,9 +361,9 @@ const SettingsPage = () => {
 
     const tabLabelMap = useMemo(() => ({
         site: 'Site Bilgileri',
-        social: 'Sosyal Medya Hesapları',
-        forms: 'Form Ayarları',
-        custom: 'Özel Kod Alanları'
+        social: 'Sosyal Medya HesaplarÄ±',
+        forms: 'Form AyarlarÄ±',
+        custom: 'Ã–zel Kod AlanlarÄ±'
     }), []);
 
     const handleGeneralSave = async () => {
@@ -551,10 +551,10 @@ const SettingsPage = () => {
 
     const handleDeleteSocial = async (id) => {
         const confirmed = await confirm({
-            title: 'Sosyal medya kaydını sil?',
-            message: 'Bu işlem geri alınamaz. Kaydı silmek istediğinize emin misiniz?',
+            title: 'Sosyal medya kaydÄ±nÄ± sil?',
+            message: 'Bu iÅŸlem geri alÄ±namaz. KaydÄ± silmek istediÄŸinize emin misiniz?',
             confirmText: 'Sil',
-            cancelText: 'İptal',
+            cancelText: 'Ä°ptal',
             variant: 'danger'
         });
 
@@ -675,7 +675,7 @@ const SettingsPage = () => {
             const token = localStorage.getItem('authToken');
             const formEntries = [
                 {
-                    form_name: 'İletişim Formu',
+                    form_name: 'Ä°letiÅŸim Formu',
                     form_code: 'contact_form',
                     to_email: formMailConfig.contact_form || '',
                     cc: '',
@@ -683,7 +683,7 @@ const SettingsPage = () => {
                     sender_name: 'CORK Admin'
                 },
                 {
-                    form_name: 'İnsan Kaynakları Formu',
+                    form_name: 'Ä°nsan KaynaklarÄ± Formu',
                     form_code: 'hr_form',
                     to_email: formMailConfig.hr_form || '',
                     cc: '',
@@ -757,11 +757,11 @@ const SettingsPage = () => {
     return (
         <div className="page settings-page">
             <div className="page-header-row">
-                <h2 className="page-title">Site Ayarları</h2>
+                <h2 className="page-title">Site AyarlarÄ±</h2>
             </div>
 
             {loading ? (
-                <div className="card"><p>Yükleniyor...</p></div>
+                <div className="card"><p>YÃ¼kleniyor...</p></div>
             ) : (
                 <>
                     <div className="card tab-panel">
@@ -838,7 +838,7 @@ const SettingsPage = () => {
                                             {parseKeywords(general.keywords).map((keyword) => (
                                                 <span key={keyword} className="keyword-chip">
                                                     {keyword}
-                                                    <button type="button" onClick={() => removeKeywordTag(keyword)} aria-label={`${keyword} etiketini kaldır`}>×</button>
+                                                    <button type="button" onClick={() => removeKeywordTag(keyword)} aria-label={`${keyword} etiketini kaldÄ±r`}>Ã—</button>
                                                 </span>
                                             ))}
                                         </div>
@@ -846,24 +846,24 @@ const SettingsPage = () => {
 
                                     <div className="toggle-grid">
                                         <div className="toggle-row">
-                                            <span className="toggle-label">Google'da İndekslesin mi?</span>
+                                            <span className="toggle-label">Google'da Ä°ndekslesin mi?</span>
                                             <button
                                                 type="button"
                                                 className={`toggle-switch ${general.google_indexing ? 'on' : ''}`}
                                                 onClick={() => setGeneral((prev) => ({ ...prev, google_indexing: !prev.google_indexing }))}
-                                                aria-label="Google indeksleme durumunu değiştir"
+                                                aria-label="Google indeksleme durumunu deÄŸiÅŸtir"
                                             >
                                                 <span className="toggle-thumb" />
                                             </button>
                                         </div>
 
                                         <div className="toggle-row">
-                                            <span className="toggle-label">Bakım Modu</span>
+                                            <span className="toggle-label">BakÄ±m Modu</span>
                                             <button
                                                 type="button"
                                                 className={`toggle-switch ${general.maintenance_mode ? 'on' : ''}`}
                                                 onClick={() => setGeneral((prev) => ({ ...prev, maintenance_mode: !prev.maintenance_mode }))}
-                                                aria-label="Bakım modu durumunu değiştir"
+                                                aria-label="BakÄ±m modu durumunu deÄŸiÅŸtir"
                                             >
                                                 <span className="toggle-thumb" />
                                             </button>
@@ -871,14 +871,14 @@ const SettingsPage = () => {
                                     </div>
 
                                     <div className="theme-settings-block">
-                                        <h4 className="settings-subheading">Tema Görünümü</h4>
+                                        <h4 className="settings-subheading">Tema GÃ¶rÃ¼nÃ¼mÃ¼</h4>
                                         <div className="theme-color-row">
                                             <label>
                                                 <span>Birincil Renk</span>
                                                 <div className="theme-color-field">
                                                     <input
                                                         type="color"
-                                                        aria-label="Birincil renk seç"
+                                                        aria-label="Birincil renk seÃ§"
                                                         value={normalizeHexColor(general.theme_primary_color, defaultThemeColors.primary)}
                                                         onChange={(e) => setGeneral((prev) => ({ ...prev, theme_primary_color: e.target.value }))}
                                                     />
@@ -891,11 +891,11 @@ const SettingsPage = () => {
                                                 </div>
                                             </label>
                                             <label>
-                                                <span>İkincil Renk</span>
+                                                <span>Ä°kincil Renk</span>
                                                 <div className="theme-color-field">
                                                     <input
                                                         type="color"
-                                                        aria-label="İkincil renk seç"
+                                                        aria-label="Ä°kincil renk seÃ§"
                                                         value={normalizeHexColor(general.theme_secondary_color, defaultThemeColors.secondary)}
                                                         onChange={(e) => setGeneral((prev) => ({ ...prev, theme_secondary_color: e.target.value }))}
                                                     />
@@ -909,15 +909,15 @@ const SettingsPage = () => {
                                             </label>
                                         </div>
                                         <label>
-                                            <span>Yazı Tipi (Font Family)</span>
+                                            <span>YazÄ± Tipi (Font Family)</span>
                                             <input
                                                 type="text"
                                                 value={general.font_family ?? ''}
-                                                placeholder="Örn. Inter, Arial, 'Times New Roman', sans-serif"
+                                                placeholder="Ã–rn. Inter, Arial, 'Times New Roman', sans-serif"
                                                 onChange={(e) => setGeneral((prev) => ({ ...prev, font_family: e.target.value }))}
                                             />
                                             <p className="field-hint">
-                                CSS font-family değeri yazın. Örnek: Poppins, Georgia, "Segoe UI", sans-serif
+                                CSS font-family deÄŸeri yazÄ±n. Ã–rnek: Poppins, Georgia, "Segoe UI", sans-serif
                                             </p>
                                         </label>
                                     </div>
@@ -927,21 +927,21 @@ const SettingsPage = () => {
                                 <div className="logo-upload-panel">
                                     <div className="upload-box">
                                         <div className="upload-box__header">
-                                            <label className="upload-label">Açık Zemin Logo</label>
+                                            <label className="upload-label">AÃ§Ä±k Zemin Logo</label>
                                             {general.logo_light && (
                                                 <div className="upload-action-row">
-                                                    <button type="button" className="upload-action upload-action--view" onClick={() => handleImageOpen(general.logo_light)} aria-label="Açık zemin logosunu yeni sekmede aç">↗</button>
-                                                    <button type="button" className="upload-action upload-action--delete" onClick={() => handleImageRemove('logo_light')} aria-label="Açık zemin logosunu sil">🗑</button>
+                                                    <button type="button" className="upload-action upload-action--view" onClick={() => handleImageOpen(general.logo_light)} aria-label="AÃ§Ä±k zemin logosunu yeni sekmede aÃ§">â†—</button>
+                                                    <button type="button" className="upload-action upload-action--delete" onClick={() => handleImageRemove('logo_light')} aria-label="AÃ§Ä±k zemin logosunu sil">ğŸ—‘</button>
                                                 </div>
                                             )}
                                         </div>
                                         <label className="upload-dropzone">
                                             <input type="file" accept="image/*" onChange={(e) => handleImageUpload('logo_light', e.target.files?.[0])} />
-                                            <span className="upload-dropzone__icon">⇪</span>
-                                            <span>{general.logo_light ? 'Görseli değiştir' : 'Görsel yükle veya sürükle'}</span>
+                                            <span className="upload-dropzone__icon">â‡ª</span>
+                                            <span>{general.logo_light ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                         </label>
                                         <div className="image-preview">
-                                            {general.logo_light ? <img src={general.logo_light} alt="Açık zemin logo" /> : <span>Önizleme yok</span>}
+                                            {general.logo_light ? <img src={resolveAssetUrl(general.logo_light)} alt="AÃ§Ä±k zemin logo" /> : <span>Ã–nizleme yok</span>}
                                         </div>
                                     </div>
 
@@ -950,18 +950,18 @@ const SettingsPage = () => {
                                             <label className="upload-label">Koyu Zemin Logo</label>
                                             {general.logo_dark && (
                                                 <div className="upload-action-row">
-                                                    <button type="button" className="upload-action upload-action--view" onClick={() => handleImageOpen(general.logo_dark)} aria-label="Koyu zemin logosunu yeni sekmede aç">↗</button>
-                                                    <button type="button" className="upload-action upload-action--delete" onClick={() => handleImageRemove('logo_dark')} aria-label="Koyu zemin logosunu sil">🗑</button>
+                                                    <button type="button" className="upload-action upload-action--view" onClick={() => handleImageOpen(general.logo_dark)} aria-label="Koyu zemin logosunu yeni sekmede aÃ§">â†—</button>
+                                                    <button type="button" className="upload-action upload-action--delete" onClick={() => handleImageRemove('logo_dark')} aria-label="Koyu zemin logosunu sil">ğŸ—‘</button>
                                                 </div>
                                             )}
                                         </div>
                                         <label className="upload-dropzone">
                                             <input type="file" accept="image/*" onChange={(e) => handleImageUpload('logo_dark', e.target.files?.[0])} />
-                                            <span className="upload-dropzone__icon">⇪</span>
-                                            <span>{general.logo_dark ? 'Görseli değiştir' : 'Görsel yükle veya sürükle'}</span>
+                                            <span className="upload-dropzone__icon">â‡ª</span>
+                                            <span>{general.logo_dark ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                         </label>
                                         <div className="image-preview dark-preview">
-                                            {general.logo_dark ? <img src={general.logo_dark} alt="Koyu zemin logo" /> : <span>Önizleme yok</span>}
+                                            {general.logo_dark ? <img src={resolveAssetUrl(general.logo_dark)} alt="Koyu zemin logo" /> : <span>Ã–nizleme yok</span>}
                                         </div>
                                     </div>
 
@@ -970,18 +970,18 @@ const SettingsPage = () => {
                                             <label className="upload-label">Favicon</label>
                                             {general.favicon && (
                                                 <div className="upload-action-row">
-                                                    <button type="button" className="upload-action upload-action--view" onClick={() => handleImageOpen(general.favicon)} aria-label="Favicon'ı yeni sekmede aç">↗</button>
-                                                    <button type="button" className="upload-action upload-action--delete" onClick={() => handleImageRemove('favicon')} aria-label="Favicon'ı sil">🗑</button>
+                                                    <button type="button" className="upload-action upload-action--view" onClick={() => handleImageOpen(general.favicon)} aria-label="Favicon'Ä± yeni sekmede aÃ§">â†—</button>
+                                                    <button type="button" className="upload-action upload-action--delete" onClick={() => handleImageRemove('favicon')} aria-label="Favicon'Ä± sil">ğŸ—‘</button>
                                                 </div>
                                             )}
                                         </div>
                                         <label className="upload-dropzone">
                                             <input type="file" accept="image/*" onChange={(e) => handleImageUpload('favicon', e.target.files?.[0])} />
-                                            <span className="upload-dropzone__icon">⇪</span>
-                                            <span>{general.favicon ? 'Görseli değiştir' : 'Görsel yükle veya sürükle'}</span>
+                                            <span className="upload-dropzone__icon">â‡ª</span>
+                                            <span>{general.favicon ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                         </label>
                                         <div className="image-preview favicon-preview">
-                                            {general.favicon ? <img src={general.favicon} alt="Favicon" /> : <span>Önizleme yok</span>}
+                                            {general.favicon ? <img src={resolveAssetUrl(general.favicon)} alt="Favicon" /> : <span>Ã–nizleme yok</span>}
                                         </div>
                                     </div>
 
@@ -1032,7 +1032,7 @@ const SettingsPage = () => {
                                                             setDraggedSocialId(null);
                                                         }}
                                                     >
-                                                        <button type="button" className="social-row-handle" aria-label="Sürükle ve taşı">
+                                                        <button type="button" className="social-row-handle" aria-label="SÃ¼rÃ¼kle ve taÅŸÄ±">
                                                             <GripVertical size={16} />
                                                         </button>
 
@@ -1066,7 +1066,7 @@ const SettingsPage = () => {
                                                             type="button"
                                                             className="social-row-delete"
                                                             onClick={() => handleDeleteSocial(item.id)}
-                                                            aria-label={`${item.platform || 'Sosyal medya'} hesabını sil`}
+                                                            aria-label={`${item.platform || 'Sosyal medya'} hesabÄ±nÄ± sil`}
                                                         >
                                                             <Trash2 size={15} />
                                                         </button>
@@ -1078,7 +1078,7 @@ const SettingsPage = () => {
 
                                     <div className="social-manager-panel social-manager-panel--form">
                                         <div className="social-manager-header">
-                                            <h3>Yeni Sosyal Medya Hesabı Ekle</h3>
+                                            <h3>Yeni Sosyal Medya HesabÄ± Ekle</h3>
                                         </div>
 
                                         <div className="social-form-block">
@@ -1122,7 +1122,7 @@ const SettingsPage = () => {
                                                 )}
                                             </div>
 
-                                            <label className="social-form-label">Kullanıcı Adı / Profil Linki</label>
+                                            <label className="social-form-label">KullanÄ±cÄ± AdÄ± / Profil Linki</label>
                                             <input
                                                 type="text"
                                                 value={socialFormValue}
@@ -1136,7 +1136,7 @@ const SettingsPage = () => {
                                                 onClick={handleAddSocialAccount}
                                             >
                                                 <Plus size={15} />
-                                                Hesabı Ekle
+                                                HesabÄ± Ekle
                                             </button>
                                         </div>
                                     </div>
@@ -1149,7 +1149,7 @@ const SettingsPage = () => {
                                 <div className="form-mail-settings-grid">
                                     <div className="form-mail-card">
                                         <label className="mail-field">
-                                            <span>İletişim Formu E-posta Adresleri</span>
+                                            <span>Ä°letiÅŸim Formu E-posta Adresleri</span>
                                             <div className="mail-input-wrap">
                                                 <span className="mail-input-icon"><Mail size={15} /></span>
                                                 <input
@@ -1164,7 +1164,7 @@ const SettingsPage = () => {
 
                                     <div className="form-mail-card">
                                         <label className="mail-field">
-                                            <span>İnsan Kaynakları Formu E-posta Adresleri</span>
+                                            <span>Ä°nsan KaynaklarÄ± Formu E-posta Adresleri</span>
                                             <div className="mail-input-wrap">
                                                 <span className="mail-input-icon"><Mail size={15} /></span>
                                                 <input
@@ -1194,7 +1194,7 @@ const SettingsPage = () => {
                                 </div>
 
                                 <p className="form-mail-note">
-                                    Sitenizde bulunan formların bir kopyası yukarıda belirtilen mail adreslerine gönderilecektir. Virgül ile ayırarak birden fazla mail adresi girebilirsiniz. (Örn: info@site.com, destek@site.com)
+                                    Sitenizde bulunan formlarÄ±n bir kopyasÄ± yukarÄ±da belirtilen mail adreslerine gÃ¶nderilecektir. VirgÃ¼l ile ayÄ±rarak birden fazla mail adresi girebilirsiniz. (Ã–rn: info@site.com, destek@site.com)
                                 </p>
                             </div>
                         )}
@@ -1210,7 +1210,7 @@ const SettingsPage = () => {
                                     />
                                 </label>
                                 <label>
-                                    <span>Site Sonu Özel Kod Alanı</span>
+                                    <span>Site Sonu Ã–zel Kod AlanÄ±</span>
                                     <textarea
                                         rows={8}
                                         value={customCode.footer_custom_code}

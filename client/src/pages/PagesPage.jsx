@@ -28,7 +28,7 @@ import {
     Upload,
     X
 } from 'lucide-react';
-import api, { getApiOrigin } from '../services/api';
+import api, { getApiOrigin, resolveAssetUrl } from '../services/api';
 import EmptyState from '../components/EmptyState';
 import TranslationInputs from '../components/TranslationInputs';
 import FloatingSaveBar from '../components/FloatingSaveBar';
@@ -71,11 +71,7 @@ const slugify = (text) => {
         .replace(/^-+|-+$/g, '');
 };
 
-const toAssetUrl = (url) => {
-    if (!url) return '';
-    if (/^https?:\/\//i.test(url)) return url;
-    return `${getApiOrigin()}${url.startsWith('/') ? '' : '/'}${url}`;
-};
+const toAssetUrl = (url) => resolveAssetUrl(url);
 
 const PagesPage = () => {
     const { t } = useTranslation();
