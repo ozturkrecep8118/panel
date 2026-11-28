@@ -721,7 +721,7 @@ const PagesPage = () => {
                                                 key:'is_indexed', checked:form.is_indexed, onChange:(v)=>setForm(f=>({...f,is_indexed:v})),
                                                 icon:<SearchCode size={16}/>, label:t('pages.pagesModule.isIndexed'), desc:t('pages.pagesModule.isIndexedDesc')
                                             }].map((opt)=>(
-                                                <label key={opt.key} className={`pm-switch-card ${opt.checked  'on' : ''} ${opt.accent  'accent' : ''}`}>
+                                                <label key={opt.key} className={`pm-switch-card ${opt.checked  ? 'on' : ''} ${opt.accent  'accent' : ''}`}>
                                                     <input type="checkbox" checked={opt.checked} onChange={(e)=>opt.onChange(e.target.checked)} />
                                                     <span className="pm-switch-card-icon">{opt.icon}</span>
                                                     <span className="pm-switch-card-text">

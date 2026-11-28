@@ -159,7 +159,7 @@ const InvoiceInfoPage = () => {
                             <span className="toggle-label">E-Fatura KayÄ±tlÄ±</span>
                             <button
                                 type="button"
-                                className={`toggle-switch ${form.e_invoice_registered  'on' : ''}`}
+                                className={`toggle-switch ${form.e_invoice_registered  ? 'on' : ''}`}
                                 onClick={() => setForm((prev) => ({ ...prev, e_invoice_registered: !prev.e_invoice_registered }))}
                                 aria-label="E-fatura kayÄ±t durumunu deÄŸiÅŸtir"
                             >
