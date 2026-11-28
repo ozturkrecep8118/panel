@@ -664,8 +664,7 @@ const readCookie = (key) => {
                                             );
                                         })()}
                                     </div>
-                                )
-                                : <div className="cm-preview-empty">{t('pages.cmIgPreviewEmpty')}</div>}
+                                ) : <div className="cm-preview-empty">{t('pages.cmIgPreviewEmpty')}</div>}
                         </div>
                     )}
                     {module === 'facebookFeed' && (
