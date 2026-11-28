@@ -53,7 +53,7 @@ const SystemSettingsPage = () => {
                 });
 
                 const values = {};
-                (response.data?.data?.siteSettings || []).forEach((item) => {
+                (response.data.data.siteSettings || []).forEach((item) => {
                     values[item.key_name] = item.key_value;
                 });
 
@@ -162,7 +162,7 @@ const SystemSettingsPage = () => {
             <h2>Sistem AyarlarÄ±</h2>
 
             {loading ? (
-                <div className="card"><p>YÃ¼kleniyor...</p></div>
+                <div className="card"><p>Y?kleniyor...</p></div>
             ) : (
                 <>
                     <div className="card sys-card">
@@ -190,8 +190,8 @@ const SystemSettingsPage = () => {
                                             <span>{form[field] ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                         </label>
                                         <div className="image-preview">
-                                            {form[field]
-                                                ? <img src={form[field]} alt={`${index}. resim`} />
+                                            {form[field] ?
+                                                <img src={form[field]} alt={`${index}. resim`} />
                                                 : <span className="image-placeholder">{index}. Resim</span>}
                                         </div>
                                     </div>
@@ -310,5 +310,6 @@ const SystemSettingsPage = () => {
 };
 
 export default SystemSettingsPage;
+
 
 

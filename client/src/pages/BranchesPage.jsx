@@ -11,7 +11,7 @@ import { useConfirm } from '../components/ConfirmModal';
 
 const DUZCE_MERKEZ = { lat: 40.8438, lng: 31.1565 };
 
-const DEFAULT_MAP_IFRAME = '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d48285.67422058754!2d31.11131330059753!3d40.853115140637435!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x409da01b6536d421%3A0xe1d0a622568cf8d7!2zRMO8emNl!5e0!3m2!1str!2str!4v1787478408108!5m2!1str!2str" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+const DEFAULT_MAP_IFRAME = '<iframe src="https://www.google.com/maps/embedpb=!1m18!1m12!1m3!1d48285.67422058754!2d31.11131330059753!3d40.853115140637435!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x409da01b6536d421%3A0xe1d0a622568cf8d7!2zRMO8emNl!5e0!3m2!1str!2str!4v1787478408108!5m2!1str!2str" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
 
 const initialBranch = {
     name: '',
@@ -36,7 +36,7 @@ const splitList = (value = '') => {
 };
 
 const buildEmbedFromCoords = (lat, lng) => (
-    `<iframe src="https://www.google.com/maps?q=${lat},${lng}&hl=tr&z=15&output=embed" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+    `<iframe src="https://www.google.com/mapsq=${lat},${lng}&hl=tr&z=15&output=embed" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`
 );
 
 const extractIframeSrc = (code = '') => {
@@ -134,7 +134,7 @@ const LocationPicker = ({ lat, lng, onPick }) => {
             ? [numLat, numLng]
             : [DUZCE_MERKEZ.lat, DUZCE_MERKEZ.lng];
 
-        markerRef.current?.setLatLng(position);
+        markerRef.current.setLatLng(position);
         mapRef.current.setView(position, Math.max(mapRef.current.getZoom(), 12));
     }, [lat, lng]);
 
@@ -168,7 +168,7 @@ const BranchesPage = () => {
             const response = await api.get('/admin/branches', {
                 headers: { Authorization: `Bearer ${token}` }
             });
-            setBranches(sortedBranches(response.data.data?.branches || []));
+            setBranches(sortedBranches(response.data.data.branches || []));
         } catch (error) {
             console.error('Branches fetch failed:', error);
         }
@@ -297,7 +297,7 @@ const BranchesPage = () => {
                 timeout: 0
             });
 
-            const url = response.data?.data?.url;
+            const url = response.data.data.url;
             if (url) {
                 setBranchForm((prev) => ({ ...prev, image: url }));
                 setSavedBranchForm((prev) => prev);
@@ -322,7 +322,7 @@ const BranchesPage = () => {
     };
 
     const handleSubmit = async (event) => {
-        if (event?.preventDefault) event.preventDefault();
+        if (event.preventDefault) event.preventDefault();
         if (!branchForm.name) return;
 
         try {
@@ -420,7 +420,7 @@ const BranchesPage = () => {
 
     const handlePurge = async (branch) => {
         const confirmed = await confirm({
-            title: 'KalÄ±cÄ± olarak sil?',
+            title: 'KalÄ±cÄ± olarak sil',
             message: `"${branch.name}" Ã§Ã¶p kutusundan kalÄ±cÄ± olarak silinecek. Bu iÅŸlem geri alÄ±namaz.`,
             confirmText: 'KalÄ±cÄ± Sil',
             cancelText: 'Ä°ptal',
@@ -458,8 +458,8 @@ const BranchesPage = () => {
 
     const handleDelete = async (id) => {
         const confirmed = await confirm({
-            title: 'Åubeyi sil?',
-            message: 'Bu iÅŸlem geri alÄ±namaz. Åubeyi silmek istediÄŸinize emin misiniz?',
+            title: 'Åubeyi sil',
+            message: 'Bu iÅŸlem geri alÄ±namaz. Åubeyi silmek istediÄŸinize emin misiniz',
             confirmText: 'Sil',
             cancelText: 'Ä°ptal',
             variant: 'danger'
@@ -537,7 +537,7 @@ const BranchesPage = () => {
                             <span>Åube AdÄ± *</span>
                             <input value={branchForm.name} onChange={(e) => setBranchForm({ ...branchForm, name: e.target.value })} required />
                             <TranslationInputs
-                                getValue={(code) => translations[code]?.name || ''}
+                                getValue={(code) => translations[code].name || ''}
                                 onChange={(code, value) => setTranslations((prev) => ({ ...prev, [code]: { ...(prev[code] || {}), name: value } }))}
                             />
                         </label>
@@ -612,8 +612,8 @@ const BranchesPage = () => {
                             <>
                                 <span className={`map-picking-hint${locationPicked ? ' success' : ''}`}>
                                     {locationPicked
-                                        ? `Konum seÃ§ildi Â· ${branchForm.lat}, ${branchForm.lng} â€” kaydedilmeye hazÄ±r`
-                                        : 'Konumu seÃ§mek iÃ§in haritada bir noktaya tÄ±klayÄ±n'}
+                                        ? `Konum se?ildi ? ${branchForm.lat}, ${branchForm.lng} ? kaydedilmeye haz?r`
+                                        : 'Konumu se?mek i?in haritada bir noktaya t?klay?n'}
                                 </span>
                                 <button type="button" className="map-select-btn" onClick={() => setPickingLocation(false)}>
                                     {locationPicked ? 'Tamam' : 'Ä°ptal'}
@@ -694,7 +694,7 @@ const BranchesPage = () => {
                             rows={4}
                             value={branchForm.map_code}
                             onChange={(e) => setBranchForm({ ...branchForm, map_code: e.target.value })}
-                            placeholder='<iframe src="https://www.google.com/maps/embed?pb=..." ...></iframe>'
+                            placeholder='<iframe src="https://www.google.com/maps/embedpb=..." ...></iframe>'
                         />
                     </label>
                 </div>
@@ -702,7 +702,7 @@ const BranchesPage = () => {
 
             <div className="card" style={{ marginTop: 24 }}>
                 <h3>Åubeler</h3>
-                {branches.length ? (
+                {branches.length  (
                     <div className="table-scroll">
                         <table className="branches-table">
                             <thead>
@@ -759,9 +759,7 @@ const BranchesPage = () => {
                                             <div className="cell-sub">{branch.email || 'â€”'}</div>
                                         </td>
                                         <td>
-                                            {branch.opening_hours || branch.closing_hours
-                                                ? `${branch.opening_hours || '--:--'} - ${branch.closing_hours || '--:--'}`
-                                                : 'â€”'}
+                                            {(branch.opening_hours || branch.closing_hours) ? `${branch.opening_hours || '--:--'} - ${branch.closing_hours || '--:--'}` : 'â€”'}
                                         </td>
                                         <td className="text-center">
                                             <button
@@ -834,6 +832,8 @@ const BranchesPage = () => {
 };
 
 export default BranchesPage;
+
+
 
 
 

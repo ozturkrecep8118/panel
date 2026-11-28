@@ -72,7 +72,7 @@ const InvoiceInfoPage = () => {
                 headers: { Authorization: `Bearer ${token}` }
             });
 
-            const siteSettings = response.data?.data?.siteSettings || [];
+            const siteSettings = response.data.data.siteSettings || [];
             const values = {};
             siteSettings.forEach((item) => {
                 if (item.group_name === 'institution' || item.group_name === 'general') {
@@ -176,7 +176,7 @@ const InvoiceInfoPage = () => {
                         </div>
                         <div className="image-preview" style={{ minHeight: 120 }}>
                             {siteLogos.logo_light ? (
-                                <img src={siteLogos.logo_light} alt="Site logosu (aÃ§Ä±k zemin)" />
+                                <img src={siteLogos.logo_light} alt="Site logosu (a??k zemin)" />
                             ) : (
                                 <span>Ã–nizleme yok</span>
                             )}

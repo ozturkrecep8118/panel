@@ -68,7 +68,7 @@ const SlidersPage = () => {
     }, []);
 
     const handleSubmit = async (event) => {
-        event?.preventDefault?.();
+        event.preventDefault();
 
         if (!form.title.trim()) {
             window.alert('Slider adÄ± zorunludur.');
@@ -92,7 +92,7 @@ const SlidersPage = () => {
             setShowSuccess(true);
         } catch (error) {
             console.error('Slider save failed:', error);
-            window.alert(error.response?.data?.message || 'KayÄ±t sÄ±rasÄ±nda bir hata oluÅŸtu.');
+            window.alert(error.response.data.message || 'KayÄ±t sÄ±rasÄ±nda bir hata oluÅŸtu.');
         } finally {
             setSaving(false);
         }
@@ -118,8 +118,8 @@ const SlidersPage = () => {
 
     const handleDelete = async (id) => {
         const confirmed = await confirm({
-            title: 'KaydÄ± sil?',
-            message: 'KayÄ±t Ã§Ã¶p kutusuna taÅŸÄ±nacak. Geri dÃ¶nÃ¼ÅŸÃ¼m kutusundan geri yÃ¼kleyebilirsiniz. Silmek istediÄŸinize emin misiniz?',
+            title: 'KaydÄ± sil',
+            message: 'KayÄ±t Ã§Ã¶p kutusuna taÅŸÄ±nacak. Geri dÃ¶nÃ¼ÅŸÃ¼m kutusundan geri yÃ¼kleyebilirsiniz. Silmek istediÄŸinize emin misiniz',
             confirmText: 'Sil',
             cancelText: 'Ä°ptal',
             variant: 'danger'
@@ -222,7 +222,7 @@ const SlidersPage = () => {
 
     const handlePurgeItem = async (item) => {
         const confirmed = await confirm({
-            title: 'KalÄ±cÄ± olarak sil?',
+            title: 'KalÄ±cÄ± olarak sil',
             message: `"${item.title}" kaydÄ± Ã§Ã¶p kutusundan kalÄ±cÄ± olarak silinecek. Bu iÅŸlem geri alÄ±namaz.`,
             confirmText: 'KalÄ±cÄ± Sil',
             cancelText: 'Ä°ptal',
@@ -257,7 +257,7 @@ const SlidersPage = () => {
                 timeout: 0
             });
 
-            const url = response.data?.data?.url;
+            const url = response.data.data.url;
             if (url) {
                 setForm((prev) => ({ ...prev, [field]: url }));
             }
@@ -291,7 +291,7 @@ const SlidersPage = () => {
                                 <span>Slider AdÄ± *</span>
                                 <input placeholder="Ã–rn. Kampanya GÃ¶rseli" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required />
                                 <TranslationInputs
-                                    getValue={(code) => translations[code]?.title || ''}
+                                    getValue={(code) => translations[code].title || ''}
                                     onChange={(code, value) => setTranslations((prev) => ({ ...prev, [code]: { ...(prev[code] || {}), title: value } }))}
                                 />
                             </label>
@@ -299,7 +299,7 @@ const SlidersPage = () => {
                                 <span>Ekstra BaÅŸlÄ±k</span>
                                 <input placeholder="Ãœstte gÃ¶rÃ¼nen kÃ¼Ã§Ã¼k baÅŸlÄ±k" value={form.subtitle} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} />
                                 <TranslationInputs
-                                    getValue={(code) => translations[code]?.subtitle || ''}
+                                    getValue={(code) => translations[code].subtitle || ''}
                                     onChange={(code, value) => setTranslations((prev) => ({ ...prev, [code]: { ...(prev[code] || {}), subtitle: value } }))}
                                 />
                             </label>
@@ -311,7 +311,7 @@ const SlidersPage = () => {
                             <TranslationInputs
                                 multiline
                                 rows={3}
-                                getValue={(code) => translations[code]?.description || ''}
+                                getValue={(code) => translations[code].description || ''}
                                 onChange={(code, value) => setTranslations((prev) => ({ ...prev, [code]: { ...(prev[code] || {}), description: value } }))}
                             />
                         </label>
@@ -447,7 +447,7 @@ const SlidersPage = () => {
 
                     {!previewImage && (
                         <p className="field-hint" style={{ textAlign: 'center', marginTop: 10 }}>
-                            {device === 'web' ? 'Web resmi' : 'Mobil resim'} yÃ¼klediÄŸinizde burada gÃ¶rÃ¼nÃ¼r.
+                            {device === 'web'  'Web resmi' : 'Mobil resim'} yÃ¼klediÄŸinizde burada gÃ¶rÃ¼nÃ¼r.
                         </p>
                     )}
                 </div>
@@ -455,7 +455,7 @@ const SlidersPage = () => {
 
             <div className="card">
                 <h3>KayÄ±tlar</h3>
-                {items.length ? (
+                {items.length  (
                     <div className="table-scroll">
                         <table className="sliders-table">
                             <thead>
@@ -494,7 +494,7 @@ const SlidersPage = () => {
                                             </div>
                                         </td>
                                         <td>
-                                            {item.web_image ? (
+                                            {item.web_image  (
                                                 <img src={item.web_image} alt="" className="slider-thumb" />
                                             ) : (
                                                 <div className="slider-thumb slider-thumb--empty">â€”</div>
@@ -505,8 +505,8 @@ const SlidersPage = () => {
                                             {item.subtitle && <div className="cell-sub">{item.subtitle}</div>}
                                         </td>
                                         <td>
-                                            <span className={`badge ${item.type === 'banner' ? 'badge-warn' : 'badge-success'}`}>
-                                                {item.type === 'banner' ? 'Banner' : 'Slider'}
+                                            <span className={`badge ${item.type === 'banner'  'badge-warn' : 'badge-success'}`}>
+                                                {item.type === 'banner'  'Banner' : 'Slider'}
                                             </span>
                                         </td>
                                         <td>{item.link_url || 'â€”'}</td>
@@ -562,7 +562,7 @@ const SlidersPage = () => {
                 title="Geri DÃ¶nÃ¼ÅŸÃ¼m - FotoÄŸraf YÃ¶netimi"
                 items={trashedItems}
                 getPrimary={(item) => item.title || ''}
-                getSecondary={(item) => (item.type === 'banner' ? 'Banner' : 'Slider')}
+                getSecondary={(item) => (item.type === 'banner'  'Banner' : 'Slider')}
                 getThumbnail={(item) => item.web_image || item.mobile_image}
                 onClose={() => setShowTrash(false)}
                 onRestore={handleRestoreItem}

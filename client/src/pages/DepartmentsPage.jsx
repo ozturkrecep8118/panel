@@ -114,7 +114,7 @@ const DepartmentsPage = () => {
             fetchData();
         } catch (error) {
             console.error('Department save failed:', error);
-            window.alert(error.response?.data?.message || 'Departman kaydedilirken bir hata oluÅŸtu.');
+            window.alert(error.response.data.message || 'Departman kaydedilirken bir hata oluÅŸtu.');
         }
     };
 
@@ -141,8 +141,8 @@ const DepartmentsPage = () => {
 
     const handleDelete = async (id) => {
         const confirmed = await confirm({
-            title: 'DepartmanÄ± sil?',
-            message: 'Departman Ã§Ã¶p kutusuna taÅŸÄ±nacak. Geri dÃ¶nÃ¼ÅŸÃ¼m kutusundan geri yÃ¼kleyebilirsiniz. Silmek istediÄŸinize emin misiniz?',
+            title: 'DepartmanÄ± sil',
+            message: 'Departman Ã§Ã¶p kutusuna taÅŸÄ±nacak. Geri dÃ¶nÃ¼ÅŸÃ¼m kutusundan geri yÃ¼kleyebilirsiniz. Silmek istediÄŸinize emin misiniz',
             confirmText: 'Sil',
             cancelText: 'Ä°ptal',
             variant: 'danger'
@@ -263,7 +263,7 @@ const DepartmentsPage = () => {
 
     const handlePurgeDepartment = async (department) => {
         const confirmed = await confirm({
-            title: 'KalÄ±cÄ± olarak sil?',
+            title: 'KalÄ±cÄ± olarak sil',
             message: `"${department.name}" departmanÄ± Ã§Ã¶p kutusundan kalÄ±cÄ± olarak silinecek. Bu iÅŸlem geri alÄ±namaz.`,
             confirmText: 'KalÄ±cÄ± Sil',
             cancelText: 'Ä°ptal',
@@ -309,7 +309,7 @@ const DepartmentsPage = () => {
                             <input placeholder="Ã–rn. Muhasebe" value={departmentForm.name} onChange={(e) => setDepartmentForm({ ...departmentForm, name: e.target.value })} required />
                         </label>
                         <TranslationInputs
-                            getValue={(code) => translations[code]?.name || ''}
+                            getValue={(code) => translations[code].name || ''}
                             onChange={(code, value) => setTranslations((prev) => ({ ...prev, [code]: { ...(prev[code] || {}), name: value } }))}
                         />
                         <label style={{ gridColumn: '1 / -1', display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -317,7 +317,7 @@ const DepartmentsPage = () => {
                             <input placeholder="KÄ±sa aÃ§Ä±klama" value={departmentForm.description} onChange={(e) => setDepartmentForm({ ...departmentForm, description: e.target.value })} />
                         </label>
                         <TranslationInputs
-                            getValue={(code) => translations[code]?.description || ''}
+                            getValue={(code) => translations[code].description || ''}
                             onChange={(code, value) => setTranslations((prev) => ({ ...prev, [code]: { ...(prev[code] || {}), description: value } }))}
                         />
                         <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -397,7 +397,7 @@ const DepartmentsPage = () => {
                             </thead>
                             <tbody>
                                 {departments.map((department, index) => {
-                                    const branchName = branches.find((b) => b.id === department.branch_id)?.name || 'â€”';
+                                    const branchName = branches.find((b) => b.id === department.branch_id).name || 'â€”';
                                     return (
                                         <tr
                                             key={department.id}

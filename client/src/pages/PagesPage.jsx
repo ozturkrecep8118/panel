@@ -110,7 +110,7 @@ const PagesPage = () => {
         setLoading(true);
         try {
             const response = await api.get('/admin/pages');
-            const rows = response.data?.data || [];
+            const rows = response.data.data || [];
             setItems(rows);
             setExpanded((prev) => {
                 if (Object.keys(prev).length) return prev;
@@ -358,7 +358,7 @@ const PagesPage = () => {
     const openTrash = async () => {
         try {
             const res = await api.get('/admin/pages/trash');
-            setTrashedPages(res.data?.data || []);
+            setTrashedPages(res.data.data || []);
             setShowTrash(true);
         } catch (error) {
             // interceptor
@@ -440,10 +440,10 @@ const PagesPage = () => {
             fd.append('folder', 'pages/icons');
             const token = localStorage.getItem('authToken');
             const res = await api.post('/admin/media/upload', fd, {
-                headers: token ? { Authorization: "Bearer " + token, "Content-Type": "multipart/form-data" } : { "Content-Type": "multipart/form-data" },
+                headers: token  { Authorization: "Bearer " + token, "Content-Type": "multipart/form-data" } : { "Content-Type": "multipart/form-data" },
                 timeout: 0
             });
-            const url = res.data?.data?.url;
+            const url = res.data.data.url;
             if (url) setForm((f) => ({ ...f, icon_image: url }));
             else toast.error(t('pages.pagesModule.uploadFailed') || 'Upload failed');
         } catch { toast.error(t('pages.pagesModule.uploadFailed') || 'Upload failed'); }
@@ -459,10 +459,10 @@ const PagesPage = () => {
             fd.append('folder', 'pages');
             const token = localStorage.getItem('authToken');
             const res = await api.post('/admin/media/upload', fd, {
-                headers: token ? { Authorization: "Bearer " + token, "Content-Type": "multipart/form-data" } : { "Content-Type": "multipart/form-data" },
+                headers: token  { Authorization: "Bearer " + token, "Content-Type": "multipart/form-data" } : { "Content-Type": "multipart/form-data" },
                 timeout: 0
             });
-            const url = res.data?.data?.url;
+            const url = res.data.data.url;
             if (url) setForm((f) => ({ ...f, cover_image: url }));
         } catch (e) {
             toast.error(t('pages.pagesModule.uploadFailed') || 'YÃ¼kleme baÅŸarÄ±sÄ±z');
@@ -504,7 +504,7 @@ const PagesPage = () => {
                         type="button"
                         className={`pm-toggle${hasChildren ? '' : ' leaf'}`}
                         onClick={(e) => { e.stopPropagation(); if (hasChildren) setExpanded((p) => ({ ...p, [page.id]: !p[page.id] })); }}
-                        aria-label={hasChildren ? (isOpen ? t('pages.pagesModule.collapse') : t('pages.pagesModule.expand')) : undefined}
+                        aria-label={hasChildren ? (isOpen  t('pages.pagesModule.collapse') : t('pages.pagesModule.expand')) : undefined}
                     >
                         {hasChildren ? (isOpen ? <ChevronDown size={15} /> : <ChevronRight size={15} />) : <span className="pm-leaf" />}
                     </button>
@@ -529,8 +529,8 @@ const PagesPage = () => {
         );
     });
 
-    const currentPath = form.id ? getPath(form.id) : (form.parent_id ? getPath(Number(form.parent_id)) : []);
-    const parentPage = form.parent_id ? pageById[Number(form.parent_id)] : null;
+    const currentPath = form.id  getPath(form.id) : (form.parent_id  getPath(Number(form.parent_id)) : []);
+    const parentPage = form.parent_id  pageById[Number(form.parent_id)] : null;
     const childCount = form.id ? (childrenMap[form.id] || []).length : 0;
 
     return (
@@ -608,7 +608,7 @@ const PagesPage = () => {
                                     </label>
                                     {parentPage && <span className="pm-pill"><CornerDownRight size={12} /> {t('pages.pagesModule.under')} <strong>{parentPage.title || parentPage.slug}</strong></span>}
                                     {childCount > 0 && <span className="pm-pill info"><Folder size={12} /> {childCount} {t('pages.pagesModule.subPages')}</span>}
-                                    <span className={`pm-pill ${form.status ? 'ok' : 'muted'}`}>{form.status ? t('pages.pagesModule.published') : t('pages.pagesModule.draft')}</span>
+                                    <span className={`pm-pill ${form.status ? 'ok' : 'muted'}`}>{form.status  t('pages.pagesModule.published') : t('pages.pagesModule.draft')}</span>
                                 </div>
                             </div>
 
@@ -617,7 +617,7 @@ const PagesPage = () => {
                                     <h3 className="pm-section-title"><FileText size={15} /> {t('pages.pagesModule.sectionContent')}</h3>
                                     <label className="pm-field">
                                         <span>{t('pages.pagesModule.titleLabel')}</span>
-                                        <input value={form.title} onChange={(e) => { const title = e.target.value; setForm((f) => ({ ...f, title, slug: f.id || f.slug ? f.slug : slugify(title) })); }} placeholder={t('pages.pagesModule.titleLabel')} />
+                                        <input value={form.title} onChange={(e) => { const title = e.target.value; setForm((f) => ({ ...f, title, slug: f.id || f.slug  f.slug : slugify(title) })); }} placeholder={t('pages.pagesModule.titleLabel')} />
                                     </label>
                                     <TranslationInputs getValue={(c) => getTr(c, 'title')} onChange={(c, v) => setTr(c, 'title', v)} />
 
@@ -631,7 +631,7 @@ const PagesPage = () => {
                                         </label>
                                         <label className="pm-field">
                                             <span>{t('pages.pagesModule.sortOrder')}</span>
-                                            <input type="number" value={form.sort_order ?? 0} onChange={(e) => setForm((f) => ({ ...f, sort_order: Number(e.target.value) || 0 }))} />
+                                            <input type="number" value={form.sort_order  0} onChange={(e) => setForm((f) => ({ ...f, sort_order: Number(e.target.value) || 0 }))} />
                                         </label>
                                     </div>
 
@@ -671,20 +671,20 @@ const PagesPage = () => {
                                     <div className="pm-field">
                                         <span>{t('pages.pagesModule.coverImage')}</span>
                                         <input ref={coverInputRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={(e) => uploadCover(e.target.files?.[0])} />
-                                        {form.cover_image ? (
+                                        {form.cover_image  (
                                             <div className="pm-cover-compact has-image">
                                                 <img src={toAssetUrl(form.cover_image)} alt="" className="pm-cover-compact-thumb" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                                                 <div className="pm-cover-compact-body">
                                                     <strong>{t('pages.pagesModule.coverImage')}</strong>
                                                     <span className="pm-cover-compact-path" title={form.cover_image}>{form.cover_image}</span>
                                                     <div className="pm-cover-compact-actions">
-                                                        <button type="button" className="btn btn-ghost btn-sm" onClick={() => coverInputRef.current?.click()} disabled={coverUploading}><Upload size={14} /> {coverUploading ? '...' : t('pages.pagesModule.changeCover')}</button>
+                                                        <button type="button" className="btn btn-ghost btn-sm" onClick={() => coverInputRef.current.click()} disabled={coverUploading}><Upload size={14} /> {coverUploading ? '...' : t('pages.pagesModule.changeCover')}</button>
                                                         <button type="button" className="btn btn-ghost btn-sm danger" onClick={() => setForm((f) => ({ ...f, cover_image: '' }))}><Trash2 size={14} /> {t('pages.pagesModule.removeImage')}</button>
                                                     </div>
                                                 </div>
                                             </div>
                                         ) : (
-                                            <button type="button" className="pm-cover-compact empty" onClick={() => coverInputRef.current?.click()} disabled={coverUploading}>
+                                            <button type="button" className="pm-cover-compact empty" onClick={() => coverInputRef.current.click()} disabled={coverUploading}>
                                                 <span className="pm-cover-compact-thumb ph"><ImageIcon size={20} /></span>
                                                 <span className="pm-cover-compact-body">
                                                     <strong>{coverUploading ? '...' : t('pages.pagesModule.uploadCover')}</strong>
@@ -702,8 +702,8 @@ const PagesPage = () => {
                                         <div className={`pm-publish-state ${form.status ? 'live' : 'draft'}`}>
                                             <span className="pm-publish-state-icon">{form.status ? <Eye size={16} /> : <EyeOff size={16} />}</span>
                                             <div>
-                                                <strong>{form.status ? t('pages.pagesModule.publishStateLive') : t('pages.pagesModule.publishStateDraft')}</strong>
-                                                <p>{form.status ? t('pages.pagesModule.publishSummaryLive') : t('pages.pagesModule.publishSummaryDraft')}</p>
+                                                <strong>{form.status  t('pages.pagesModule.publishStateLive') : t('pages.pagesModule.publishStateDraft')}</strong>
+                                                <p>{form.status  t('pages.pagesModule.publishSummaryLive') : t('pages.pagesModule.publishSummaryDraft')}</p>
                                             </div>
                                         </div>
                                         <div className="pm-switch-grid" role="group" aria-label={t('pages.pagesModule.publishVisibility')}>
@@ -755,7 +755,7 @@ const PagesPage = () => {
                                                     <input ref={iconInputRef} type="file" accept="image/*,.svg" style={{ display: 'none' }} onChange={(e) => uploadIcon(e.target.files?.[0])} />
                                                     <div className="pm-icon-image-row">
                                                         {form.icon_image ? <img src={toAssetUrl(form.icon_image)} alt="" className="pm-icon-preview" /> : <span className="pm-icon-preview empty"><ImageIcon size={16} /></span>}
-                                                        <button type="button" className="btn btn-ghost btn-sm" onClick={() => iconInputRef.current?.click()} disabled={iconUploading}><Upload size={14} /> {iconUploading ? '...' : (form.icon_image ? t('pages.pagesModule.iconImageChange') : t('pages.pagesModule.iconImageUpload'))}</button>
+                                                        <button type="button" className="btn btn-ghost btn-sm" onClick={() => iconInputRef.current.click()} disabled={iconUploading}><Upload size={14} /> {iconUploading ? '...' : (form.icon_image  t('pages.pagesModule.iconImageChange') : t('pages.pagesModule.iconImageUpload'))}</button>
                                                         {form.icon_image && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setForm((f) => ({ ...f, icon_image: '' }))}><X size={14} /></button>}
                                                     </div>
                                                     <input className="pm-cover-url" value={form.icon_image} onChange={(e) => setForm((f) => ({ ...f, icon_image: e.target.value }))} placeholder={t('pages.pagesModule.coverUrl')} />

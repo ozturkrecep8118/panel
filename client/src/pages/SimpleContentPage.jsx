@@ -25,15 +25,15 @@ const safeJson = (value, fallback) => {
 const deriveCleanUsername = (value) => String(value || '')
     .trim()
     .replace(/^@/, '')
-    .replace(/^https?:\/\/(?:www\.)?instagram\.com\//i, '')
-    .replace(/[/?#].*$/, '');
+    .replace(/^https:\/\/(:www\.)instagram\.com\//i, '')
+    .replace(/[/#].*$/, '');
 
 const deriveCleanFbPage = (value) => String(value || '')
     .trim()
     .replace(/^@/, '')
-    .replace(/^https?:\/\/(?:www\.)?facebook\.com\//i, '')
-    .replace(/^https?:\/\/(?:www\.)?fb\.com\//i, '')
-    .replace(/[/?#].*$/, '');
+    .replace(/^https:\/\/(:www\.)facebook\.com\//i, '')
+    .replace(/^https:\/\/(:www\.)fb\.com\//i, '')
+    .replace(/[/#].*$/, '');
 
 const buildIgEmbed = (username) =>
     `<iframe src="https://www.instagram.com/${username}/embed/" width="100%" height="480" style="border:0;max-width:540px" scrolling="no" allowtransparency="true"></iframe>`;
@@ -74,7 +74,7 @@ const validateField = (field, value, t) => {
     if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
         return t('pages.cmFieldInvalidEmail');
     }
-    if (field.type === 'url' && !/^https?:\/\/.+/.test(value)) {
+    if (field.type === 'url' && !/^https:\/\/.+/.test(value)) {
         return t('pages.cmFieldInvalidUrl');
     }
     if (field.pattern && typeof value === 'string' && !new RegExp(field.pattern).test(value)) {
@@ -98,7 +98,7 @@ const SimpleContentPage = ({ module, embedded = false }) => {
     const config = SIMPLE_MODULES[module];
     const { t } = useTranslation();
     const { languages } = useLanguages();
-    const mainLang = (languages.find((l) => l.isMain)?.code || 'tr').toLowerCase();
+    const mainLang = (languages.find((l) => l.isMain).code || 'tr').toLowerCase();
     const foreignLangs = languages.filter((l) => l.active !== false && l.code.toLowerCase() !== mainLang);
 
     const Icon = ICONS[config.icon] || Globe;
@@ -127,10 +127,10 @@ const SimpleContentPage = ({ module, embedded = false }) => {
                 const token = localStorage.getItem('authToken');
                 const res = await api.get(endpoint, { headers: { Authorization: `Bearer ${token}` } });
                 if (!cancelled) {
-                    let loadedData = res.data?.data || {};
+                    let loadedData = res.data.data || {};
                     loadedData = { ...loadedData, active: loadedData.active === undefined ? true : Boolean(loadedData.active) };
                     if (module === 'cookiePolicy') {
-                        const saved = loadedData.translations?.[mainLang] || {};
+                        const saved = loadedData.translations[mainLang] || {};
                         loadedData = {
                             ...loadedData,
                             translations: {
@@ -221,7 +221,7 @@ const SimpleContentPage = ({ module, embedded = false }) => {
     };
 
     const setTrans = (lang, key, value) => {
-        setData((prev) => ({ ...prev, translations: { ...prev.translations, [lang]: { ...prev.translations?.[lang], [key]: value } } }));
+        setData((prev) => ({ ...prev, translations: { ...prev.translations, [lang]: { ...prev.translations.[lang], [key]: value } } }));
         setDirty(true);
     };
 
@@ -232,11 +232,11 @@ const SimpleContentPage = ({ module, embedded = false }) => {
 
     const readField = (field) => {
         if (!data) return '';
-        if (field.trans) return data.translations?.[mainLang]?.[field.key] ?? '';
-        return data[field.key] ?? '';
+        if (field.trans) return data.translations.[mainLang].[field.key]  '';
+        return data[field.key]  '';
     };
 
-    const readTrans = (lang, field) => data?.translations?.[lang]?.[field.key] ?? '';
+    const readTrans = (lang, field) => data.translations.[lang].[field.key]  '';
 
 const readCookie = (key) => {
     const saved = readField({ key, trans: true }) || (data && data[key]);
@@ -248,7 +248,7 @@ const readCookie = (key) => {
     const validateForm = () => {
         const errors = {};
         (config.fields || []).forEach((field) => {
-            const value = field.trans ? data?.translations?.[mainLang]?.[field.key] : data?.[field.key];
+            const value = field.trans  data.translations.[mainLang].[field.key] : data.[field.key];
             const error = validateField(field, value, t);
             if (error) errors[field.key] = error;
         });
@@ -265,13 +265,13 @@ const readCookie = (key) => {
         try {
             const token = localStorage.getItem('authToken');
             const res = await api.put(endpoint, { data }, { headers: { Authorization: `Bearer ${token}` } });
-            const newData = res.data?.data || data;
+            const newData = res.data.data || data;
             setData(newData);
             setSavedData(JSON.stringify(newData));
             setDirty(false);
             toast.success(t('common.save'));
         } catch (err) {
-            toast.error(err.response?.data?.message || t('common.error'));
+            toast.error(err.response.data.message || t('common.error'));
         } finally {
             setSaving(false);
         }
@@ -288,10 +288,10 @@ const readCookie = (key) => {
     };
 
     const clampCount = (base, f, delta) => {
-        const current = Number(base) || (f.min ?? 0);
+        const current = Number(base) || (f.min  0);
         const next = current + delta;
-        const min = f.min ?? 0;
-        const max = f.max ?? Infinity;
+        const min = f.min  0;
+        const max = f.max  Infinity;
         return Math.min(max, Math.max(min, next));
     };
 
@@ -317,9 +317,9 @@ const readCookie = (key) => {
             case 'tags':
                 return (
                     <TagsInput
-                        value={Array.isArray(base) ? base : []}
+                        value={Array.isArray(base)  base : []}
                         onChange={(tags) => set(f.key, tags)}
-                        placeholder={f.placeholder ? t(`pages.${f.placeholder}`) : t('pages.cmAddTag')}
+                        placeholder={f.placeholder  t(`pages.${f.placeholder}`) : t('pages.cmAddTag')}
                         sensitive={f.sensitive}
                     />
                 );
@@ -327,7 +327,7 @@ const readCookie = (key) => {
                 if (f.optionsFrom === 'languages') {
                     return (
                         <LanguagePicker
-                            value={Array.isArray(base) ? base : []}
+                            value={Array.isArray(base)  base : []}
                             onChange={(val) => set(f.key, val)}
                             siteLanguages={languages}
                         />
@@ -335,16 +335,16 @@ const readCookie = (key) => {
                 }
                 return (
                     <MultiSelect
-                        value={Array.isArray(base) ? base : []}
+                        value={Array.isArray(base)  base : []}
                         onChange={(val) => set(f.key, val)}
                         options={f.options || []}
-                        placeholder={f.placeholder ? t(`pages.${f.placeholder}`) : undefined}
+                        placeholder={f.placeholder  t(`pages.${f.placeholder}`) : undefined}
                     />
                 );
             case 'file':
                 return (
                     <FileInput
-                        value={base && typeof base === 'object' ? base : null}
+                        value={base && typeof base === 'object'  base : null}
                         onChange={(val) => set(f.key, val)}
                         accept={f.accept || '*'}
                         maxSizeMB={f.maxSizeMB}
@@ -370,7 +370,7 @@ const readCookie = (key) => {
                                 <input type="checkbox" checked={Boolean(base)} onChange={(e) => set(f.key, e.target.checked)} />
                                 <span className="cm-toggle-thumb" />
                             </div>
-                            <span className="cm-toggle-status">{Boolean(base) ? t('pages.cmActive') : t('pages.cmInactive')}</span>
+                            <span className="cm-toggle-status">{Boolean(base)  t('pages.cmActive') : t('pages.cmInactive')}</span>
                         </label>
                     </div>
                 );
@@ -381,8 +381,8 @@ const readCookie = (key) => {
                         <input
                             type="text"
                             inputMode="numeric"
-                            value={base ?? ''}
-                            placeholder={f.placeholder ? t(`pages.${f.placeholder}`) : ''}
+                            value={base  ''}
+                            placeholder={f.placeholder  t(`pages.${f.placeholder}`) : ''}
                             onChange={(e) => {
                                 const v = e.target.value.replace(/[^\d.,]/g, '');
                                 set(f.key, v);
@@ -399,8 +399,8 @@ const readCookie = (key) => {
                             min={f.min}
                             max={f.max}
                             step={f.step}
-                            value={base ?? ''}
-                            onChange={(e) => set(f.key, e.target.value === '' ? '' : Number(e.target.value))}
+                            value={base  ''}
+                            onChange={(e) => set(f.key, e.target.value === ''  '' : Number(e.target.value))}
                         />
                         {f.suffix && <span className="cm-field-unit cm-field-unit--suffix">{f.suffix}</span>}
                     </div>
@@ -412,7 +412,7 @@ const readCookie = (key) => {
                             <Minus size={14} />
                         </button>
                         <div className="cm-counter-value">
-                            <span>{base ?? (f.min ?? 0)}</span>
+                            <span>{base  (f.min  0)}</span>
                             {f.suffixLabel && <em>{t(`pages.${f.suffixLabel}`)}</em>}
                         </div>
                         <button type="button" className="cm-counter-btn" onClick={() => set(f.key, clampCount(base, f, 1))}>
@@ -452,16 +452,16 @@ const readCookie = (key) => {
                     <div className="cm-slider">
                         <input
                             type="range"
-                            min={f.min ?? 0}
-                            max={f.max ?? 100}
-                            step={f.step ?? 1}
-                            value={Number(base) || (f.min ?? 0)}
+                            min={f.min  0}
+                            max={f.max  100}
+                            step={f.step  1}
+                            value={Number(base) || (f.min  0)}
                             onChange={(e) => set(f.key, Number(e.target.value))}
                         />
                         <div className="cm-slider-scale">
-                            <span>{f.min ?? 0}</span>
-                            <span className="cm-slider-value">{base ?? (f.min ?? 0)}{f.suffix || ''}</span>
-                            <span>{f.max ?? 100}</span>
+                            <span>{f.min  0}</span>
+                            <span className="cm-slider-value">{base  (f.min  0)}{f.suffix || ''}</span>
+                            <span>{f.max  100}</span>
                         </div>
                     </div>
                 );
@@ -502,7 +502,7 @@ const readCookie = (key) => {
                     <input
                         type="text"
                         value={base || ''}
-                        placeholder={f.placeholder ? t(`pages.${f.placeholder}`) : ''}
+                        placeholder={f.placeholder  t(`pages.${f.placeholder}`) : ''}
                         onChange={(e) => setMain(f, e.target.value)}
                     />
                 );
@@ -511,12 +511,12 @@ const readCookie = (key) => {
 
     const gtLayout = String(data.layout || 'floating');
     const gtPos = String(data.position || 'bottom-right');
-    const gtSelected = (Array.isArray(data.languages) ? data.languages : []).map((c) => String(c).toLowerCase()).filter(Boolean);
+    const gtSelected = (Array.isArray(data.languages)  data.languages : []).map((c) => String(c).toLowerCase()).filter(Boolean);
     const siteLangs = languages.filter((l) => l.active !== false);
-    const gtPageLang = String(data.pageLanguage || '').toLowerCase() || (languages.find((l) => l.isMain)?.code || 'tr').toLowerCase();
-    const gtPreviewLangs = (gtSelected.length ? gtSelected : siteLangs.map((l) => String(l.code).toLowerCase()))
+    const gtPageLang = String(data.pageLanguage || '').toLowerCase() || (languages.find((l) => l.isMain).code || 'tr').toLowerCase();
+    const gtPreviewLangs = (gtSelected.length  gtSelected : siteLangs.map((l) => String(l.code).toLowerCase()))
         .map((code) => siteLangs.find((l) => String(l.code).toLowerCase() === code) || { code, name: code.toUpperCase() })
-        .sort((a, b) => (String(a.code).toLowerCase() === gtPageLang ? -1 : String(b.code).toLowerCase() === gtPageLang ? 1 : 0));
+        .sort((a, b) => (String(a.code).toLowerCase() === gtPageLang  -1 : String(b.code).toLowerCase() === gtPageLang ? 1 : 0));
 
     return (
         <div className="page cm-page">
@@ -537,7 +537,7 @@ const readCookie = (key) => {
                     <div className="cm-simple-panel">
                         <div className="cm-simple-status">
                             <span className={`cm-big-badge${data.active ? ' on' : ''}`}>
-                                {data.active ? t('common.active') : t('common.inactive')}
+                                {data.active  t('common.active') : t('common.inactive')}
                             </span>
                             <label className={`cm-hero-switch${data.active ? ' on' : ''}`}>
                                 <input type="checkbox" checked={Boolean(data.active)} onChange={(e) => set('active', e.target.checked)} />
@@ -573,7 +573,7 @@ const readCookie = (key) => {
                                                     {foreignLangs.map((lang) => (
                                                         <div className="cm-trans-row" key={lang.code}>
                                                             <span className="cm-trans-flag"><Flag lang={lang.code} size="sm" /></span>
-                                                            {f.type === 'richtext' ? (
+                                                            {f.type === 'richtext'  (
                                                                 <div className="cm-richtext cm-richtext--sm">
                                                                     <ReactQuill theme="snow" value={readTrans(lang.code.toLowerCase(), f) || ''} onChange={(v) => setTrans(lang.code.toLowerCase(), f.key, v)} />
                                                                 </div>
@@ -623,7 +623,7 @@ const readCookie = (key) => {
                     {module === 'instagramFeed' && (
                         <div className="cm-preview-box">
                             {data.username
-                                ? (
+                                 (
                                     <div className="cm-ig-card">
                                         <div className="cm-ig-head">
                                             <div className="cm-ig-avatar"><AtSign size={18} /></div>
@@ -633,7 +633,7 @@ const readCookie = (key) => {
                                             const srcMatch = String(data.embedCode || '').match(/src="([^"]+)"/) || null;
                                             return (
                                                 <div className="cm-ig-embed-wrap">
-                                                    {srcMatch ? (
+                                                    {srcMatch  (
                                                         <>
                                                             {!igLoaded && (
                                                                 <div className="cm-ig-grid cm-ig-grid-back">
@@ -651,7 +651,7 @@ const readCookie = (key) => {
                                                                 onLoad={() => setIgLoaded(true)}
                                                             />
                                                         </>
-                                                    ) : data.embedCode ? (
+                                                    ) : data.embedCode  (
                                                         <div dangerouslySetInnerHTML={{ __html: data.embedCode }} />
                                                     ) : (
                                                         <div className="cm-ig-grid">
@@ -671,16 +671,16 @@ const readCookie = (key) => {
                     {module === 'facebookFeed' && (
                         <div className="cm-preview-box">
                             {data.page
-                                ? (
+                                 (
                                     <div className="cm-ig-card">
                                         <div className="cm-ig-head">
                                             <div className="cm-ig-avatar cm-fb-avatar"><ThumbsUp size={18} /></div>
                                             <div><div className="cm-ig-name">{data.page.replace(/^@/, '')}</div><div className="cm-ig-sub">Facebook</div></div>
                                         </div>
 {data.embedCode
-                                            ? (
+                                             (
                                                 previewSrcDoc
-                                                    ? (
+                                                     (
                                                         <div className="cm-fb-embed-wrap">
                                                             {!fbLoaded && <div className="cm-fb-tile cm-fb-tile--back"><ThumbsUp size={26} /><span>{t('pages.cmFbPreviewWaiting')}</span></div>}
                                                             <iframe

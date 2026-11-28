@@ -82,7 +82,7 @@ const BANK_META = {
     'Ziraat KatÄ±lÄ±m': { domain: 'ziraatkatilim.com.tr', color: '#00806B', accLen: 14 }
 };
 
-const accLengthFor = (bankName) => BANK_META[bankName]?.accLen || 16;
+const accLengthFor = (bankName) => BANK_META[bankName].accLen || 16;
 
 const maskPattern = (len) => ('â€¢'.repeat(len)).replace(/(.{4})/g, '$1 ').trim();
 
@@ -184,8 +184,8 @@ const BankAccountsPage = () => {
 
     const handleDelete = async (id) => {
         const confirmed = await confirm({
-            title: 'Banka hesabÄ±nÄ± sil?',
-            message: 'Bu iÅŸlem geri alÄ±namaz. HesabÄ± silmek istediÄŸinize emin misiniz?',
+            title: 'Banka hesabÄ±nÄ± sil',
+            message: 'Bu iÅŸlem geri alÄ±namaz. HesabÄ± silmek istediÄŸinize emin misiniz',
             confirmText: 'Sil',
             cancelText: 'Ä°ptal',
             variant: 'danger'
@@ -239,7 +239,7 @@ const BankAccountsPage = () => {
 
     const handlePurge = async (account) => {
         const confirmed = await confirm({
-            title: 'KalÄ±cÄ± olarak sil?',
+            title: 'KalÄ±cÄ± olarak sil',
             message: `"${account.bank_name}" hesabÄ± Ã§Ã¶p kutusundan kalÄ±cÄ± olarak silinecek. Bu iÅŸlem geri alÄ±namaz.`,
             confirmText: 'KalÄ±cÄ± Sil',
             cancelText: 'Ä°ptal',
@@ -448,7 +448,7 @@ const BankAccountsPage = () => {
                                 {selectedBankMeta && (
                                     <img
                                         className="bcp-logo"
-                                        src={`https://www.google.com/s2/favicons?domain=${selectedBankMeta.domain}&sz=128`}
+                                        src={`https://www.google.com/s2/faviconsdomain=${selectedBankMeta.domain}&sz=128`}
                                         alt=""
                                         onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                                     />
@@ -632,6 +632,7 @@ const BankAccountsPage = () => {
 };
 
 export default BankAccountsPage;
+
 
 
 

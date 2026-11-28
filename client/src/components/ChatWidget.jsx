@@ -26,13 +26,13 @@ const WELCOME_MESSAGE = (ctxSummary) => ({
     content: `Merhaba! Ben **Ã–ztÃ¼rk AI**, yÃ¶netim panelinin asistanÄ±yÄ±m.
 
 Sana ÅŸu konularda yardÄ±mcÄ± olabilirim:
-- Sistem Ã¶zeti â€” "kaÃ§ ÅŸube var?" gibi gÃ¼ncel veriler
+- Sistem Ã¶zeti â€” "kaÃ§ ÅŸube var" gibi gÃ¼ncel veriler
 - En son mesajlar, Ä°K baÅŸvurularÄ±, e-bÃ¼lten aboneleri
 - Åube, banka hesabÄ±, departman ve sayfa iÅŸlemleri
 - Koyu mod ve saÄŸ widget paneli
 
 Bana kayÄ±t da oluÅŸturabilirsin; Ã¶rneÄŸin **"Sosyal medya hesabÄ± ekle"** dersen birkaÃ§ soruyla hesabÄ± site ayarlarÄ±na eklerim.`,
-    chips: ['Sistem Ã¶zetini gÃ¶ster', 'Son mesajlar', 'Sosyal medya hesabÄ± ekle', 'SaÄŸ panel nedir?']
+    chips: ['Sistem Ã¶zetini gÃ¶ster', 'Son mesajlar', 'Sosyal medya hesabÄ± ekle', 'SaÄŸ panel nedir']
 });
 
 const normalizeTr = (value) => String(value || '')
@@ -60,10 +60,10 @@ const isCancelText = (text) => includesAny(text, ['iptal', 'vazgec', 'vazgeÃ§'
 
 const buildProfileUrl = (platformValue, rawValue) => {
     const trimmed = String(rawValue || '').trim();
-    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    if (/^https:\/\//i.test(trimmed)) return trimmed;
     const platform = PLATFORMS.find((item) => item.value === platformValue);
     const handle = trimmed.replace(/^@/, '').replace(/^\/+/, '');
-    return platform ? platform.build(handle) : trimmed;
+    return platform  platform.build(handle) : trimmed;
 };
 
 const STORAGE_KEY = 'chatHistory';
@@ -85,12 +85,12 @@ const nowTime = () => new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', 
 
 const ChatWidget = ({ open: openProp, onOpenChange }) => {
     const [internalOpen, setInternalOpen] = useState(false);
-    const open = openProp !== undefined ? openProp : internalOpen;
+    const open = openProp !== undefined  openProp : internalOpen;
     const setOpen = (value) => {
         if (onOpenChange) {
-            onOpenChange(typeof value === 'function' ? value(open) : value);
+            onOpenChange(typeof value === 'function'  value(open) : value);
         } else {
-            setInternalOpen(typeof value === 'function' ? value(internalOpen) : value);
+            setInternalOpen(typeof value === 'function'  value(internalOpen) : value);
         }
     };
 
@@ -122,8 +122,8 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
 
     useEffect(() => {
         if (open) {
-            messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-            setTimeout(() => inputRef.current?.focus(), 200);
+            messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => inputRef.current.focus(), 200);
         }
     }, [messages, open, loading]);
 
@@ -140,8 +140,8 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
 
     const copyMessage = async (item) => {
         const plain = String(item.content || '')
-            .replace(/\*\*(.+?)\*\*/g, '$1')
-            .replace(/\*(.+?)\*/g, '$1')
+            .replace(/\*\*(.+)\*\*/g, '$1')
+            .replace(/\*(.+)\*/g, '$1')
             .replace(/`([^`]+)`/g, '$1');
         try {
             await navigator.clipboard.writeText(plain);
@@ -160,20 +160,20 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
     const suggestionChips = [
         { label: 'Sistem Ã¶zeti', text: 'Sistem Ã¶zetini gÃ¶ster' },
         { label: 'Son mesajlar', text: 'Son mesajlarÄ± gÃ¶ster' },
-        { label: 'Åube ekle', text: 'Yeni ÅŸube nasÄ±l eklenir?' },
-        { label: 'Ä°K baÅŸvurularÄ±', text: 'Ä°K baÅŸvurularÄ± var mÄ±?' },
-        { label: 'Åirket istatistiÄŸi', text: 'KullanÄ±cÄ± ve e-bÃ¼lten adedi nedir?' }
+        { label: 'Åube ekle', text: 'Yeni ÅŸube nasÄ±l eklenir' },
+        { label: 'Ä°K baÅŸvurularÄ±', text: 'Ä°K baÅŸvurularÄ± var mÄ±' },
+        { label: 'Åirket istatistiÄŸi', text: 'KullanÄ±cÄ± ve e-bÃ¼lten adedi nedir' }
     ];
 
     // ---- Sosyal medya akÄ±ÅŸÄ± ----
     const startSocialFlow = (presetPlatform) => {
         if (presetPlatform) {
             setFlow({ name: 'social', step: 'username', data: { platform: presetPlatform.value } });
-            pushBot(`${presetPlatform.label} iÃ§in yeni hesap ekliyoruz. KullanÄ±cÄ± adÄ±nÄ± veya profil linkini yazar mÄ±sÄ±n? (@isim ya da tam link)\n\n(VazgeÃ§mek iÃ§in "iptal" yaz)`);
+            pushBot(`${presetPlatform.label} iÃ§in yeni hesap ekliyoruz. KullanÄ±cÄ± adÄ±nÄ± veya profil linkini yazar mÄ±sÄ±n (@isim ya da tam link)\n\n(VazgeÃ§mek iÃ§in "iptal" yaz)`);
             return;
         }
         setFlow({ name: 'social', step: 'platform', data: { platform: '' } });
-        pushBot('Harika! Hangi platform iÃ§in hesap eklemek istersin?', PLATFORMS.map((platform) => platform.label));
+        pushBot('Harika! Hangi platform iÃ§in hesap eklemek istersin', PLATFORMS.map((platform) => platform.label));
     };
 
     const saveSocialAccount = async (data) => {
@@ -182,8 +182,8 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
             let sortOrder = 1;
             try {
                 const settingsResponse = await api.get('/admin/settings');
-                const list = settingsResponse.data?.data?.socialMedia || [];
-                sortOrder = list.length ? Math.max(...list.map((item) => Number(item.sort_order) || 1)) + 1 : 1;
+                const list = settingsResponse.data.data.socialMedia || [];
+                sortOrder = list.length  Math.max(...list.map((item) => Number(item.sort_order) || 1)) + 1 : 1;
             } catch (settingsError) {
                 console.error('Settings fetch failed during social save:', settingsError);
             }
@@ -199,7 +199,7 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
             pushBot(`TamamdÄ±r! **${data.label}** hesabÄ± kaydedildi:\n\`${data.url}\`\n\nSite AyarlarÄ± > Sosyal Medya HesaplarÄ± bÃ¶lÃ¼mÃ¼nden gÃ¶rebilir, sÄ±ralayabilir veya silebilirsin.`);
         } catch (error) {
             console.error('Chat social save failed:', error);
-            pushBot('KaydÄ± oluÅŸtururken bir sorun oluÅŸtu. LÃ¼tfen tekrar dener misin?');
+            pushBot('KaydÄ± oluÅŸtururken bir sorun oluÅŸtu. LÃ¼tfen tekrar dener misin');
         } finally {
             setLoading(false);
         }
@@ -218,24 +218,24 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
         if (flow.step === 'platform') {
             const match = findPlatform(normalized);
             if (!match) {
-                pushBot('Bu platformu tanÄ±yamadÄ±m. Listeden bir tane seÃ§er misin?', PLATFORMS.map((item) => item.label));
+                pushBot('Bu platformu tanÄ±yamadÄ±m. Listeden bir tane seÃ§er misin', PLATFORMS.map((item) => item.label));
                 return;
             }
             setFlow({ ...flow, step: 'username', data: { platform: match.value } });
-            pushBot(`${match.label} seÃ§ildi. KullanÄ±cÄ± adÄ± veya profil linkini yazar mÄ±sÄ±n? (@isim ya da tam link)`);
+            pushBot(`${match.label} seÃ§ildi. KullanÄ±cÄ± adÄ± veya profil linkini yazar mÄ±sÄ±n (@isim ya da tam link)`);
             return;
         }
 
         if (flow.step === 'username') {
             const rawValue = text.trim();
             if (!rawValue) {
-                pushBot('BoÅŸ bÄ±raktÄ±n gibi gÃ¶rÃ¼nÃ¼yor. KullanÄ±cÄ± adÄ±nÄ± yazar mÄ±sÄ±n?');
+                pushBot('BoÅŸ bÄ±raktÄ±n gibi gÃ¶rÃ¼nÃ¼yor. KullanÄ±cÄ± adÄ±nÄ± yazar mÄ±sÄ±n');
                 return;
             }
             const url = buildProfileUrl(flow.data.platform, rawValue);
-            const nextData = { ...flow.data, url, label: platform?.label || flow.data.platform };
+            const nextData = { ...flow.data, url, label: platform.label || flow.data.platform };
             setFlow({ ...flow, step: 'confirm', data: nextData });
-            pushBot(`KayÄ±t Ã¶zeti:\nâ€¢ **Platform:** ${nextData.label}\nâ€¢ **Adres:** \`${url}\`\n\nOnaylÄ±yor musun?`, ['Kaydet', 'VazgeÃ§']);
+            pushBot(`KayÄ±t Ã¶zeti:\nâ€¢ **Platform:** ${nextData.label}\nâ€¢ **Adres:** \`${url}\`\n\nOnaylÄ±yor musun`, ['Kaydet', 'VazgeÃ§']);
             return;
         }
 
@@ -274,13 +274,13 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
             const history = messages
                 .filter((item) => item.id !== 'welcome')
                 .slice(-8)
-                .map((item) => ({ role: item.role === 'user' ? 'user' : 'assistant', content: item.content }));
+                .map((item) => ({ role: item.role === 'user'  'user' : 'assistant', content: item.content }));
 
             const response = await api.post('/admin/ai-chat', { message: text, history }, {
                 headers: { Authorization: `Bearer ${token}` }
             });
-            const reply = response.data?.data?.reply || 'Åu anda yanÄ±t alamadÄ±m, birazdan tekrar dener misin?';
-            const actions = response.data?.data?.actions || [];
+            const reply = response.data.data.reply || 'Åu anda yanÄ±t alamadÄ±m, birazdan tekrar dener misin';
+            const actions = response.data.data.actions || [];
             pushBot(reply, undefined, actions);
         } catch (error) {
             console.error('AI chat failed:', error);
@@ -289,7 +289,7 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
     };
 
     const send = async (overrideText) => {
-        const text = String(overrideText ?? input).trim();
+        const text = String(overrideText  input).trim();
         if (!text || loading) return;
 
         setMessages((prev) => [...prev, { id: `u-${Date.now()}`, role: 'user', content: text, time: nowTime() }]);
@@ -367,13 +367,13 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
                         {messages.length === 0 && (
                             <div className="chat-empty">
                                 <Bot size={26} />
-                                <span>Merhaba! Sana nasÄ±l yardÄ±mcÄ± olabilirim?</span>
+                                <span>Merhaba! Sana nasÄ±l yardÄ±mcÄ± olabilirim</span>
                             </div>
                         )}
                         {messages.map((message) => (
                             <div key={message.id} className="chat-msg">
-                                <div className={`chat-bubble ${message.role === 'user' ? 'chat-bubble--user' : 'chat-bubble--bot'}`}>
-                                    {message.role === 'bot' ? (
+                                <div className={`chat-bubble ${message.role === 'user'  'chat-bubble--user' : 'chat-bubble--bot'}`}>
+                                    {message.role === 'bot'  (
                                         <div className="chat-md" dangerouslySetInnerHTML={{ __html: renderMarkdown(message.content) }} />
                                     ) : (
                                         <span className="chat-plain">{message.content}</span>

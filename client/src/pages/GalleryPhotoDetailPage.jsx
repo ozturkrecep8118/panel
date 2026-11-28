@@ -25,7 +25,7 @@ const GalleryPhotoDetailPage = () => {
     const [resizeForm, setResizeForm] = useState({ width: '', height: '', lock: true });
     const [lines, setLines] = useState({ left: 8, right: 92, top: 8, bottom: 92 });
 
-    const bustedImage = photo?.image
+    const bustedImage = photo.image
         ? photo.image + (cacheBust ? `${photo.image.includes('?') ? '&' : '?'}v=${cacheBust}` : '')
         : '';
 
@@ -217,7 +217,7 @@ const GalleryPhotoDetailPage = () => {
     };
 
     const handleToggleStatus = async () => {
-        const nextStatus = Number(photo?.status ? 1 : 0) === 1 ? 0 : 1;
+        const nextStatus = Number(photo.status ? 1 : 0) === 1 ? 0 : 1;
 
         try {
             await api.put(`/admin/gallery/photos/${id}/status`, { status: nextStatus });
@@ -229,7 +229,7 @@ const GalleryPhotoDetailPage = () => {
     };
 
     const handleCopyUrl = async () => {
-        if (!photo?.image) return;
+        if (!photo.image) return;
 
         try {
             await navigator.clipboard.writeText((resolveAssetUrl(photo.image)||photo.image||''));
@@ -241,8 +241,8 @@ const GalleryPhotoDetailPage = () => {
 
     const handleDelete = async () => {
         const confirmed = await confirm({
-            title: 'FotoÄŸrafÄ± sil?',
-            message: 'FotoÄŸraf Ã§Ã¶p kutusuna taÅŸÄ±nacak. Geri dÃ¶nÃ¼ÅŸÃ¼m kutusundan geri yÃ¼kleyebilirsiniz. Silmek istediÄŸinize emin misiniz?',
+            title: 'FotoÄŸrafÄ± sil',
+            message: 'FotoÄŸraf Ã§Ã¶p kutusuna taÅŸÄ±nacak. Geri dÃ¶nÃ¼ÅŸÃ¼m kutusundan geri yÃ¼kleyebilirsiniz. Silmek istediÄŸinize emin misiniz',
             confirmText: 'Sil',
             cancelText: 'Ä°ptal',
             variant: 'danger'
@@ -327,7 +327,7 @@ const GalleryPhotoDetailPage = () => {
                             Adresi Kopyala
                         </button>
                     </div>
-                    {photo?.created_at && (
+                    {photo.created_at && (
                         <p className="gallery-detail-meta">
                             YÃ¼klenme: {new Date(photo.created_at).toLocaleString('tr-TR')}
                         </p>
@@ -344,7 +344,7 @@ const GalleryPhotoDetailPage = () => {
                             onChange={(e) => setForm((prev) => ({ ...prev, title: e.target.value }))}
                         />
                         <TranslationInputs
-                            getValue={(code) => translations[code]?.title || ''}
+                            getValue={(code) => translations[code].title || ''}
                             onChange={(code, value) => setTranslations((prev) => ({ ...prev, [code]: { ...(prev[code] || {}), title: value } }))}
                         />
                     </label>
@@ -360,7 +360,7 @@ const GalleryPhotoDetailPage = () => {
                         <TranslationInputs
                             multiline
                             rows={5}
-                            getValue={(code) => translations[code]?.description || ''}
+                            getValue={(code) => translations[code].description || ''}
                             onChange={(code, value) => setTranslations((prev) => ({ ...prev, [code]: { ...(prev[code] || {}), description: value } }))}
                         />
                     </label>
@@ -369,11 +369,11 @@ const GalleryPhotoDetailPage = () => {
                         <div className="gallery-detail-actions-group">
                             <button
                                 type="button"
-                                className={`badge badge-clickable ${Number(photo?.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
-                                title={Number(photo?.status ? 1 : 0) === 1 ? 'Pasife al' : 'Aktife al'}
+                                className={`badge badge-clickable ${Number(photo.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
+                                title={Number(photo.status ? 1 : 0) === 1 ? 'Pasife al' : 'Aktife al'}
                                 onClick={handleToggleStatus}
                             >
-                                {Number(photo?.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
+                                {Number(photo.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
                             </button>
                             <button type="button" className="btn btn-danger" onClick={handleDelete}>
                                 <Trash2 size={15} />
@@ -409,7 +409,7 @@ const GalleryPhotoDetailPage = () => {
                     <div className="gallery-resize-panel">
                         <h4><Scaling size={15} /> BoyutlandÄ±r</h4>
                         <p className="gallery-detail-meta" style={{ textAlign: 'left' }}>
-                            Mevcut boyut: {natural ? `${natural.w} Ã— ${natural.h} px` : '...'}
+                            Mevcut boyut: {natural ? `${natural.w} ? ${natural.h} px` : '...'}
                         </p>
                         <label>
                             <span>GeniÅŸlik (px)</span>
@@ -537,5 +537,6 @@ const GalleryPhotoDetailPage = () => {
 };
 
 export default GalleryPhotoDetailPage;
+
 
 
