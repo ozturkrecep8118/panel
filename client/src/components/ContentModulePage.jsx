@@ -1056,7 +1056,7 @@ const ContentModulePage = ({ module }) => {
                     )}
                 </div>
 
-                {loading  (
+                {loading ? (
                     <div className="cm-skeleton-grid">
                         {Array.from({ length: 6 }).map((_, i) => (
                             <div className="cm-skeleton-card" key={i}>
