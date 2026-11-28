@@ -592,7 +592,7 @@ const ContentModulePage = ({ module }) => {
             return;
         }
         const d = drawer.form;
-        const title = (d.translations.[mainLang].title || d.title || '').trim();
+        const title = (d.translations?.[mainLang]?.title || d.title || '').trim();
         if (!title) {
             toast.warn(t('common.emptyTitle'));
             return;
@@ -899,7 +899,7 @@ const ContentModulePage = ({ module }) => {
     const rowSnippet = (item) => {
         const f = config.listField;
         if (!f) return '';
-        const raw = f.key === 'title'  item.title : (readRowTrans(item, f.key) || readRowExtra(item, f.key));
+        const raw = f.key === 'title' ? item.title : (readRowTrans(item, f.key) || readRowExtra(item, f.key));
         return trimText(raw, 90);
     };
 
