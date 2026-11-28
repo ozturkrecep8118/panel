@@ -260,7 +260,7 @@ const BankAccountsPage = () => {
     };
 
     const handleStatusToggle = async (account) => {
-        const nextStatus = Number(account.status ? 1 : 0) === 1  0 : 1;
+        const nextStatus = Number(account.status ? 1 : 0) === 1 ? 0 : 1;
 
         try {
             const token = localStorage.getItem('authToken');

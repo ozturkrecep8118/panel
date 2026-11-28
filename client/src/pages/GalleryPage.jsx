@@ -175,7 +175,7 @@ const GalleryPage = () => {
     };
 
     const handleToggle = async (item) => {
-        const nextStatus = Number(item.status ? 1 : 0) === 1  0 : 1;
+        const nextStatus = Number(item.status ? 1 : 0) === 1 ? 0 : 1;
 
         try {
             await api.put(`/admin/gallery/photos/${item.id}/status`, { status: nextStatus }, getAuthHeaders());

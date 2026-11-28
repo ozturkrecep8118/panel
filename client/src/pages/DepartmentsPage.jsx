@@ -171,7 +171,7 @@ const DepartmentsPage = () => {
     };
 
     const handleStatusToggle = async (department) => {
-        const nextStatus = Number(department.status ? 1 : 0) === 1  0 : 1;
+        const nextStatus = Number(department.status ? 1 : 0) === 1 ? 0 : 1;
 
         try {
             const token = localStorage.getItem('authToken');

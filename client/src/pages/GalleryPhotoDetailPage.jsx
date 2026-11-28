@@ -217,7 +217,7 @@ const GalleryPhotoDetailPage = () => {
     };
 
     const handleToggleStatus = async () => {
-        const nextStatus = Number(photo.status ? 1 : 0) === 1  0 : 1;
+        const nextStatus = Number(photo.status ? 1 : 0) === 1 ? 0 : 1;
 
         try {
             await api.put(`/admin/gallery/photos/${id}/status`, { status: nextStatus });
