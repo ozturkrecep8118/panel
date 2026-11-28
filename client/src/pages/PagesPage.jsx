@@ -171,7 +171,7 @@ const PagesPage = () => {
         let guard = 0;
         while (cur && guard < 25) {
             path.unshift(cur);
-            cur = cur.parent_id  pageById[cur.parent_id] : null;
+            cur = cur.parent_id ? pageById[cur.parent_id] : null;
             guard += 1;
         }
         return path;
