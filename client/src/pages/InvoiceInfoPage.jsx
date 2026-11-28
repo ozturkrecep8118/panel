@@ -175,7 +175,7 @@ const InvoiceInfoPage = () => {
                             <label className="upload-label">Kurum Logosu</label>
                         </div>
                         <div className="image-preview" style={{ minHeight: 120 }}>
-                            {siteLogos.logo_light  (
+                            {siteLogos.logo_light ? (
                                 <img src={siteLogos.logo_light} alt="Site logosu (ak zemin)" />
                             ) : (
                                 <span>Ã–nizleme yok</span>
