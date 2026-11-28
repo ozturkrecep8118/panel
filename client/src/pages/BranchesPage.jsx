@@ -45,7 +45,7 @@ const extractIframeSrc = (code = '') => {
 };
 
 const sortedBranches = (list) => [...list].sort((a, b) => {
-    const statusDiff = Number(b.status  1 : 0) - Number(a.status  1 : 0);
+    const statusDiff = Number(b.status ? 1 : 0) - Number(a.status ? 1 : 0);
     if (statusDiff !== 0) return statusDiff;
     const orderDiff = (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
     if (orderDiff !== 0) return orderDiff;
@@ -383,7 +383,7 @@ const BranchesPage = () => {
             map_code: branch.map_code || DEFAULT_MAP_IFRAME,
             lat: branch.lat  '',
             lng: branch.lng  '',
-            status: Number(branch.status  1 : 0)
+            status: Number(branch.status ? 1 : 0)
         };
         setEditingId(branch.id);
         setBranchForm(nextForm);
@@ -441,7 +441,7 @@ const BranchesPage = () => {
     };
 
     const handleStatusToggle = async (branch) => {
-        const nextStatus = Number(branch.status  1 : 0) === 1  0 : 1;
+        const nextStatus = Number(branch.status ? 1 : 0) === 1  0 : 1;
 
         try {
             const token = localStorage.getItem('authToken');
@@ -764,12 +764,12 @@ const BranchesPage = () => {
                                         <td className="text-center">
                                             <button
                                                 type="button"
-                                                className={`badge badge-clickable ${Number(branch.status  1 : 0) === 1  'badge-success' : ''}`}
+                                                className={`badge badge-clickable ${Number(branch.status ? 1 : 0) === 1  'badge-success' : ''}`}
                                                 title="Durumu deÄŸiÅŸtir"
                                                 aria-label={`${branch.name} durumunu deÄŸiÅŸtir`}
                                                 onClick={() => handleStatusToggle(branch)}
                                             >
-                                                {Number(branch.status  1 : 0) === 1  'Aktif' : 'Pasif'}
+                                                {Number(branch.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
                                             </button>
                                         </td>
                                         <td className="text-center col-actions">

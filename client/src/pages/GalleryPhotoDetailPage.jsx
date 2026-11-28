@@ -217,7 +217,7 @@ const GalleryPhotoDetailPage = () => {
     };
 
     const handleToggleStatus = async () => {
-        const nextStatus = Number(photo.status  1 : 0) === 1  0 : 1;
+        const nextStatus = Number(photo.status ? 1 : 0) === 1  0 : 1;
 
         try {
             await api.put(`/admin/gallery/photos/${id}/status`, { status: nextStatus });
@@ -369,11 +369,11 @@ const GalleryPhotoDetailPage = () => {
                         <div className="gallery-detail-actions-group">
                             <button
                                 type="button"
-                                className={`badge badge-clickable ${Number(photo.status  1 : 0) === 1  'badge-success' : ''}`}
-                                title={Number(photo.status  1 : 0) === 1  'Pasife al' : 'Aktife al'}
+                                className={`badge badge-clickable ${Number(photo.status ? 1 : 0) === 1  'badge-success' : ''}`}
+                                title={Number(photo.status ? 1 : 0) === 1  'Pasife al' : 'Aktife al'}
                                 onClick={handleToggleStatus}
                             >
-                                {Number(photo.status  1 : 0) === 1  'Aktif' : 'Pasif'}
+                                {Number(photo.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
                             </button>
                             <button type="button" className="btn btn-danger" onClick={handleDelete}>
                                 <Trash2 size={15} />

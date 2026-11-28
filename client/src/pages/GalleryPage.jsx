@@ -7,7 +7,7 @@ import TrashModal from '../components/TrashModal';
 import { useConfirm } from '../components/ConfirmModal';
 
 const sortGalleryItems = (list) => [...list].sort((a, b) => {
-    const statusDiff = Number(b.status  1 : 0) - Number(a.status  1 : 0);
+    const statusDiff = Number(b.status ? 1 : 0) - Number(a.status ? 1 : 0);
     if (statusDiff !== 0) return statusDiff;
     const orderDiff = (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
     if (orderDiff !== 0) return orderDiff;
@@ -175,7 +175,7 @@ const GalleryPage = () => {
     };
 
     const handleToggle = async (item) => {
-        const nextStatus = Number(item.status  1 : 0) === 1  0 : 1;
+        const nextStatus = Number(item.status ? 1 : 0) === 1  0 : 1;
 
         try {
             await api.put(`/admin/gallery/photos/${item.id}/status`, { status: nextStatus }, getAuthHeaders());
@@ -331,7 +331,7 @@ const GalleryPage = () => {
                                 {visibleItems.map((item) => (
                                     <div
                                         key={item.id}
-                                        className={`gallery-tile${Number(item.status  1 : 0) === 1  '' : ' gallery-tile--passive'}${selectedIds.includes(item.id)  ' gallery-tile--selected' : ''}`}
+                                        className={`gallery-tile${Number(item.status ? 1 : 0) === 1  '' : ' gallery-tile--passive'}${selectedIds.includes(item.id)  ' gallery-tile--selected' : ''}`}
                                         draggable
                                         onClick={() => navigate(`/admin/gallery/${item.id}`)}
                                         onDragStart={(e) => {
@@ -347,12 +347,12 @@ const GalleryPage = () => {
                                             <label className="gallery-check" onClick={(e) => e.stopPropagation()}>
                                                 <input type="checkbox" checked={selectedIds.includes(item.id)} onChange={() => toggleSelect(item.id)} />
                                             </label>
-                                            <span className={`badge gallery-tile__badge ${Number(item.status  1 : 0) === 1  'badge-success' : ''}`}>
-                                                {Number(item.status  1 : 0) === 1  'Aktif' : 'Pasif'}
+                                            <span className={`badge gallery-tile__badge ${Number(item.status ? 1 : 0) === 1  'badge-success' : ''}`}>
+                                                {Number(item.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
                                             </span>
                                             <div className="gallery-tile__actions">
                                                 <button type="button" className="gallery-tile__action" title="Dzenle" onClick={(e) => { e.stopPropagation(); navigate(`/admin/gallery/${item.id}`); }}><Pencil size={14} /></button>
-                                                <button type="button" className={`gallery-tile__action${Number(item.status  1 : 0) === 1  ' is-active' : ''}`} title={Number(item.status  1 : 0) === 1  'Pasife Al' : 'Aktife Al'} onClick={(e) => { e.stopPropagation(); handleToggleStatus(item); }}>{Number(item.status  1 : 0) === 1  <Eye size={14} /> : <EyeOff size={14} />}</button>
+                                                <button type="button" className={`gallery-tile__action${Number(item.status ? 1 : 0) === 1  ' is-active' : ''}`} title={Number(item.status ? 1 : 0) === 1  'Pasife Al' : 'Aktife Al'} onClick={(e) => { e.stopPropagation(); handleToggleStatus(item); }}>{Number(item.status ? 1 : 0) === 1  <Eye size={14} /> : <EyeOff size={14} />}</button>
                                                 <button type="button" className="gallery-tile__delete" title="Sil" onClick={(e) => { e.stopPropagation(); handleDelete(item.id); }}><Trash2 size={14} /></button>
                                             </div>
                                         </div>

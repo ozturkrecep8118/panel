@@ -37,7 +37,7 @@ const DepartmentsPage = () => {
     const departmentDirty = JSON.stringify(departmentForm) !== JSON.stringify(savedDepartmentForm);
 
     const sortedDepartments = (list) => [...list].sort((a, b) => (
-        Number(b.status  1 : 0) - Number(a.status  1 : 0)
+        Number(b.status ? 1 : 0) - Number(a.status ? 1 : 0)
         || a.sort_order - b.sort_order
         || a.id - b.id
     ));
@@ -127,7 +127,7 @@ const DepartmentsPage = () => {
         username: department.user_username || '',
         password: '',
         role_id: String(department.user_role_id || ''),
-        status: department.status  1 : 0,
+        status: department.status ? 1 : 0,
         sort_order: Number(department.sort_order) || 0
     });
 
@@ -171,7 +171,7 @@ const DepartmentsPage = () => {
     };
 
     const handleStatusToggle = async (department) => {
-        const nextStatus = Number(department.status  1 : 0) === 1  0 : 1;
+        const nextStatus = Number(department.status ? 1 : 0) === 1  0 : 1;
 
         try {
             const token = localStorage.getItem('authToken');
@@ -439,12 +439,12 @@ const DepartmentsPage = () => {
                                             <td className="text-center">
                                                 <button
                                                     type="button"
-                                                    className={`badge badge-clickable ${Number(department.status  1 : 0) === 1  'badge-success' : ''}`}
+                                                    className={`badge badge-clickable ${Number(department.status ? 1 : 0) === 1  'badge-success' : ''}`}
                                                     title="Durumu deÄŸiÅŸtir"
                                                     aria-label={`${department.name} durumunu deÄŸiÅŸtir`}
                                                     onClick={() => handleStatusToggle(department)}
                                                 >
-                                                    {Number(department.status  1 : 0) === 1  'Aktif' : 'Pasif'}
+                                                    {Number(department.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
                                                 </button>
                                             </td>
                                             <td className="text-center col-actions">

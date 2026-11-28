@@ -23,7 +23,7 @@ const initialAccount = {
 const currencyOptions = ['TRY', 'USD', 'EUR', 'GBP'];
 
 const sortedAccounts = (list) => [...list].sort((a, b) => {
-    const statusDiff = Number(b.status  1 : 0) - Number(a.status  1 : 0);
+    const statusDiff = Number(b.status ? 1 : 0) - Number(a.status ? 1 : 0);
     if (statusDiff !== 0) return statusDiff;
     const orderDiff = (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
     if (orderDiff !== 0) return orderDiff;
@@ -165,7 +165,7 @@ const BankAccountsPage = () => {
             currency: account.currency || 'TRY',
             description: account.description || '',
             sort_order: Number(account.sort_order) || 0,
-            status: account.status  1 : 0
+            status: account.status ? 1 : 0
         });
         setSavedForm({
             bank_name: account.bank_name || '',
@@ -177,7 +177,7 @@ const BankAccountsPage = () => {
             currency: account.currency || 'TRY',
             description: account.description || '',
             sort_order: Number(account.sort_order) || 0,
-            status: account.status  1 : 0
+            status: account.status ? 1 : 0
         });
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -260,7 +260,7 @@ const BankAccountsPage = () => {
     };
 
     const handleStatusToggle = async (account) => {
-        const nextStatus = Number(account.status  1 : 0) === 1  0 : 1;
+        const nextStatus = Number(account.status ? 1 : 0) === 1  0 : 1;
 
         try {
             const token = localStorage.getItem('authToken');
@@ -563,12 +563,12 @@ const BankAccountsPage = () => {
                                         <td className="text-center">
                                             <button
                                                 type="button"
-                                                className={`badge badge-clickable ${Number(account.status  1 : 0) === 1  'badge-success' : ''}`}
+                                                className={`badge badge-clickable ${Number(account.status ? 1 : 0) === 1  'badge-success' : ''}`}
                                                 title="Durumu deÄŸiÅŸtir"
                                                 aria-label={`${account.bank_name} durumunu deÄŸiÅŸtir`}
                                                 onClick={() => handleStatusToggle(account)}
                                             >
-                                                {Number(account.status  1 : 0) === 1  'Aktif' : 'Pasif'}
+                                                {Number(account.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
                                             </button>
                                         </td>
                                         <td className="text-center col-actions">
