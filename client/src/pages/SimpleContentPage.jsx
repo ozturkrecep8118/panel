@@ -412,7 +412,7 @@ const readCookie = (key) => {
                             <Minus size={14} />
                         </button>
                         <div className="cm-counter-value">
-                            <span>{base  (f.min  0)}</span>
+                            <span>{base ?? (f.min ?? 0)}</span>
                             {f.suffixLabel && <em>{t(`pages.${f.suffixLabel}`)}</em>}
                         </div>
                         <button type="button" className="cm-counter-btn" onClick={() => set(f.key, clampCount(base, f, 1))}>
@@ -452,16 +452,16 @@ const readCookie = (key) => {
                     <div className="cm-slider">
                         <input
                             type="range"
-                            min={f.min  0}
-                            max={f.max  100}
+                            min={f.min ?? 0}
+                            max={f.max ?? 100}
                             step={f.step  1}
                             value={Number(base) || (f.min  0)}
                             onChange={(e) => set(f.key, Number(e.target.value))}
                         />
                         <div className="cm-slider-scale">
-                            <span>{f.min  0}</span>
+                            <span>{f.min ?? 0}</span>
                             <span className="cm-slider-value">{base  (f.min  0)}{f.suffix || ''}</span>
-                            <span>{f.max  100}</span>
+                            <span>{f.max ?? 100}</span>
                         </div>
                     </div>
                 );
