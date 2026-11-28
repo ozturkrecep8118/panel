@@ -260,7 +260,7 @@ const ContentModulePage = ({ module }) => {
                 urls.push(await uploadMedia(file));
             }
             const current = readField(field);
-            const list = Array.isArray(current)  current : [];
+            const list = Array.isArray(current) ? current : [];
             writeField(field, [...list, ...urls]);
         } catch (err) {
             toast.error(t('common.error'));
@@ -271,11 +271,11 @@ const ContentModulePage = ({ module }) => {
 
     const tagsToArray = (field) => {
         const v = readField(field);
-        return Array.isArray(v)  v : String(v || '').trim()  String(v).split(',').map((s) => s.trim()).filter(Boolean) : [];
+        return Array.isArray(v) ? v : (String(v || '').trim() ? String(v).split(',').map((s) => s.trim()).filter(Boolean) : []);
     };
 
     const clampCount = (base, field, delta) => {
-        const current = Number(base) || (field.min  0);
+        const current = Number(base) || (field.min ?? 0);
         const next = current + delta;
         const min = field.min  0;
         const max = field.max  Infinity;

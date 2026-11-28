@@ -440,7 +440,7 @@ const PagesPage = () => {
             fd.append('folder', 'pages/icons');
             const token = localStorage.getItem('authToken');
             const res = await api.post('/admin/media/upload', fd, {
-                headers: token  { Authorization: "Bearer " + token, "Content-Type": "multipart/form-data" } : { "Content-Type": "multipart/form-data" },
+                headers: token ? { Authorization: "Bearer " + token, "Content-Type": "multipart/form-data" } : { "Content-Type": "multipart/form-data" },
                 timeout: 0
             });
             const url = res.data.data.url;
@@ -459,7 +459,7 @@ const PagesPage = () => {
             fd.append('folder', 'pages');
             const token = localStorage.getItem('authToken');
             const res = await api.post('/admin/media/upload', fd, {
-                headers: token  { Authorization: "Bearer " + token, "Content-Type": "multipart/form-data" } : { "Content-Type": "multipart/form-data" },
+                headers: token ? { Authorization: "Bearer " + token, "Content-Type": "multipart/form-data" } : { "Content-Type": "multipart/form-data" },
                 timeout: 0
             });
             const url = res.data.data.url;
@@ -504,7 +504,7 @@ const PagesPage = () => {
                         type="button"
                         className={`pm-toggle${hasChildren ? '' : ' leaf'}`}
                         onClick={(e) => { e.stopPropagation(); if (hasChildren) setExpanded((p) => ({ ...p, [page.id]: !p[page.id] })); }}
-                        aria-label={hasChildren ? (isOpen  t('pages.pagesModule.collapse') : t('pages.pagesModule.expand')) : undefined}
+                        aria-label={hasChildren ? (isOpen ? t('pages.pagesModule.collapse') : t('pages.pagesModule.expand')) : undefined}
                     >
                         {hasChildren ? (isOpen ? <ChevronDown size={15} /> : <ChevronRight size={15} />) : <span className="pm-leaf" />}
                     </button>

@@ -447,7 +447,7 @@ const SlidersPage = () => {
 
                     {!previewImage && (
                         <p className="field-hint" style={{ textAlign: 'center', marginTop: 10 }}>
-                            {device === 'web'  'Web resmi' : 'Mobil resim'} yÃ¼klediÄŸinizde burada gÃ¶rÃ¼nÃ¼r.
+                            {device === 'web' ? 'Web resmi' : 'Mobil resim'} yÃ¼klediÄŸinizde burada gÃ¶rÃ¼nÃ¼r.
                         </p>
                     )}
                 </div>
@@ -494,7 +494,7 @@ const SlidersPage = () => {
                                             </div>
                                         </td>
                                         <td>
-                                            {item.web_image  (
+                                            {item.web_image ? (
                                                 <img src={item.web_image} alt="" className="slider-thumb" />
                                             ) : (
                                                 <div className="slider-thumb slider-thumb--empty">â€”</div>
