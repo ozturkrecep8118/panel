@@ -343,8 +343,8 @@ const BranchesPage = () => {
                 city: branchForm.city,
                 district: branchForm.district,
                 map_code: branchForm.map_code,
-                lat: branchForm.lat === ''  null : Number(branchForm.lat),
-                lng: branchForm.lng === ''  null : Number(branchForm.lng),
+                lat: branchForm.lat === '' ? null : Number(branchForm.lat),
+                lng: branchForm.lng === '' ? null : Number(branchForm.lng),
                 status: Number(branchForm.status) === 0 ? 0 : 1,
                 translations
             };
