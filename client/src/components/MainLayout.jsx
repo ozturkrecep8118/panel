@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Outlet, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, Menu, Pin, PinOff, PanelLeftOpen, PanelRight } from 'lucide-react';
+import { ChevronDown, Menu, Moon, Pin, PinOff, PanelLeftOpen, PanelRight, Sun } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 import { applyTheme, DEFAULT_THEME, isValidHex } from '../utils/theme';
@@ -296,7 +296,7 @@ const MainLayout = () => {
                             onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
                             aria-label="Toggle theme"
                         >
-                            {theme === 'dark' ? 'Light' : 'Dark'}
+                            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
                         </button>
 
                         <div className="user-chip">
