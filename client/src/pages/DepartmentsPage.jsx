@@ -37,7 +37,7 @@ const DepartmentsPage = () => {
     const departmentDirty = JSON.stringify(departmentForm) !== JSON.stringify(savedDepartmentForm);
 
     const sortedDepartments = (list) => [...list].sort((a, b) => (
-        Number(b.status ? 1 : 0) - Number(a.status ? 1 : 0)
+        Number(b.status  1 : 0) - Number(a.status  1 : 0)
         || a.sort_order - b.sort_order
         || a.id - b.id
     ));
@@ -127,7 +127,7 @@ const DepartmentsPage = () => {
         username: department.user_username || '',
         password: '',
         role_id: String(department.user_role_id || ''),
-        status: department.status ? 1 : 0,
+        status: department.status  1 : 0,
         sort_order: Number(department.sort_order) || 0
     });
 
@@ -171,7 +171,7 @@ const DepartmentsPage = () => {
     };
 
     const handleStatusToggle = async (department) => {
-        const nextStatus = Number(department.status ? 1 : 0) === 1 ? 0 : 1;
+        const nextStatus = Number(department.status  1 : 0) === 1  0 : 1;
 
         try {
             const token = localStorage.getItem('authToken');
@@ -179,7 +179,7 @@ const DepartmentsPage = () => {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setDepartments((prev) => sortedDepartments(prev.map((item) => (
-                item.id === department.id ? { ...item, status: nextStatus } : item
+                item.id === department.id  { ...item, status: nextStatus } : item
             ))));
         } catch (error) {
             console.error('Department status update failed:', error);
@@ -293,7 +293,7 @@ const DepartmentsPage = () => {
 
             <form onSubmit={handleSubmit} className="dept-form-layout">
                 <div className="card">
-                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>{editingId ? 'DepartmanÄ± DÃ¼zenle' : 'Departman Ekle'}</h3>
+                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>{editingId  'DepartmanÄ± DÃ¼zenle' : 'Departman Ekle'}</h3>
                     <div className="dept-fields-grid">
                         <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                             <span>Åube *</span>
@@ -347,8 +347,8 @@ const DepartmentsPage = () => {
                                 <span>Parola</span>
                                 <div className="input-with-icon">
                                     <input
-                                        type={showPassword ? 'text' : 'password'}
-                                        placeholder={hasLinkedUser ? 'DeÄŸiÅŸtirmek iÃ§in yazÄ±n' : 'En az 6 karakter'}
+                                        type={showPassword  'text' : 'password'}
+                                        placeholder={hasLinkedUser  'DeÄŸiÅŸtirmek iÃ§in yazÄ±n' : 'En az 6 karakter'}
                                         autoComplete="new-password"
                                         value={departmentForm.password}
                                         onChange={(e) => setDepartmentForm({ ...departmentForm, password: e.target.value })}
@@ -356,11 +356,11 @@ const DepartmentsPage = () => {
                                     <button
                                         type="button"
                                         className="input-icon-btn"
-                                        title={showPassword ? 'ParolayÄ± gizle' : 'ParolayÄ± gÃ¶ster'}
-                                        aria-label={showPassword ? 'ParolayÄ± gizle' : 'ParolayÄ± gÃ¶ster'}
+                                        title={showPassword  'ParolayÄ± gizle' : 'ParolayÄ± gÃ¶ster'}
+                                        aria-label={showPassword  'ParolayÄ± gizle' : 'ParolayÄ± gÃ¶ster'}
                                         onClick={() => setShowPassword((prev) => !prev)}
                                     >
-                                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                                        {showPassword  <EyeOff size={16} /> : <Eye size={16} />}
                                     </button>
                                 </div>
                             </label>
@@ -402,7 +402,7 @@ const DepartmentsPage = () => {
                                         <tr
                                             key={department.id}
                                             draggable
-                                            className={draggedDepartmentId === department.id ? 'dragging' : ''}
+                                            className={draggedDepartmentId === department.id  'dragging' : ''}
                                             onDragStart={() => setDraggedDepartmentId(department.id)}
                                             onDragOver={(event) => event.preventDefault()}
                                             onDrop={() => {
@@ -439,12 +439,12 @@ const DepartmentsPage = () => {
                                             <td className="text-center">
                                                 <button
                                                     type="button"
-                                                    className={`badge badge-clickable ${Number(department.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
+                                                    className={`badge badge-clickable ${Number(department.status  1 : 0) === 1  'badge-success' : ''}`}
                                                     title="Durumu deÄŸiÅŸtir"
                                                     aria-label={`${department.name} durumunu deÄŸiÅŸtir`}
                                                     onClick={() => handleStatusToggle(department)}
                                                 >
-                                                    {Number(department.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
+                                                    {Number(department.status  1 : 0) === 1  'Aktif' : 'Pasif'}
                                                 </button>
                                             </td>
                                             <td className="text-center col-actions">

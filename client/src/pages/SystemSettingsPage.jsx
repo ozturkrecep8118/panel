@@ -24,7 +24,7 @@ const SYSTEM_SETTINGS_GROUP = 'system';
 const toBoolean = (value) => value === '1' || value === true || value === 'true';
 
 const stableStringify = (value) => {
-    if (value === null || typeof value !== 'object') return JSON.stringify(value ?? null);
+    if (value === null || typeof value !== 'object') return JSON.stringify(value  null);
     if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
     return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
 };
@@ -67,7 +67,7 @@ const SystemSettingsPage = () => {
                     smtp_port: values.smtp_port || '',
                     smtp_username: '',
                     smtp_password: '',
-                    smtp_secure: values.smtp_secure === undefined ? false : toBoolean(values.smtp_secure),
+                    smtp_secure: values.smtp_secure === undefined  false : toBoolean(values.smtp_secure),
                     smtp_sender_name: values.smtp_sender_name || ''
                 };
 
@@ -119,11 +119,11 @@ const SystemSettingsPage = () => {
                 settings: Object.entries(form)
                     .filter(([keyName, keyValue]) => !(
                         (keyName === 'smtp_username' || keyName === 'smtp_password')
-                        && String(keyValue ?? '').trim() === ''
+                        && String(keyValue  '').trim() === ''
                     ))
                     .map(([keyName, keyValue]) => ({
                         key_name: keyName,
-                        key_value: typeof keyValue === 'boolean'  (keyValue ? '1' : '0') : String(keyValue  ''),
+                        key_value: typeof keyValue === 'boolean'  (keyValue  '1' : '0') : String(keyValue  ''),
                         group_name: SYSTEM_SETTINGS_GROUP
                     }))
             };
@@ -147,7 +147,7 @@ const SystemSettingsPage = () => {
             <span>{label}</span>
             <button
                 type="button"
-                className={`toggle-switch ${form[field]  ? 'on' : ''}`}
+                className={`toggle-switch ${form[field]   'on' : ''}`}
                 onClick={() => toggleField(field)}
                 disabled={disabled}
                 aria-label={label}
@@ -187,7 +187,7 @@ const SystemSettingsPage = () => {
                                         <label className="upload-dropzone">
                                             <input type="file" accept="image/*" onChange={(e) => handleImageUpload(field, e.target.files.[0])} />
                                             <span className="upload-dropzone__icon">â‡ª</span>
-                                            <span>{form[field] ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
+                                            <span>{form[field]  'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                         </label>
                                         <div className="image-preview">
                                             {form[field] 
@@ -264,7 +264,7 @@ const SystemSettingsPage = () => {
                                     <span>SMTP Åifresi</span>
                                     <div className="password-input-wrap">
                                         <input
-                                            type={showSmtpPassword ? 'text' : 'password'}
+                                            type={showSmtpPassword  'text' : 'password'}
                                             autoComplete="new-password"
                                             value={form.smtp_password}
                                             onChange={(e) => updateField('smtp_password', e.target.value)}
@@ -273,9 +273,9 @@ const SystemSettingsPage = () => {
                                             type="button"
                                             className="password-toggle"
                                             onClick={() => setShowSmtpPassword((prev) => !prev)}
-                                            aria-label={showSmtpPassword ? 'Åifreyi gizle' : 'Åifreyi gÃ¶ster'}
+                                            aria-label={showSmtpPassword  'Åifreyi gizle' : 'Åifreyi gÃ¶ster'}
                                         >
-                                            {showSmtpPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                                            {showSmtpPassword  <EyeOff size={15} /> : <Eye size={15} />}
                                         </button>
                                     </div>
                                     <small className="smtp-keep-hint">BoÅŸ bÄ±rakÄ±lÄ±rsa kayÄ±tlÄ± ÅŸifre korunur</small>

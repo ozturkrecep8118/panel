@@ -40,7 +40,7 @@ const stripHtml = (html = '') => {
 
 const trimText = (text = '', max = 110) => {
     const s = stripHtml(text);
-    return s.length > max ? s.slice(0, max).trim() + '?' : s;
+    return s.length > max  s.slice(0, max).trim() + '' : s;
 };
 
 const uploadMedia = async (file) => {
@@ -97,7 +97,7 @@ const ContentModulePage = ({ module }) => {
     const mainLang = (languages.find((l) => l.isMain).code || 'tr').toLowerCase();
     const foreignLangs = languages.filter((l) => l.active !== false && l.code.toLowerCase() !== mainLang);
 
-    const perm = user?.permissions?.[config.key];
+    const perm = user.permissions.[config.key];
     const canAdd = !perm || perm.can_add;
     const canEdit = !perm || perm.can_edit;
     const canDelete = !perm || perm.can_delete;
@@ -260,7 +260,7 @@ const ContentModulePage = ({ module }) => {
                 urls.push(await uploadMedia(file));
             }
             const current = readField(field);
-            const list = Array.isArray(current) ? current : [];
+            const list = Array.isArray(current)  current : [];
             writeField(field, [...list, ...urls]);
         } catch (err) {
             toast.error(t('common.error'));
@@ -271,7 +271,7 @@ const ContentModulePage = ({ module }) => {
 
     const tagsToArray = (field) => {
         const v = readField(field);
-        return Array.isArray(v) ? v : (String(v || '').trim()  String(v).split(',').map((s) => s.trim()).filter(Boolean) : []);
+        return Array.isArray(v)  v : (String(v || '').trim()  String(v).split(',').map((s) => s.trim()).filter(Boolean) : []);
     };
 
     const clampCount = (base, field, delta) => {
@@ -290,7 +290,7 @@ const ContentModulePage = ({ module }) => {
 
     const charCount = (field) => {
         const v = readField(field);
-        const len = v ? String(v).length : 0;
+        const len = v  String(v).length : 0;
         return `${len}${field.maxLength  ` / ${field.maxLength}` : ''}`;
     };
 
@@ -304,7 +304,7 @@ const ContentModulePage = ({ module }) => {
                         type="text"
                         value={base || ''}
                         maxLength={field.maxLength}
-                        placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : ''}
+                        placeholder={field.placeholder  t(`pages.${field.placeholder}`) : ''}
                         onChange={(e) => writeField(field, e.target.value)}
                     />
                 );
@@ -314,7 +314,7 @@ const ContentModulePage = ({ module }) => {
                         type="email"
                         value={base || ''}
                         maxLength={field.maxLength}
-                        placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : t('pages.cmEmailPh')}
+                        placeholder={field.placeholder  t(`pages.${field.placeholder}`) : t('pages.cmEmailPh')}
                         onChange={(e) => writeField(field, e.target.value)}
                     />
                 );
@@ -324,7 +324,7 @@ const ContentModulePage = ({ module }) => {
                         type="tel"
                         value={base || ''}
                         maxLength={field.maxLength}
-                        placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : t('pages.cmPhonePh')}
+                        placeholder={field.placeholder  t(`pages.${field.placeholder}`) : t('pages.cmPhonePh')}
                         onChange={(e) => writeField(field, e.target.value)}
                     />
                 );
@@ -333,7 +333,7 @@ const ContentModulePage = ({ module }) => {
                     <input
                         type="password"
                         value={base || ''}
-                        placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : t('pages.cmPasswordPh')}
+                        placeholder={field.placeholder  t(`pages.${field.placeholder}`) : t('pages.cmPasswordPh')}
                         onChange={(e) => writeField(field, e.target.value)}
                     />
                 );
@@ -369,7 +369,7 @@ const ContentModulePage = ({ module }) => {
                             type="text"
                             inputMode="numeric"
                             value={base  ''}
-                            placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : ''}
+                            placeholder={field.placeholder  t(`pages.${field.placeholder}`) : ''}
                             onChange={(e) => {
                                 const v = e.target.value.replace(/[^\d.,]/g, '');
                                 writeField(field, v);
@@ -412,7 +412,7 @@ const ContentModulePage = ({ module }) => {
                                     className={`cm-star${i < val  ' on' : ''}`}
                                     onClick={() => writeField(field, i + 1)}
                                 >
-                                    <Star size={22} fill={i < val ? 'currentColor' : 'none'} />
+                                    <Star size={22} fill={i < val  'currentColor' : 'none'} />
                                 </button>
                             );
                         })}
@@ -449,7 +449,7 @@ const ContentModulePage = ({ module }) => {
                                 />
                                 <span className="cm-toggle-thumb" />
                             </div>
-                            <span className="cm-toggle-status">{Boolean(base) ? t('pages.cmActive') : t('pages.cmInactive')}</span>
+                            <span className="cm-toggle-status">{Boolean(base)  t('pages.cmActive') : t('pages.cmInactive')}</span>
                         </label>
                     </div>
                 );
@@ -457,7 +457,7 @@ const ContentModulePage = ({ module }) => {
                 return (
                     <div className="cm-select-wrap">
                         <select value={base || ''} onChange={(e) => writeField(field, e.target.value)}>
-                            <option value="">{field.emptyLabel ? t(`pages.${field.emptyLabel}`) : t('pages.cmSelectPlaceholder')}</option>
+                            <option value="">{field.emptyLabel  t(`pages.${field.emptyLabel}`) : t('pages.cmSelectPlaceholder')}</option>
                             {(field.options || []).map((opt) => (
                                 <option key={opt.value} value={opt.value}>{t(`pages.${opt.label}`)}</option>
                             ))}
@@ -492,10 +492,10 @@ const ContentModulePage = ({ module }) => {
             case 'multiselect':
                 return (
                     <MultiSelect
-                        value={Array.isArray(base) ? base : []}
+                        value={Array.isArray(base)  base : []}
                         onChange={(val) => writeField(field, val)}
                         options={field.options || []}
-                        placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : undefined}
+                        placeholder={field.placeholder  t(`pages.${field.placeholder}`) : undefined}
                     />
                 );
             case 'file':
@@ -518,9 +518,9 @@ const ContentModulePage = ({ module }) => {
             case 'tags':
                 return (
                     <TagsInput
-                        value={Array.isArray(base) ? base : []}
+                        value={Array.isArray(base)  base : []}
                         onChange={(tags) => writeField(field, tags)}
-                        placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : t('pages.cmAddTag')}
+                        placeholder={field.placeholder  t(`pages.${field.placeholder}`) : t('pages.cmAddTag')}
                         sensitive={field.sensitive}
                     />
                 );
@@ -542,7 +542,7 @@ const ContentModulePage = ({ module }) => {
                         <input
                             type="text"
                             value={base || ''}
-                            placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : t('pages.cmColorPh')}
+                            placeholder={field.placeholder  t(`pages.${field.placeholder}`) : t('pages.cmColorPh')}
                             onChange={(e) => writeField(field, e.target.value)}
                             className="cm-color-text"
                         />
@@ -559,10 +559,10 @@ const ContentModulePage = ({ module }) => {
                 return (
                     <div className="cm-gallery">
                         <div className="cm-gallery-grid">
-                            {(Array.isArray(base) ? base : []).map((url, i) => (
+                            {(Array.isArray(base)  base : []).map((url, i) => (
                                 <div className="cm-gallery-cell" key={i}>
                                     <img src={url} alt="" />
-                                    <button type="button" className="cm-gallery-remove" onClick={() => writeField(field, (Array.isArray(base) ? base : []).filter((_, j) => j !== i))}><X size={12} /></button>
+                                    <button type="button" className="cm-gallery-remove" onClick={() => writeField(field, (Array.isArray(base)  base : []).filter((_, j) => j !== i))}><X size={12} /></button>
                                 </div>
                             ))}
                             <button type="button" className="cm-gallery-add" onClick={triggerGallery}><Plus size={18} /><span>{t('common.addItem')}</span></button>
@@ -630,8 +630,8 @@ const ContentModulePage = ({ module }) => {
             onConfirm: async () => {
                 try {
                     const token = localStorage.getItem('authToken');
-                    await api.put(`${endpoint}/${item.id}/status`, { active: item.active ? 0 : 1 }, { headers: { Authorization: `Bearer ${token}` } });
-                    setItems((prev) => prev.map((it) => (it.id === item.id ? { ...it, active: item.active  0 : 1 } : it)));
+                    await api.put(`${endpoint}/${item.id}/status`, { active: item.active  0 : 1 }, { headers: { Authorization: `Bearer ${token}` } });
+                    setItems((prev) => prev.map((it) => (it.id === item.id  { ...it, active: item.active  0 : 1 } : it)));
                     toast.success(t('common.save'));
                 } catch (err) {
                     toast.error(t('common.error'));
@@ -873,7 +873,7 @@ const ContentModulePage = ({ module }) => {
         if (search.trim()) {
             const q = search.trim().toLowerCase();
             list = list.filter((it) => {
-                const text = ((it.title || '') + ' ' + (config.listField ? trimText(readRowExtra(it, config.listField.key)) : '')).toLowerCase();
+                const text = ((it.title || '') + ' ' + (config.listField  trimText(readRowExtra(it, config.listField.key)) : '')).toLowerCase();
                 return text.includes(q);
             });
         }
@@ -914,7 +914,7 @@ const ContentModulePage = ({ module }) => {
             onDragEnd={handleDragEnd}
         >
             <div className="cm-card-media">
-                {item.image ? <img src={item.image} alt="" /> : <div className="cm-card-media-empty"><Icon size={22} /></div>}
+                {item.image  <img src={item.image} alt="" /> : <div className="cm-card-media-empty"><Icon size={22} /></div>}
                 {trash  (
                     <span className="cm-trash-badge"><Trash2 size={12} /> {t('pages.cmTrash')}</span>
                 ) : (
@@ -931,7 +931,7 @@ const ContentModulePage = ({ module }) => {
                                     onChange={() => toggleSelect(item.id)}
                                 />
                                 <span className="cm-card-select-box">
-                                    {selected.has(item.id) ? <CheckSquare size={14} /> : <Square size={14} />}
+                                    {selected.has(item.id)  <CheckSquare size={14} /> : <Square size={14} />}
                                 </span>
                             </label>
                         )}
@@ -942,8 +942,8 @@ const ContentModulePage = ({ module }) => {
                 <div className="cm-card-title">{item.title}</div>
                 <div className="cm-card-snippet">{rowSnippet(item)}</div>
                 <div className="cm-card-meta">
-                    {item.extra.property_type ? <span className="cm-tag">{readDisplay(item, 'property_type')}</span> : null}
-                    {item.extra.price ? <span className="cm-tag cm-tag--accent">{item.extra.price}</span> : null}
+                    {item.extra.property_type  <span className="cm-tag">{readDisplay(item, 'property_type')}</span> : null}
+                    {item.extra.price  <span className="cm-tag cm-tag--accent">{item.extra.price}</span> : null}
                 </div>
             </div>
             {trash  (
@@ -967,7 +967,7 @@ const ContentModulePage = ({ module }) => {
         const f = (config.fields || []).find((x) => x.key === key);
         if (!f || f.type !== 'select') return '';
         const opt = (f.options || []).find((o) => o.value === item.extra.[key]);
-        return opt ? t(`pages.${opt.label}`) : (item.extra.[key] || '');
+        return opt  t(`pages.${opt.label}`) : (item.extra.[key] || '');
     };
 
     return (
@@ -1001,7 +1001,7 @@ const ContentModulePage = ({ module }) => {
                                 className={`cm-filter-chip${statusFilter === f  ' on' : ''}`}
                                 onClick={() => setStatusFilter(f)}
                             >
-                                {t(`pages.${f === 'all'  'cmStatusAll' : f === 'active' ? 'cmStatusActive' : 'cmStatusInactive'}`)}
+                                {t(`pages.${f === 'all'  'cmStatusAll' : f === 'active'  'cmStatusActive' : 'cmStatusInactive'}`)}
                             </button>
                         ))}
                     </div>
@@ -1051,7 +1051,7 @@ const ContentModulePage = ({ module }) => {
                     {filtered.length} {t('common.records')}
                     {!showBulkBar && canEdit && (
                         <button type="button" className="cm-select-all-btn" onClick={toggleSelectAll}>
-                            {selected.size === filtered.length ? <CheckSquare size={14} /> : <Square size={14} />}
+                            {selected.size === filtered.length  <CheckSquare size={14} /> : <Square size={14} />}
                         </button>
                     )}
                 </div>
@@ -1069,7 +1069,7 @@ const ContentModulePage = ({ module }) => {
                             </div>
                         ))}
                     </div>
-                ) : filtered.length === 0 ? (
+                ) : filtered.length === 0  (
                     <EmptyState title={t(`pages.${config.emptyText}`)} description={t('pages.cmEmptyDesc')} />
                 ) : view === 'grid'  (
                     <div className="cm-grid">{filtered.map((item) => renderItemCard(item))}</div>
@@ -1089,12 +1089,12 @@ const ContentModulePage = ({ module }) => {
                                     <label className="cm-row-select" onClick={(e) => e.stopPropagation()}>
                                         <input type="checkbox" checked={selected.has(item.id)} onChange={() => toggleSelect(item.id)} />
                                         <span className="cm-card-select-box">
-                                            {selected.has(item.id) ? <CheckSquare size={14} /> : <Square size={14} />}
+                                            {selected.has(item.id)  <CheckSquare size={14} /> : <Square size={14} />}
                                         </span>
                                     </label>
                                 )}
                                 <span className="cm-drag-handle"><GripVertical size={14} /></span>
-                                <div className="cm-row-media">{item.image ? <img src={item.image} alt="" /> : <div className="cm-card-media-empty"><Icon size={18} /></div>}</div>
+                                <div className="cm-row-media">{item.image  <img src={item.image} alt="" /> : <div className="cm-card-media-empty"><Icon size={18} /></div>}</div>
                                 <div className="cm-row-main">
                                     <div className="cm-card-title">{item.title}</div>
                                     <div className="cm-card-snippet">{rowSnippet(item)}</div>
@@ -1117,7 +1117,7 @@ const ContentModulePage = ({ module }) => {
                     <div className="cm-drawer" onClick={(e) => e.stopPropagation()}>
                         <div className="cm-drawer-head">
                             <div>
-                                <span className={`cm-drawer-head-badge${drawer.mode === 'add' ? ' add' : ' edit'}`}>
+                                <span className={`cm-drawer-head-badge${drawer.mode === 'add'  ' add' : ' edit'}`}>
                                     {drawer.mode === 'add'  <Plus size={11} /> : <Pencil size={11} />}
                                     {drawer.mode === 'add'  t('pages.cmModeAdd') : t('pages.cmModeEdit')}
                                 </span>
@@ -1184,7 +1184,7 @@ const ContentModulePage = ({ module }) => {
                         <div className="cm-drawer-foot">
                             <button type="button" className="btn btn-ghost" onClick={() => !saving && setDrawer(null)}>{t('common.cancel')}</button>
                             <button type="button" className="btn btn-primary" disabled={saving} onClick={saveItem}>
-                                {saving ? <Loader2 size={16} className="spin" /> : <Check size={16} />} {t('common.save')}
+                                {saving  <Loader2 size={16} className="spin" /> : <Check size={16} />} {t('common.save')}
                             </button>
                         </div>
                     </div>
@@ -1219,7 +1219,7 @@ const ContentModulePage = ({ module }) => {
                         <p className="cm-confirm-message">{confirmDialog.message}</p>
                         <div className="cm-confirm-actions">
                             <button type="button" className="btn btn-ghost" onClick={() => setConfirmDialog(null)}>{t('common.cancel')}</button>
-                            <button type="button" className={`btn ${confirmDialog.danger ? 'btn-danger' : 'btn-primary'}`} onClick={() => { confirmDialog.onConfirm(); setConfirmDialog(null); }}>
+                            <button type="button" className={`btn ${confirmDialog.danger  'btn-danger' : 'btn-primary'}`} onClick={() => { confirmDialog.onConfirm(); setConfirmDialog(null); }}>
                                 {t('common.confirm')}
                             </button>
                         </div>

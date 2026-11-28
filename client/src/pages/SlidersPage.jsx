@@ -18,7 +18,7 @@ const defaultForm = {
 };
 
 const sortSliderItems = (list) => [...list].sort((a, b) => {
-    const statusDiff = Number(b.status ? 1 : 0) - Number(a.status ? 1 : 0);
+    const statusDiff = Number(b.status  1 : 0) - Number(a.status  1 : 0);
     if (statusDiff !== 0) return statusDiff;
     const orderDiff = (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
     if (orderDiff !== 0) return orderDiff;
@@ -101,7 +101,7 @@ const SlidersPage = () => {
     const handleEdit = (item) => {
         setEditingId(item.id);
         const next = {
-            type: item.type === 'banner' ? 'banner' : 'slider',
+            type: item.type === 'banner'  'banner' : 'slider',
             title: item.title || '',
             subtitle: item.subtitle || '',
             description: item.description || '',
@@ -142,12 +142,12 @@ const SlidersPage = () => {
     };
 
     const handleStatusToggle = async (item) => {
-        const nextStatus = Number(item.status ? 1 : 0) === 1 ? 0 : 1;
+        const nextStatus = Number(item.status  1 : 0) === 1  0 : 1;
 
         try {
             await api.put(`/admin/sliders/${item.id}/status`, { status: nextStatus }, getAuthHeaders());
             setItems((prev) => sortSliderItems(prev.map((entry) => (
-                entry.id === item.id ? { ...entry, status: nextStatus } : entry
+                entry.id === item.id  { ...entry, status: nextStatus } : entry
             ))));
         } catch (error) {
             console.error('Slider status update failed:', error);
@@ -284,7 +284,7 @@ const SlidersPage = () => {
 
             <form onSubmit={handleSubmit} className="dept-form-layout">
                 <div className="card">
-                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>{editingId ? 'KaydÄ± DÃ¼zenle' : 'Yeni KayÄ±t Ekle'}</h3>
+                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>{editingId  'KaydÄ± DÃ¼zenle' : 'Yeni KayÄ±t Ekle'}</h3>
                     <div className="dept-fields-grid dept-fields-grid--single">
                         <div className="sp-form-row">
                             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -330,10 +330,10 @@ const SlidersPage = () => {
                                 <label className="upload-dropzone">
                                     <input ref={webFileRef} type="file" accept="image/*" onChange={(e) => handleImageUpload('web_image', e.target.files.[0])} disabled={uploadingField === 'web_image'} />
                                     <span className="upload-dropzone__icon">â‡ª</span>
-                                    <span>{uploadingField === 'web_image'  'YÃ¼kleniyor...' : form.web_image ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
+                                    <span>{uploadingField === 'web_image'  'YÃ¼kleniyor...' : form.web_image  'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                 </label>
                                 <div className="image-preview slider-image-preview">
-                                    {form.web_image ? <img src={form.web_image} alt="Web gÃ¶rseli Ã¶nizleme" /> : <span>Ã–nizleme yok</span>}
+                                    {form.web_image  <img src={form.web_image} alt="Web gÃ¶rseli Ã¶nizleme" /> : <span>Ã–nizleme yok</span>}
                                 </div>
                             </div>
 
@@ -350,10 +350,10 @@ const SlidersPage = () => {
                                 <label className="upload-dropzone">
                                     <input ref={mobileFileRef} type="file" accept="image/*" onChange={(e) => handleImageUpload('mobile_image', e.target.files.[0])} disabled={uploadingField === 'mobile_image'} />
                                     <span className="upload-dropzone__icon">â‡ª</span>
-                                    <span>{uploadingField === 'mobile_image'  'YÃ¼kleniyor...' : form.mobile_image ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
+                                    <span>{uploadingField === 'mobile_image'  'YÃ¼kleniyor...' : form.mobile_image  'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                 </label>
                                 <div className="image-preview slider-image-preview">
-                                    {form.mobile_image ? <img src={form.mobile_image} alt="Mobil gÃ¶rseli Ã¶nizleme" /> : <span>Ã–nizleme yok</span>}
+                                    {form.mobile_image  <img src={form.mobile_image} alt="Mobil gÃ¶rseli Ã¶nizleme" /> : <span>Ã–nizleme yok</span>}
                                 </div>
                             </div>
                         </div>
@@ -416,7 +416,7 @@ const SlidersPage = () => {
                     {form.type === 'slider'  (
                         <div
                             className={`sp-slider${previewImage  '' : ' sp-empty'}${device === 'mobile'  ' sp-mobile' : ''}`}
-                            style={previewImage ? { backgroundImage: `url(${previewImage})` } : undefined}
+                            style={previewImage  { backgroundImage: `url(${previewImage})` } : undefined}
                         >
                             <div className="sp-overlay">
                                 {previewKicker && <span className="sp-kicker">{previewKicker}</span>}
@@ -430,7 +430,7 @@ const SlidersPage = () => {
                     ) : (
                         <div
                             className={`sp-banner${previewImage  '' : ' sp-empty'}${device === 'mobile'  ' sp-mobile' : ''}`}
-                            style={previewImage ? { backgroundImage: `url(${previewImage})` } : undefined}
+                            style={previewImage  { backgroundImage: `url(${previewImage})` } : undefined}
                         >
                             <div className="sp-overlay sp-overlay--banner">
                                 <div className="sp-banner-text">
@@ -447,7 +447,7 @@ const SlidersPage = () => {
 
                     {!previewImage && (
                         <p className="field-hint" style={{ textAlign: 'center', marginTop: 10 }}>
-                            {device === 'web' ? 'Web resmi' : 'Mobil resim'} yÃ¼klediÄŸinizde burada gÃ¶rÃ¼nÃ¼r.
+                            {device === 'web'  'Web resmi' : 'Mobil resim'} yÃ¼klediÄŸinizde burada gÃ¶rÃ¼nÃ¼r.
                         </p>
                     )}
                 </div>
@@ -505,20 +505,20 @@ const SlidersPage = () => {
                                             {item.subtitle && <div className="cell-sub">{item.subtitle}</div>}
                                         </td>
                                         <td>
-                                            <span className={`badge ${item.type === 'banner' ? 'badge-warn' : 'badge-success'}`}>
-                                                {item.type === 'banner' ? 'Banner' : 'Slider'}
+                                            <span className={`badge ${item.type === 'banner'  'badge-warn' : 'badge-success'}`}>
+                                                {item.type === 'banner'  'Banner' : 'Slider'}
                                             </span>
                                         </td>
                                         <td>{item.link_url || 'â€”'}</td>
                                         <td className="text-center">
                                             <button
                                                 type="button"
-                                                className={`badge badge-clickable ${Number(item.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
+                                                className={`badge badge-clickable ${Number(item.status  1 : 0) === 1  'badge-success' : ''}`}
                                                 title="Durumu deÄŸiÅŸtir"
                                                 aria-label={`${item.title} durumunu deÄŸiÅŸtir`}
                                                 onClick={() => handleStatusToggle(item)}
                                             >
-                                                {Number(item.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
+                                                {Number(item.status  1 : 0) === 1  'Aktif' : 'Pasif'}
                                             </button>
                                         </td>
                                         <td className="text-center col-actions">
@@ -546,7 +546,7 @@ const SlidersPage = () => {
                         <div className="floating-save-bar__actions">
                             <button type="button" className="btn btn-ghost" onClick={() => setForm(savedForm)}>VazgeÃ§</button>
                             <button type="button" className="btn" onClick={() => handleSubmit()} disabled={saving}>
-                                {saving ? 'Kaydediliyor...' : 'DeÄŸiÅŸiklikleri Kaydet'}
+                                {saving  'Kaydediliyor...' : 'DeÄŸiÅŸiklikleri Kaydet'}
                             </button>
                         </div>
                     </div>
@@ -562,7 +562,7 @@ const SlidersPage = () => {
                 title="Geri DÃ¶nÃ¼ÅŸÃ¼m - FotoÄŸraf YÃ¶netimi"
                 items={trashedItems}
                 getPrimary={(item) => item.title || ''}
-                getSecondary={(item) => (item.type === 'banner' ? 'Banner' : 'Slider')}
+                getSecondary={(item) => (item.type === 'banner'  'Banner' : 'Slider')}
                 getThumbnail={(item) => item.web_image || item.mobile_image}
                 onClose={() => setShowTrash(false)}
                 onRestore={handleRestoreItem}

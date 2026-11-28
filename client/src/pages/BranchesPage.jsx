@@ -32,7 +32,7 @@ const initialBranch = {
 
 const splitList = (value = '') => {
     const parts = String(value).split(',').map((item) => item.trim()).filter(Boolean);
-    return parts.length ? parts : [''];
+    return parts.length  parts : [''];
 };
 
 const buildEmbedFromCoords = (lat, lng) => (
@@ -41,11 +41,11 @@ const buildEmbedFromCoords = (lat, lng) => (
 
 const extractIframeSrc = (code = '') => {
     const match = String(code).match(/src=["']([^"']+)["']/i);
-    return match ? match[1] : '';
+    return match  match[1] : '';
 };
 
 const sortedBranches = (list) => [...list].sort((a, b) => {
-    const statusDiff = Number(b.status ? 1 : 0) - Number(a.status ? 1 : 0);
+    const statusDiff = Number(b.status  1 : 0) - Number(a.status  1 : 0);
     if (statusDiff !== 0) return statusDiff;
     const orderDiff = (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
     if (orderDiff !== 0) return orderDiff;
@@ -131,7 +131,7 @@ const LocationPicker = ({ lat, lng, onPick }) => {
         const numLat = Number(lat);
         const numLng = Number(lng);
         const position = Number.isFinite(numLat) && Number.isFinite(numLng)
-            ? [numLat, numLng]
+             [numLat, numLng]
             : [DUZCE_MERKEZ.lat, DUZCE_MERKEZ.lng];
 
         markerRef.current.setLatLng(position);
@@ -219,14 +219,14 @@ const BranchesPage = () => {
     const updateListEntry = (field, index, value) => {
         setBranchForm((prev) => ({
             ...prev,
-            [field]: prev[field].map((item, i) => (i === index ? value : item))
+            [field]: prev[field].map((item, i) => (i === index  value : item))
         }));
     };
 
     const removeListEntry = (field, index) => {
         setBranchForm((prev) => ({
             ...prev,
-            [field]: prev[field].length > 1 ? prev[field].filter((_, i) => i !== index) : prev[field]
+            [field]: prev[field].length > 1  prev[field].filter((_, i) => i !== index) : prev[field]
         }));
     };
 
@@ -343,9 +343,9 @@ const BranchesPage = () => {
                 city: branchForm.city,
                 district: branchForm.district,
                 map_code: branchForm.map_code,
-                lat: branchForm.lat === '' ? null : Number(branchForm.lat),
-                lng: branchForm.lng === '' ? null : Number(branchForm.lng),
-                status: Number(branchForm.status) === 0 ? 0 : 1,
+                lat: branchForm.lat === ''  null : Number(branchForm.lat),
+                lng: branchForm.lng === ''  null : Number(branchForm.lng),
+                status: Number(branchForm.status) === 0  0 : 1,
                 translations
             };
 
@@ -383,7 +383,7 @@ const BranchesPage = () => {
             map_code: branch.map_code || DEFAULT_MAP_IFRAME,
             lat: branch.lat  '',
             lng: branch.lng  '',
-            status: Number(branch.status ? 1 : 0)
+            status: Number(branch.status  1 : 0)
         };
         setEditingId(branch.id);
         setBranchForm(nextForm);
@@ -441,7 +441,7 @@ const BranchesPage = () => {
     };
 
     const handleStatusToggle = async (branch) => {
-        const nextStatus = Number(branch.status ? 1 : 0) === 1 ? 0 : 1;
+        const nextStatus = Number(branch.status  1 : 0) === 1  0 : 1;
 
         try {
             const token = localStorage.getItem('authToken');
@@ -449,7 +449,7 @@ const BranchesPage = () => {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setBranches((prev) => sortedBranches(prev.map((item) => (
-                item.id === branch.id ? { ...item, status: nextStatus } : item
+                item.id === branch.id  { ...item, status: nextStatus } : item
             ))));
         } catch (error) {
             console.error('Branch status update failed:', error);
@@ -510,7 +510,7 @@ const BranchesPage = () => {
 
             <div className="branch-layout">
                 <div className="card branch-main-card">
-                    <h3>{editingId ? 'Åubeyi DÃ¼zenle' : 'Åube Ekle'}</h3>
+                    <h3>{editingId  'Åubeyi DÃ¼zenle' : 'Åube Ekle'}</h3>
 
                     <div className="upload-box">
                         <div className="upload-box__header">
@@ -525,10 +525,10 @@ const BranchesPage = () => {
                         <label className="upload-dropzone">
                             <input ref={fileInputRef} type="file" accept="image/*" onChange={(e) => handleImageUpload(e.target.files.[0])} disabled={uploadingImage} />
                             <span className="upload-dropzone__icon">â‡ª</span>
-                            <span>{uploadingImage  'YÃ¼kleniyor...' : branchForm.image ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
+                            <span>{uploadingImage  'YÃ¼kleniyor...' : branchForm.image  'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                         </label>
                         <div className="image-preview branch-image-preview">
-                            {branchForm.image ? <img src={branchForm.image} alt="Åube gÃ¶rseli Ã¶nizleme" /> : <span>Ã–nizleme yok</span>}
+                            {branchForm.image  <img src={branchForm.image} alt="Åube gÃ¶rseli Ã¶nizleme" /> : <span>Ã–nizleme yok</span>}
                         </div>
                     </div>
 
@@ -616,7 +616,7 @@ const BranchesPage = () => {
                                         : 'Konumu semek iin haritada bir noktaya tklayn'}
                                 </span>
                                 <button type="button" className="map-select-btn" onClick={() => setPickingLocation(false)}>
-                                    {locationPicked ? 'Tamam' : 'Ä°ptal'}
+                                    {locationPicked  'Tamam' : 'Ä°ptal'}
                                 </button>
                             </>
                         ) : (
@@ -641,7 +641,7 @@ const BranchesPage = () => {
                                 lng={branchForm.lng}
                                 onPick={handleMapPick}
                             />
-                        ) : mapPreviewSrc ? (
+                        ) : mapPreviewSrc  (
                             <div className="map-preview-box">
                                 <iframe src={mapPreviewSrc} title="Harita Ã¶nizleme" loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" />
                             </div>
@@ -721,7 +721,7 @@ const BranchesPage = () => {
                                     <tr
                                         key={branch.id}
                                         draggable
-                                        className={draggedBranchId === branch.id ? 'dragging' : ''}
+                                        className={draggedBranchId === branch.id  'dragging' : ''}
                                         onDragStart={() => setDraggedBranchId(branch.id)}
                                         onDragOver={(event) => event.preventDefault()}
                                         onDrop={() => {
@@ -745,7 +745,7 @@ const BranchesPage = () => {
                                         <td>
                                             <div className="branch-name-cell">
                                                 <span className="social-row-icon branch-row-icon">
-                                                    {branch.image ? <img src={branch.image} alt="" /> : <Building2 size={17} />}
+                                                    {branch.image  <img src={branch.image} alt="" /> : <Building2 size={17} />}
                                                 </span>
                                                 <strong>{branch.name}</strong>
                                             </div>
@@ -759,17 +759,17 @@ const BranchesPage = () => {
                                             <div className="cell-sub">{branch.email || 'â€”'}</div>
                                         </td>
                                         <td>
-                                            {(branch.opening_hours || branch.closing_hours) ? `${branch.opening_hours || '--:--'} - ${branch.closing_hours || '--:--'}` : 'â€”'}
+                                            {(branch.opening_hours || branch.closing_hours)  `${branch.opening_hours || '--:--'} - ${branch.closing_hours || '--:--'}` : 'â€”'}
                                         </td>
                                         <td className="text-center">
                                             <button
                                                 type="button"
-                                                className={`badge badge-clickable ${Number(branch.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
+                                                className={`badge badge-clickable ${Number(branch.status  1 : 0) === 1  'badge-success' : ''}`}
                                                 title="Durumu deÄŸiÅŸtir"
                                                 aria-label={`${branch.name} durumunu deÄŸiÅŸtir`}
                                                 onClick={() => handleStatusToggle(branch)}
                                             >
-                                                {Number(branch.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
+                                                {Number(branch.status  1 : 0) === 1  'Aktif' : 'Pasif'}
                                             </button>
                                         </td>
                                         <td className="text-center col-actions">
@@ -795,7 +795,7 @@ const BranchesPage = () => {
                     visible
                     onSave={() => handleSubmit()}
                     onDiscard={resetBranchForm}
-                    message={editingId ? 'DÃ¼zenlemeleriniz kaydedilmedi' : 'KaydedilmemiÅŸ deÄŸiÅŸiklikleriniz var'}
+                    message={editingId  'DÃ¼zenlemeleriniz kaydedilmedi' : 'KaydedilmemiÅŸ deÄŸiÅŸiklikleriniz var'}
                 />
             )}
 

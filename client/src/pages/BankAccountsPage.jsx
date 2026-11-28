@@ -23,7 +23,7 @@ const initialAccount = {
 const currencyOptions = ['TRY', 'USD', 'EUR', 'GBP'];
 
 const sortedAccounts = (list) => [...list].sort((a, b) => {
-    const statusDiff = Number(b.status ? 1 : 0) - Number(a.status ? 1 : 0);
+    const statusDiff = Number(b.status  1 : 0) - Number(a.status  1 : 0);
     if (statusDiff !== 0) return statusDiff;
     const orderDiff = (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
     if (orderDiff !== 0) return orderDiff;
@@ -165,7 +165,7 @@ const BankAccountsPage = () => {
             currency: account.currency || 'TRY',
             description: account.description || '',
             sort_order: Number(account.sort_order) || 0,
-            status: account.status ? 1 : 0
+            status: account.status  1 : 0
         });
         setSavedForm({
             bank_name: account.bank_name || '',
@@ -177,7 +177,7 @@ const BankAccountsPage = () => {
             currency: account.currency || 'TRY',
             description: account.description || '',
             sort_order: Number(account.sort_order) || 0,
-            status: account.status ? 1 : 0
+            status: account.status  1 : 0
         });
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -260,7 +260,7 @@ const BankAccountsPage = () => {
     };
 
     const handleStatusToggle = async (account) => {
-        const nextStatus = Number(account.status ? 1 : 0) === 1 ? 0 : 1;
+        const nextStatus = Number(account.status  1 : 0) === 1  0 : 1;
 
         try {
             const token = localStorage.getItem('authToken');
@@ -268,7 +268,7 @@ const BankAccountsPage = () => {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setAccounts((prev) => sortedAccounts(prev.map((item) => (
-                item.id === account.id ? { ...item, status: nextStatus } : item
+                item.id === account.id  { ...item, status: nextStatus } : item
             ))));
         } catch (error) {
             console.error('Bank account status update failed:', error);
@@ -338,7 +338,7 @@ const BankAccountsPage = () => {
 
     const groupCode = (value = '') => {
         const clean = formatIban(value);
-        return clean ? clean.replace(/(.{4})/g, '$1 ').trim() : '';
+        return clean  clean.replace(/(.{4})/g, '$1 ').trim() : '';
     };
 
     if (loading) {
@@ -347,8 +347,8 @@ const BankAccountsPage = () => {
 
     const previewBank = form.bank_name.trim();
     const previewHolder = form.account_holder.trim();
-    const previewAccount = form.account_number.trim() ? groupCode(form.account_number) : '';
-    const previewIban = form.iban.trim() ? groupCode(form.iban) : '';
+    const previewAccount = form.account_number.trim()  groupCode(form.account_number) : '';
+    const previewIban = form.iban.trim()  groupCode(form.iban) : '';
     const selectedBankMeta = BANK_META[form.bank_name] || null;
     const currentAccLen = accLengthFor(form.bank_name);
 
@@ -370,7 +370,7 @@ const BankAccountsPage = () => {
 
             <div className="branch-layout" style={{ marginBottom: 24 }}>
                 <div className="card branch-main-card">
-                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>{editingId ? 'HesabÄ± DÃ¼zenle' : 'Yeni Banka HesabÄ±'}</h3>
+                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>{editingId  'HesabÄ± DÃ¼zenle' : 'Yeni Banka HesabÄ±'}</h3>
                     <form
                         onSubmit={handleSubmit}
                         style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 16, width: '100%' }}
@@ -441,7 +441,7 @@ const BankAccountsPage = () => {
 
                     <div
                         className="bank-card-preview"
-                        style={selectedBankMeta ? { background: `linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.3) 100%), ${selectedBankMeta.color}` } : undefined}
+                        style={selectedBankMeta  { background: `linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.3) 100%), ${selectedBankMeta.color}` } : undefined}
                     >
                         <div className="bcp-row">
                             <div className="bcp-bank-side">
@@ -499,7 +499,7 @@ const BankAccountsPage = () => {
                         {previewIban && (
                             <button type="button" className="map-select-btn" onClick={handleCopyIban}>
                                 <Copy size={14} />
-                                {copiedIban ? 'KopyalandÄ±' : 'Kopyala'}
+                                {copiedIban  'KopyalandÄ±' : 'Kopyala'}
                             </button>
                         )}
                     </div>
@@ -527,7 +527,7 @@ const BankAccountsPage = () => {
                                     <tr
                                         key={account.id}
                                         draggable
-                                        className={draggedAccountId === account.id ? 'dragging' : ''}
+                                        className={draggedAccountId === account.id  'dragging' : ''}
                                         onDragStart={() => setDraggedAccountId(account.id)}
                                         onDragOver={(event) => event.preventDefault()}
                                         onDrop={() => {
@@ -563,12 +563,12 @@ const BankAccountsPage = () => {
                                         <td className="text-center">
                                             <button
                                                 type="button"
-                                                className={`badge badge-clickable ${Number(account.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
+                                                className={`badge badge-clickable ${Number(account.status  1 : 0) === 1  'badge-success' : ''}`}
                                                 title="Durumu deÄŸiÅŸtir"
                                                 aria-label={`${account.bank_name} durumunu deÄŸiÅŸtir`}
                                                 onClick={() => handleStatusToggle(account)}
                                             >
-                                                {Number(account.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
+                                                {Number(account.status  1 : 0) === 1  'Aktif' : 'Pasif'}
                                             </button>
                                         </td>
                                         <td className="text-center col-actions">

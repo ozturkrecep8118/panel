@@ -26,7 +26,7 @@ const GalleryPhotoDetailPage = () => {
     const [lines, setLines] = useState({ left: 8, right: 92, top: 8, bottom: 92 });
 
     const bustedImage = photo.image
-         photo.image + (cacheBust ? `${photo.image.includes('')  '&' : ''}v=${cacheBust}` : '')
+         photo.image + (cacheBust  `${photo.image.includes('')  '&' : ''}v=${cacheBust}` : '')
         : '';
 
     useEffect(() => {
@@ -217,12 +217,12 @@ const GalleryPhotoDetailPage = () => {
     };
 
     const handleToggleStatus = async () => {
-        const nextStatus = Number(photo.status ? 1 : 0) === 1 ? 0 : 1;
+        const nextStatus = Number(photo.status  1 : 0) === 1  0 : 1;
 
         try {
             await api.put(`/admin/gallery/photos/${id}/status`, { status: nextStatus });
             setPhoto((prev) => ({ ...prev, status: nextStatus }));
-            toast.success(nextStatus === 1 ? 'FotoÄŸraf aktife alÄ±ndÄ±.' : 'FotoÄŸraf pasife alÄ±ndÄ±.');
+            toast.success(nextStatus === 1  'FotoÄŸraf aktife alÄ±ndÄ±.' : 'FotoÄŸraf pasife alÄ±ndÄ±.');
         } catch (error) {
             console.error('Gallery photo status update failed:', error);
         }
@@ -369,11 +369,11 @@ const GalleryPhotoDetailPage = () => {
                         <div className="gallery-detail-actions-group">
                             <button
                                 type="button"
-                                className={`badge badge-clickable ${Number(photo.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
-                                title={Number(photo.status ? 1 : 0) === 1 ? 'Pasife al' : 'Aktife al'}
+                                className={`badge badge-clickable ${Number(photo.status  1 : 0) === 1  'badge-success' : ''}`}
+                                title={Number(photo.status  1 : 0) === 1  'Pasife al' : 'Aktife al'}
                                 onClick={handleToggleStatus}
                             >
-                                {Number(photo.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
+                                {Number(photo.status  1 : 0) === 1  'Aktif' : 'Pasif'}
                             </button>
                             <button type="button" className="btn btn-danger" onClick={handleDelete}>
                                 <Trash2 size={15} />
@@ -396,7 +396,7 @@ const GalleryPhotoDetailPage = () => {
                                 onClick={handleSave}
                             >
                                 <Save size={15} />
-                                {saving ? 'Kaydediliyor...' : 'Kaydet'}
+                                {saving  'Kaydediliyor...' : 'Kaydet'}
                             </button>
                         </div>
                     </div>
@@ -409,7 +409,7 @@ const GalleryPhotoDetailPage = () => {
                     <div className="gallery-resize-panel">
                         <h4><Scaling size={15} /> BoyutlandÄ±r</h4>
                         <p className="gallery-detail-meta" style={{ textAlign: 'left' }}>
-                            Mevcut boyut: {natural ? `${natural.w}  ${natural.h} px` : '...'}
+                            Mevcut boyut: {natural  `${natural.w}  ${natural.h} px` : '...'}
                         </p>
                         <label>
                             <span>GeniÅŸlik (px)</span>
@@ -427,7 +427,7 @@ const GalleryPhotoDetailPage = () => {
                                 type="text"
                                 inputMode="numeric"
                                 value={resizeForm.height}
-                                placeholder={resizeForm.lock ? 'Otomatik' : 'BoÅŸ bÄ±rakÄ±lÄ±rsa orana gÃ¶re'}
+                                placeholder={resizeForm.lock  'Otomatik' : 'BoÅŸ bÄ±rakÄ±lÄ±rsa orana gÃ¶re'}
                                 onChange={(e) => handleResizeInput('height', e.target.value)}
                             />
                         </label>
