@@ -702,8 +702,8 @@ const PagesPage = () => {
                                         <div className={`pm-publish-state ${form.status ? 'live' : 'draft'}`}>
                                             <span className="pm-publish-state-icon">{form.status ? <Eye size={16} /> : <EyeOff size={16} />}</span>
                                             <div>
-                                                <strong>{form.status  t('pages.pagesModule.publishStateLive') : t('pages.pagesModule.publishStateDraft')}</strong>
-                                                <p>{form.status  t('pages.pagesModule.publishSummaryLive') : t('pages.pagesModule.publishSummaryDraft')}</p>
+                                                <strong>{form.status ? t('pages.pagesModule.publishStateLive') : t('pages.pagesModule.publishStateDraft')}</strong>
+                                                <p>{form.status ? t('pages.pagesModule.publishSummaryLive') : t('pages.pagesModule.publishSummaryDraft')}</p>
                                             </div>
                                         </div>
                                         <div className="pm-switch-grid" role="group" aria-label={t('pages.pagesModule.publishVisibility')}>
