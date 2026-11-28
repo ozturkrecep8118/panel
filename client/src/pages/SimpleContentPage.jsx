@@ -460,7 +460,7 @@ const readCookie = (key) => {
                         />
                         <div className="cm-slider-scale">
                             <span>{f.min ?? 0}</span>
-                            <span className="cm-slider-value">{base  (f.min  0)}{f.suffix || ''}</span>
+                            <span className="cm-slider-value">{base ?? (f.min ?? 0)}{f.suffix || ''}</span>
                             <span>{f.max ?? 100}</span>
                         </div>
                     </div>
