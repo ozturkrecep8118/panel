@@ -455,7 +455,7 @@ const SlidersPage = () => {
 
             <div className="card">
                 <h3>KayÄ±tlar</h3>
-                {items.length  (
+                {items.length ? (
                     <div className="table-scroll">
                         <table className="sliders-table">
                             <thead>
