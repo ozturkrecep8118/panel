@@ -335,7 +335,7 @@ const readCookie = (key) => {
                 }
                 return (
                     <MultiSelect
-                        value={Array.isArray(base)  base : []}
+                        value={Array.isArray(base) ? base : []}
                         onChange={(val) => set(f.key, val)}
                         options={f.options || []}
                         placeholder={f.placeholder ? t(`pages.${f.placeholder}`) : undefined}
@@ -344,7 +344,7 @@ const readCookie = (key) => {
             case 'file':
                 return (
                     <FileInput
-                        value={base && typeof base === 'object'  base : null}
+                        value={base && typeof base === 'object' ? base : null}
                         onChange={(val) => set(f.key, val)}
                         accept={f.accept || '*'}
                         maxSizeMB={f.maxSizeMB}
@@ -511,10 +511,10 @@ const readCookie = (key) => {
 
     const gtLayout = String(data.layout || 'floating');
     const gtPos = String(data.position || 'bottom-right');
-    const gtSelected = (Array.isArray(data.languages)  data.languages : []).map((c) => String(c).toLowerCase()).filter(Boolean);
+    const gtSelected = (Array.isArray(data.languages) ? data.languages : []).map((c) => String(c).toLowerCase()).filter(Boolean);
     const siteLangs = languages.filter((l) => l.active !== false);
     const gtPageLang = String(data.pageLanguage || '').toLowerCase() || (languages.find((l) => l.isMain).code || 'tr').toLowerCase();
-    const gtPreviewLangs = (gtSelected.length  gtSelected : siteLangs.map((l) => String(l.code).toLowerCase()))
+    const gtPreviewLangs = (gtSelected.length ? gtSelected : siteLangs.map((l) => String(l.code).toLowerCase()))
         .map((code) => siteLangs.find((l) => String(l.code).toLowerCase() === code) || { code, name: code.toUpperCase() })
         .sort((a, b) => (String(a.code).toLowerCase() === gtPageLang  -1 : String(b.code).toLowerCase() === gtPageLang ? 1 : 0));
 
@@ -651,7 +651,7 @@ const readCookie = (key) => {
                                                                 onLoad={() => setIgLoaded(true)}
                                                             />
                                                         </>
-                                                    ) : data.embedCode  (
+                                                    ) : data.embedCode ? (
                                                         <div dangerouslySetInnerHTML={{ __html: data.embedCode }} />
                                                     ) : (
                                                         <div className="cm-ig-grid">

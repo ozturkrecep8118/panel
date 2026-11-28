@@ -85,7 +85,7 @@ const nowTime = () => new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', 
 
 const ChatWidget = ({ open: openProp, onOpenChange }) => {
     const [internalOpen, setInternalOpen] = useState(false);
-    const open = openProp !== undefined  openProp : internalOpen;
+    const open = openProp !== undefined ? openProp : internalOpen;
     const setOpen = (value) => {
         if (onOpenChange) {
             onOpenChange(typeof value === 'function' ? value(open) : value);

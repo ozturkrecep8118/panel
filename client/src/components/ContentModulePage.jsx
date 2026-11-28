@@ -431,9 +431,9 @@ const ContentModulePage = ({ module }) => {
                             onChange={(e) => writeField(field, Number(e.target.value))}
                         />
                         <div className="cm-slider-scale">
-                            <span>{field.min  0}</span>
-                            <span className="cm-slider-value">{base  (field.min  0)}{field.suffix || ''}</span>
-                            <span>{field.max  100}</span>
+                            <span>{field.min ?? 0}</span>
+                            <span className="cm-slider-value">{base ?? (field.min ?? 0)}{field.suffix || ''}</span>
+                            <span>{field.max ?? 100}</span>
                         </div>
                     </div>
                 );
@@ -492,7 +492,7 @@ const ContentModulePage = ({ module }) => {
             case 'multiselect':
                 return (
                     <MultiSelect
-                        value={Array.isArray(base)  base : []}
+                        value={Array.isArray(base) ? base : []}
                         onChange={(val) => writeField(field, val)}
                         options={field.options || []}
                         placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : undefined}
@@ -518,7 +518,7 @@ const ContentModulePage = ({ module }) => {
             case 'tags':
                 return (
                     <TagsInput
-                        value={Array.isArray(base)  base : []}
+                        value={Array.isArray(base) ? base : []}
                         onChange={(tags) => writeField(field, tags)}
                         placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : t('pages.cmAddTag')}
                         sensitive={field.sensitive}
@@ -559,10 +559,10 @@ const ContentModulePage = ({ module }) => {
                 return (
                     <div className="cm-gallery">
                         <div className="cm-gallery-grid">
-                            {(Array.isArray(base)  base : []).map((url, i) => (
+                            {(Array.isArray(base) ? base : []).map((url, i) => (
                                 <div className="cm-gallery-cell" key={i}>
                                     <img src={url} alt="" />
-                                    <button type="button" className="cm-gallery-remove" onClick={() => writeField(field, (Array.isArray(base)  base : []).filter((_, j) => j !== i))}><X size={12} /></button>
+                                    <button type="button" className="cm-gallery-remove" onClick={() => writeField(field, (Array.isArray(base) ? base : []).filter((_, j) => j !== i))}><X size={12} /></button>
                                 </div>
                             ))}
                             <button type="button" className="cm-gallery-add" onClick={triggerGallery}><Plus size={18} /><span>{t('common.addItem')}</span></button>
@@ -578,7 +578,7 @@ const ContentModulePage = ({ module }) => {
     const validateForm = () => {
         const errors = {};
         (config.fields || []).forEach((field) => {
-            const value = field.type === 'image'  drawer.form.image : (field.trans  drawer.form.translations.[mainLang].[field.key] : drawer.form.extra?.[field.key]);
+            const value = field.type === 'image'  drawer.form.image : (field.trans ? drawer.form.translations.[mainLang].[field.key] : drawer.form.extra?.[field.key]);
             const error = validateField(field, value, t);
             if (error) errors[field.key] = error;
         });
@@ -1069,7 +1069,7 @@ const ContentModulePage = ({ module }) => {
                             </div>
                         ))}
                     </div>
-                ) : filtered.length === 0  (
+                ) : filtered.length === 0 ? (
                     <EmptyState title={t(`pages.${config.emptyText}`)} description={t('pages.cmEmptyDesc')} />
                 ) : view === 'grid'  (
                     <div className="cm-grid">{filtered.map((item) => renderItemCard(item))}</div>
