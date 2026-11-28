@@ -670,8 +670,7 @@ const readCookie = (key) => {
                     )}
                     {module === 'facebookFeed' && (
                         <div className="cm-preview-box">
-                            {data.page
-                                 (
+                            {data.page ? (
                                     <div className="cm-ig-card">
                                         <div className="cm-ig-head">
                                             <div className="cm-ig-avatar cm-fb-avatar"><ThumbsUp size={18} /></div>
