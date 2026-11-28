@@ -1,0 +1,498 @@
+import { useEffect, useState } from 'react';
+import { Trash2, Pencil, GripVertical, Eye, EyeOff, Recycle } from 'lucide-react';
+import api from '../services/api';
+import EmptyState from '../components/EmptyState';
+import TrashModal from '../components/TrashModal';
+import { useConfirm } from '../components/ConfirmModal';
+import TranslationInputs from '../components/TranslationInputs';
+
+const initialDepartment = {
+    branch_id: '',
+    name: '',
+    description: '',
+    contact_name: '',
+    contact_email: '',
+    username: '',
+    password: '',
+    role_id: '',
+    status: 1,
+    sort_order: 0
+};
+
+const DepartmentsPage = () => {
+    const [branches, setBranches] = useState([]);
+    const [departments, setDepartments] = useState([]);
+    const [roles, setRoles] = useState([]);
+    const [departmentForm, setDepartmentForm] = useState(initialDepartment);
+    const [savedDepartmentForm, setSavedDepartmentForm] = useState(initialDepartment);
+    const [translations, setTranslations] = useState({});
+    const [editingId, setEditingId] = useState(null);
+    const [hasLinkedUser, setHasLinkedUser] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
+    const [draggedDepartmentId, setDraggedDepartmentId] = useState(null);
+    const [showTrash, setShowTrash] = useState(false);
+    const [trashedDepartments, setTrashedDepartments] = useState([]);
+    const { confirm } = useConfirm();
+
+    const departmentDirty = JSON.stringify(departmentForm) !== JSON.stringify(savedDepartmentForm);
+
+    const sortedDepartments = (list) => [...list].sort((a, b) => (
+        Number(b.status ?? 1) - Number(a.status ?? 1)
+        || a.sort_order - b.sort_order
+        || a.id - b.id
+    ));
+
+    const fetchData = async () => {
+        try {
+            const token = localStorage.getItem('authToken');
+            const response = await api.get('/admin/branches', {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            const data = response.data.data || {};
+            setBranches(data.branches || []);
+            setDepartments(sortedDepartments(data.departments || []));
+        } catch (error) {
+            console.error('Departments fetch failed:', error);
+        }
+    };
+
+    useEffect(() => {
+        fetchData();
+        const token = localStorage.getItem('authToken');
+        api.get('/admin/roles', { headers: { Authorization: `Bearer ${token}` } })
+            .then((response) => setRoles(response.data.data || []))
+            .catch((error) => {
+                console.error('Roles fetch failed:', error);
+                setRoles([]);
+            });
+    }, []);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        const { username, password, role_id, contact_email } = departmentForm;
+        const accountIntent = Boolean(username || password || role_id);
+
+        if (accountIntent) {
+            if (!username || !role_id) {
+                window.alert('Kullanıcı hesabı için kullanıcı adı ve rol alanlarını doldurun.');
+                return;
+            }
+            if (!hasLinkedUser && !password) {
+                window.alert('Yeni kullanıcı hesabı oluşturmak için parola girmelisiniz.');
+                return;
+            }
+            if (password && password.length < 6) {
+                window.alert('Parola en az 6 karakter olmalıdır.');
+                return;
+            }
+            if (!hasLinkedUser && !contact_email) {
+                window.alert('Kullanıcı hesabı oluşturmak için e-posta alanını doldurun.');
+                return;
+            }
+        }
+
+        try {
+            const token = localStorage.getItem('authToken');
+            const config = {
+                headers: { Authorization: `Bearer ${token}` }
+            };
+
+            if (editingId) {
+                await api.put(`/admin/branches/departments/${editingId}`, { ...departmentForm, translations }, config);
+                setEditingId(null);
+                setHasLinkedUser(false);
+                setDepartmentForm(initialDepartment);
+                setSavedDepartmentForm(initialDepartment);
+                setTranslations({});
+            } else {
+                await api.post('/admin/branches/departments', { ...departmentForm, translations }, config);
+                setDepartmentForm(initialDepartment);
+                setSavedDepartmentForm(initialDepartment);
+                setTranslations({});
+            }
+
+            fetchData();
+        } catch (error) {
+            console.error('Department save failed:', error);
+            window.alert(error.response?.data?.message || 'Departman kaydedilirken bir hata oluştu.');
+        }
+    };
+
+    const buildFormFromDepartment = (department) => ({
+        branch_id: String(department.branch_id || ''),
+        name: department.name || '',
+        description: department.description || '',
+        contact_name: department.contact_name || '',
+        contact_email: department.contact_email || '',
+        username: department.user_username || '',
+        password: '',
+        role_id: String(department.user_role_id || ''),
+        status: department.status ?? 1,
+        sort_order: Number(department.sort_order) || 0
+    });
+
+    const handleEdit = (department) => {
+        setEditingId(department.id);
+        setHasLinkedUser(Boolean(department.user_username));
+        setDepartmentForm(buildFormFromDepartment(department));
+        setSavedDepartmentForm(buildFormFromDepartment(department));
+        setTranslations(department.translations || {});
+    };
+
+    const handleDelete = async (id) => {
+        const confirmed = await confirm({
+            title: 'Departmanı sil?',
+            message: 'Departman çöp kutusuna taşınacak. Geri dönüşüm kutusundan geri yükleyebilirsiniz. Silmek istediğinize emin misiniz?',
+            confirmText: 'Sil',
+            cancelText: 'İptal',
+            variant: 'danger'
+        });
+
+        if (!confirmed) return;
+
+        try {
+            const token = localStorage.getItem('authToken');
+            await api.delete(`/admin/branches/departments/${id}`, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+
+            if (editingId === id) {
+                setEditingId(null);
+                setHasLinkedUser(false);
+                setDepartmentForm(initialDepartment);
+                setSavedDepartmentForm(initialDepartment);
+                setTranslations({});
+            }
+
+            fetchData();
+        } catch (error) {
+            console.error('Department delete failed:', error);
+        }
+    };
+
+    const handleStatusToggle = async (department) => {
+        const nextStatus = Number(department.status ?? 1) === 1 ? 0 : 1;
+
+        try {
+            const token = localStorage.getItem('authToken');
+            await api.put(`/admin/branches/departments/${department.id}/status`, { status: nextStatus }, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            setDepartments((prev) => sortedDepartments(prev.map((item) => (
+                item.id === department.id ? { ...item, status: nextStatus } : item
+            ))));
+        } catch (error) {
+            console.error('Department status update failed:', error);
+        }
+    };
+
+    const persistDepartmentOrder = async (orderedItems) => {
+        try {
+            const token = localStorage.getItem('authToken');
+            await api.put('/admin/branches/departments/reorder', {
+                items: orderedItems.map((item, index) => ({ id: item.id, sort_order: index + 1 }))
+            }, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+        } catch (error) {
+            console.error('Department reorder failed:', error);
+        }
+    };
+
+    const moveDepartmentItem = (sourceId, targetId) => {
+        if (!sourceId || !targetId || String(sourceId) === String(targetId)) return;
+
+        setDepartments((prev) => {
+            const next = [...prev];
+            const sourceIndex = next.findIndex((item) => String(item.id) === String(sourceId));
+            const targetIndex = next.findIndex((item) => String(item.id) === String(targetId));
+
+            if (sourceIndex === -1 || targetIndex === -1) return prev;
+
+            const [movedItem] = next.splice(sourceIndex, 1);
+            next.splice(targetIndex, 0, movedItem);
+            const reordered = next.map((item, index) => ({ ...item, sort_order: index + 1 }));
+            persistDepartmentOrder(reordered);
+            return reordered;
+        });
+    };
+
+    const handleManualSortChange = (id, value) => {
+        const nextNumber = Number(value);
+        if (!Number.isFinite(nextNumber) || nextNumber < 1) return;
+
+        setDepartments((prev) => {
+            const current = [...prev];
+            const sourceIndex = current.findIndex((item) => String(item.id) === String(id));
+            if (sourceIndex === -1) return prev;
+
+            const [movedItem] = current.splice(sourceIndex, 1);
+            const insertIndex = Math.min(Math.max(nextNumber - 1, 0), current.length);
+            current.splice(insertIndex, 0, movedItem);
+            const reordered = current.map((item, index) => ({ ...item, sort_order: index + 1 }));
+            persistDepartmentOrder(reordered);
+            return reordered;
+        });
+    };
+
+    const openTrash = async () => {
+        try {
+            const token = localStorage.getItem('authToken');
+            const response = await api.get('/admin/branches/departments/trash', {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            setTrashedDepartments(response.data.data || []);
+            setShowTrash(true);
+        } catch (error) {
+            console.error('Trashed departments fetch failed:', error);
+        }
+    };
+
+    const handleRestoreDepartment = async (department) => {
+        try {
+            const token = localStorage.getItem('authToken');
+            await api.post(`/admin/branches/departments/${department.id}/restore`, {}, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            setTrashedDepartments((prev) => prev.filter((item) => item.id !== department.id));
+            fetchData();
+        } catch (error) {
+            console.error('Department restore failed:', error);
+        }
+    };
+
+    const handlePurgeDepartment = async (department) => {
+        const confirmed = await confirm({
+            title: 'Kalıcı olarak sil?',
+            message: `"${department.name}" departmanı çöp kutusundan kalıcı olarak silinecek. Bu işlem geri alınamaz.`,
+            confirmText: 'Kalıcı Sil',
+            cancelText: 'İptal',
+            variant: 'danger'
+        });
+
+        if (!confirmed) return;
+
+        try {
+            const token = localStorage.getItem('authToken');
+            await api.delete(`/admin/branches/departments/${department.id}/purge`, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            setTrashedDepartments((prev) => prev.filter((item) => item.id !== department.id));
+        } catch (error) {
+            console.error('Department purge failed:', error);
+        }
+    };
+
+    const resetForm = () => {
+        setDepartmentForm(savedDepartmentForm);
+    };
+
+    return (
+        <div className="page">
+            <h2>Departman Yönetimi</h2>
+
+            <form onSubmit={handleSubmit} className="dept-form-layout">
+                <div className="card">
+                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>{editingId ? 'Departmanı Düzenle' : 'Departman Ekle'}</h3>
+                    <div className="dept-fields-grid">
+                        <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                            <span>Şube *</span>
+                            <select value={departmentForm.branch_id} onChange={(e) => setDepartmentForm({ ...departmentForm, branch_id: e.target.value })} required>
+                                <option value="">Şube Seç</option>
+                                {branches.map((branch) => (
+                                    <option key={branch.id} value={branch.id}>{branch.name}</option>
+                                ))}
+                            </select>
+                        </label>
+                        <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                            <span>Departman Adı *</span>
+                            <input placeholder="Örn. Muhasebe" value={departmentForm.name} onChange={(e) => setDepartmentForm({ ...departmentForm, name: e.target.value })} required />
+                        </label>
+                        <TranslationInputs
+                            getValue={(code) => translations[code]?.name || ''}
+                            onChange={(code, value) => setTranslations((prev) => ({ ...prev, [code]: { ...(prev[code] || {}), name: value } }))}
+                        />
+                        <label style={{ gridColumn: '1 / -1', display: 'flex', flexDirection: 'column', gap: 6 }}>
+                            <span>Açıklama</span>
+                            <input placeholder="Kısa açıklama" value={departmentForm.description} onChange={(e) => setDepartmentForm({ ...departmentForm, description: e.target.value })} />
+                        </label>
+                        <TranslationInputs
+                            getValue={(code) => translations[code]?.description || ''}
+                            onChange={(code, value) => setTranslations((prev) => ({ ...prev, [code]: { ...(prev[code] || {}), description: value } }))}
+                        />
+                        <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                            <span>Ad Soyad</span>
+                            <input placeholder="Yetkili kişi adı soyadı" value={departmentForm.contact_name} onChange={(e) => setDepartmentForm({ ...departmentForm, contact_name: e.target.value })} />
+                        </label>
+                        <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                            <span>E-posta</span>
+                            <input type="email" placeholder="ornek@sirket.com" value={departmentForm.contact_email} onChange={(e) => setDepartmentForm({ ...departmentForm, contact_email: e.target.value })} />
+                        </label>
+                    </div>
+                </div>
+
+                <div className="card dept-card-user">
+                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>Kullanıcı Bilgileri</h3>
+                    <div className="dept-fields-grid dept-fields-grid--single">
+                        <p className="form-section-hint">
+                            Bu alanları doldurursanız departmana bağlı, panelde oturum açabilen gerçek bir kullanıcı hesabı oluşturulur.
+                            {hasLinkedUser && ' Bu departmana bağlı bir hesap zaten var; parolayı boş bırakırsanız değişmez.'}
+                        </p>
+                        <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                            <span>Kullanıcı Adı</span>
+                            <input placeholder="Örn. muhasebe_user" autoComplete="off" value={departmentForm.username} onChange={(e) => setDepartmentForm({ ...departmentForm, username: e.target.value })} />
+                        </label>
+                        <div className="dept-user-row">
+                            <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                                <span>Parola</span>
+                                <div className="input-with-icon">
+                                    <input
+                                        type={showPassword ? 'text' : 'password'}
+                                        placeholder={hasLinkedUser ? 'Değiştirmek için yazın' : 'En az 6 karakter'}
+                                        autoComplete="new-password"
+                                        value={departmentForm.password}
+                                        onChange={(e) => setDepartmentForm({ ...departmentForm, password: e.target.value })}
+                                    />
+                                    <button
+                                        type="button"
+                                        className="input-icon-btn"
+                                        title={showPassword ? 'Parolayı gizle' : 'Parolayı göster'}
+                                        aria-label={showPassword ? 'Parolayı gizle' : 'Parolayı göster'}
+                                        onClick={() => setShowPassword((prev) => !prev)}
+                                    >
+                                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                                    </button>
+                                </div>
+                            </label>
+                            <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                                <span>Rol</span>
+                                <select value={departmentForm.role_id} onChange={(e) => setDepartmentForm({ ...departmentForm, role_id: e.target.value })}>
+                                    <option value="">Rol Seç</option>
+                                    {roles.map((role) => (
+                                        <option key={role.id} value={role.id}>{role.name}</option>
+                                    ))}
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <div className="card">
+                <h3>Departmanlar</h3>
+                {departments.length ? (
+                    <div className="table-scroll">
+                        <table className="departments-table">
+                            <thead>
+                                <tr>
+                                    <th className="col-sort">Sıra</th>
+                                    <th>Şube</th>
+                                    <th>Departman</th>
+                                    <th>Açıklama</th>
+                                    <th>Yetkili</th>
+                                    <th>Kullanıcı</th>
+                                    <th className="text-center">Durum</th>
+                                    <th className="text-center col-actions">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {departments.map((department, index) => {
+                                    const branchName = branches.find((b) => b.id === department.branch_id)?.name || '—';
+                                    return (
+                                        <tr
+                                            key={department.id}
+                                            draggable
+                                            className={draggedDepartmentId === department.id ? 'dragging' : ''}
+                                            onDragStart={() => setDraggedDepartmentId(department.id)}
+                                            onDragOver={(event) => event.preventDefault()}
+                                            onDrop={() => {
+                                                moveDepartmentItem(draggedDepartmentId, department.id);
+                                                setDraggedDepartmentId(null);
+                                            }}
+                                            onDragEnd={() => setDraggedDepartmentId(null)}
+                                        >
+                                            <td className="col-sort">
+                                                <div className="sort-cell">
+                                                    <GripVertical size={15} className="drag-handle" />
+                                                    <input
+                                                        type="number"
+                                                        min="1"
+                                                        value={Number(department.sort_order) || index + 1}
+                                                        onChange={(e) => handleManualSortChange(department.id, e.target.value)}
+                                                        aria-label={`${department.name} sırası`}
+                                                    />
+                                                </div>
+                                            </td>
+                                            <td>{branchName}</td>
+                                            <td>
+                                                <div className="cell-main">{department.name}</div>
+                                            </td>
+                                            <td>{department.description || '—'}</td>
+                                            <td>
+                                                <div className="cell-main">{department.contact_name || '—'}</div>
+                                                {department.contact_email && <div className="cell-sub">{department.contact_email}</div>}
+                                            </td>
+                                            <td>
+                                                <div className="cell-main">{department.user_username || '—'}</div>
+                                                {department.user_role_name && <div className="cell-sub">{department.user_role_name}</div>}
+                                            </td>
+                                            <td className="text-center">
+                                                <button
+                                                    type="button"
+                                                    className={`badge badge-clickable ${Number(department.status ?? 1) === 1 ? 'badge-success' : ''}`}
+                                                    title="Durumu değiştir"
+                                                    aria-label={`${department.name} durumunu değiştir`}
+                                                    onClick={() => handleStatusToggle(department)}
+                                                >
+                                                    {Number(department.status ?? 1) === 1 ? 'Aktif' : 'Pasif'}
+                                                </button>
+                                            </td>
+                                            <td className="text-center col-actions">
+                                                <button type="button" className="icon-action-btn" title="Düzenle" aria-label={`${department.name} departmanını düzenle`} onClick={() => handleEdit(department)}>
+                                                    <Pencil size={15} />
+                                                </button>
+                                                <button type="button" className="icon-action-btn danger" title="Sil" aria-label={`${department.name} departmanını sil`} onClick={() => handleDelete(department.id)}>
+                                                    <Trash2 size={15} />
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </table>
+                    </div>
+                ) : (
+                    <EmptyState title="Kayıt Bulunamadı" description="Henüz departman eklenmemiş." />
+                )}
+            </div>
+
+            {departmentDirty && (
+                <div className="floating-save-bar">
+                    <div className="floating-save-bar__content">
+                        <span className="floating-save-bar__message">Kaydedilmemiş değişiklikleriniz var</span>
+                        <div className="floating-save-bar__actions">
+                            <button type="button" className="btn btn-ghost" onClick={resetForm}>Vazgeç</button>
+                            <button type="button" className="btn" onClick={() => handleSubmit({ preventDefault: () => { } })}>Değişiklikleri Kaydet</button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            <button type="button" className="trash-fab" title="Geri Dönüşüm" aria-label="Geri dönüşüm kutusunu aç" onClick={openTrash}>
+                <Recycle size={20} />
+            </button>
+
+            <TrashModal
+                visible={showTrash}
+                title="Geri Dönüşüm - Departmanlar"
+                items={trashedDepartments}
+                getSecondary={(item) => item.branch_name || ''}
+                onClose={() => setShowTrash(false)}
+                onRestore={handleRestoreDepartment}
+                onPurge={handlePurgeDepartment}
+            />
+        </div>
+    );
+};
+
+export default DepartmentsPage;

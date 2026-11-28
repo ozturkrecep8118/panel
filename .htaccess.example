@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Frontend SPA fallback
+RewriteRule ^index\.html$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]
+
+# API proxy via cPanel/Apache reverse proxy is usually configured in server-level config.
+# For a typical cPanel deployment, point the domain to the frontend dist folder and forward /api to the Node.js backend.

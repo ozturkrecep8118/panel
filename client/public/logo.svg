@@ -1,0 +1,17 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="salifyBg" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="salifyMark" x1="60" y1="50" x2="145" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E0F2FE"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="#0B1120"/>
+  <rect x="10" y="10" width="180" height="180" rx="36" fill="url(#salifyBg)" opacity="0.16"/>
+  <circle cx="150" cy="52" r="26" fill="#22D3EE" opacity="0.35"/>
+  <path d="M128 67C120 58 109 54 96 54C76 54 62 65 62 81C62 99 77 105 96 110C110 114 118 118 118 127C118 136 109 142 96 142C84 142 74 137 67 128L56 142C66 154 80 160 96 160C119 160 134 147 134 128C134 109 119 102 100 97C86 93 78 89 78 81C78 73 85 69 96 69C105 69 113 72 119 79L128 67Z" fill="url(#salifyMark)"/>
+  <circle cx="150" cy="52" r="8" fill="#F8FAFC"/>
+</svg>
