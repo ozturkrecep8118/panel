@@ -304,7 +304,7 @@ const ContentModulePage = ({ module }) => {
                         type="text"
                         value={base || ''}
                         maxLength={field.maxLength}
-                        placeholder={field.placeholder  t(`pages.${field.placeholder}`) : ''}
+                        placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : ''}
                         onChange={(e) => writeField(field, e.target.value)}
                     />
                 );
