@@ -104,7 +104,7 @@ const getSocialPlatformIcon = (platform = '') => {
 const buildSocialProfileUrl = (platform = '', value = '') => {
     const rawValue = String(value || '').trim();
     if (!rawValue) return '';
-    if (/^https?:\/\//i.test(rawValue)) return rawValue;
+    if (/^https:\/\//i.test(rawValue)) return rawValue;
 
     const normalized = normalizeSocialPlatform(platform);
     const handle = rawValue.replace(/^@/, '').replace(/^\/+/, '');
@@ -327,9 +327,9 @@ const SettingsPage = () => {
             };
             const socialState = cloneSocialMedia(data.socialMedia || []);
             const formMailOptions = {
-                contact_form: (data.formSettings || []).find((item) => item.form_code === 'contact_form')?.to_email || '',
-                hr_form: (data.formSettings || []).find((item) => item.form_code === 'hr_form')?.to_email || '',
-                quote_form: (data.formSettings || []).find((item) => item.form_code === 'quote_form')?.to_email || ''
+                contact_form: (data.formSettings || []).find((item) => item.form_code === 'contact_form').to_email || '',
+                hr_form: (data.formSettings || []).find((item) => item.form_code === 'hr_form').to_email || '',
+                quote_form: (data.formSettings || []).find((item) => item.form_code === 'quote_form').to_email || ''
             };
 
             setSettings(data);
@@ -375,7 +375,7 @@ const SettingsPage = () => {
             const payload = {
                 settings: Object.entries({ ...currentGeneral, ...currentCustomCode }).map(([key_name, key_value]) => ({
                     key_name,
-                    key_value: typeof key_value === 'boolean' ? (key_value ? '1' : '0') : String(key_value ?? ''),
+                    key_value: typeof key_value === 'boolean'  (key_value  '1' : '0') : String(key_value  ''),
                     group_name: 'general'
                 }))
             };
@@ -459,7 +459,7 @@ const SettingsPage = () => {
         if (!normalized) return;
 
         const nextTags = existingTags.includes(normalized)
-            ? existingTags
+             existingTags
             : [...existingTags, normalized];
 
         setGeneral((prev) => ({ ...prev, keywords: nextTags.join(', ') }));
@@ -516,7 +516,7 @@ const SettingsPage = () => {
                     platform: normalizeSocialPlatform(item.platform),
                     url: item.url || '',
                     sort_order: Number(item.sort_order) || 1,
-                    status: item.status ?? 1
+                    status: item.status  1
                 };
 
                 return api.put(`/admin/settings/social/${item.id}`, payload, {
@@ -551,8 +551,8 @@ const SettingsPage = () => {
 
     const handleDeleteSocial = async (id) => {
         const confirmed = await confirm({
-            title: 'Sosyal medya kaydÄ±nÄ± sil?',
-            message: 'Bu iÅŸlem geri alÄ±namaz. KaydÄ± silmek istediÄŸinize emin misiniz?',
+            title: 'Sosyal medya kaydÄ±nÄ± sil',
+            message: 'Bu iÅŸlem geri alÄ±namaz. KaydÄ± silmek istediÄŸinize emin misiniz',
             confirmText: 'Sil',
             cancelText: 'Ä°ptal',
             variant: 'danger'
@@ -642,17 +642,17 @@ const SettingsPage = () => {
             const response = await api.post('/admin/settings/social', {
                 platform,
                 url: newUrl,
-                sort_order: (socialMedia.length ? Math.max(...socialMedia.map((item) => Number(item.sort_order) || 1)) : 0) + 1,
+                sort_order: (socialMedia.length  Math.max(...socialMedia.map((item) => Number(item.sort_order) || 1)) : 0) + 1,
                 status: 1
             }, {
                 headers: { Authorization: `Bearer ${token}` }
             });
 
             const createdItem = {
-                id: response?.data?.data?.id || Date.now(),
+                id: response.data.data.id || Date.now(),
                 platform,
                 url: newUrl,
-                sort_order: (socialMedia.length ? Math.max(...socialMedia.map((item) => Number(item.sort_order) || 1)) : 0) + 1,
+                sort_order: (socialMedia.length  Math.max(...socialMedia.map((item) => Number(item.sort_order) || 1)) : 0) + 1,
                 status: 1
             };
 
@@ -709,7 +709,7 @@ const SettingsPage = () => {
                     status: 1
                 };
 
-                if (existingForm?.id) {
+                if (existingForm.id) {
                     await api.put(`/admin/settings/forms/${existingForm.id}`, payload, {
                         headers: { Authorization: `Bearer ${token}` }
                     });
@@ -760,7 +760,7 @@ const SettingsPage = () => {
                 <h2 className="page-title">Site AyarlarÄ±</h2>
             </div>
 
-            {loading ? (
+            {loading  (
                 <div className="card"><p>YÃ¼kleniyor...</p></div>
             ) : (
                 <>
@@ -770,7 +770,7 @@ const SettingsPage = () => {
                                 <button
                                     key={tab}
                                     type="button"
-                                    className={`tab-button ${activeTab === tab ? 'active' : ''}`}
+                                    className={`tab-button ${activeTab === tab  'active' : ''}`}
                                     onClick={() => handleTabChange(tab)}
                                 >
                                     {tabLabelMap[tab]}
@@ -788,7 +788,7 @@ const SettingsPage = () => {
                                             onChange={(e) => setGeneral((prev) => ({ ...prev, site_title: e.target.value }))}
                                         />
                                         <TranslationInputs
-                                            getValue={(code) => translations.site_title?.[code]}
+                                            getValue={(code) => translations.site_title.[code]}
                                             onChange={updateTranslation('site_title')}
                                         />
                                     </label>
@@ -801,7 +801,7 @@ const SettingsPage = () => {
                                         />
                                         <TranslationInputs
                                             multiline
-                                            getValue={(code) => translations.site_description?.[code]}
+                                            getValue={(code) => translations.site_description.[code]}
                                             onChange={updateTranslation('site_description')}
                                         />
                                     </label>
@@ -812,7 +812,7 @@ const SettingsPage = () => {
                                             onChange={(e) => setGeneral((prev) => ({ ...prev, site_slogan: e.target.value }))}
                                         />
                                         <TranslationInputs
-                                            getValue={(code) => translations.site_slogan?.[code]}
+                                            getValue={(code) => translations.site_slogan.[code]}
                                             onChange={updateTranslation('site_slogan')}
                                         />
                                     </label>
@@ -846,10 +846,10 @@ const SettingsPage = () => {
 
                                     <div className="toggle-grid">
                                         <div className="toggle-row">
-                                            <span className="toggle-label">Google'da Ä°ndekslesin mi?</span>
+                                            <span className="toggle-label">Google'da Ä°ndekslesin mi</span>
                                             <button
                                                 type="button"
-                                                className={`toggle-switch ${general.google_indexing ? 'on' : ''}`}
+                                                className={`toggle-switch ${general.google_indexing  'on' : ''}`}
                                                 onClick={() => setGeneral((prev) => ({ ...prev, google_indexing: !prev.google_indexing }))}
                                                 aria-label="Google indeksleme durumunu deÄŸiÅŸtir"
                                             >
@@ -861,7 +861,7 @@ const SettingsPage = () => {
                                             <span className="toggle-label">BakÄ±m Modu</span>
                                             <button
                                                 type="button"
-                                                className={`toggle-switch ${general.maintenance_mode ? 'on' : ''}`}
+                                                className={`toggle-switch ${general.maintenance_mode  'on' : ''}`}
                                                 onClick={() => setGeneral((prev) => ({ ...prev, maintenance_mode: !prev.maintenance_mode }))}
                                                 aria-label="BakÄ±m modu durumunu deÄŸiÅŸtir"
                                             >
@@ -912,7 +912,7 @@ const SettingsPage = () => {
                                             <span>YazÄ± Tipi (Font Family)</span>
                                             <input
                                                 type="text"
-                                                value={general.font_family ?? ''}
+                                                value={general.font_family  ''}
                                                 placeholder="Ã–rn. Inter, Arial, 'Times New Roman', sans-serif"
                                                 onChange={(e) => setGeneral((prev) => ({ ...prev, font_family: e.target.value }))}
                                             />
@@ -936,7 +936,7 @@ const SettingsPage = () => {
                                             )}
                                         </div>
                                         <label className="upload-dropzone">
-                                            <input type="file" accept="image/*" onChange={(e) => handleImageUpload('logo_light', e.target.files?.[0])} />
+                                            <input type="file" accept="image/*" onChange={(e) => handleImageUpload('logo_light', e.target.files.[0])} />
                                             <span className="upload-dropzone__icon">â‡ª</span>
                                             <span>{general.logo_light ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                         </label>
@@ -956,7 +956,7 @@ const SettingsPage = () => {
                                             )}
                                         </div>
                                         <label className="upload-dropzone">
-                                            <input type="file" accept="image/*" onChange={(e) => handleImageUpload('logo_dark', e.target.files?.[0])} />
+                                            <input type="file" accept="image/*" onChange={(e) => handleImageUpload('logo_dark', e.target.files.[0])} />
                                             <span className="upload-dropzone__icon">â‡ª</span>
                                             <span>{general.logo_dark ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                         </label>
@@ -976,7 +976,7 @@ const SettingsPage = () => {
                                             )}
                                         </div>
                                         <label className="upload-dropzone">
-                                            <input type="file" accept="image/*" onChange={(e) => handleImageUpload('favicon', e.target.files?.[0])} />
+                                            <input type="file" accept="image/*" onChange={(e) => handleImageUpload('favicon', e.target.files.[0])} />
                                             <span className="upload-dropzone__icon">â‡ª</span>
                                             <span>{general.favicon ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                         </label>
@@ -986,7 +986,7 @@ const SettingsPage = () => {
                                     </div>
 
                                     <div className="social-link-list">
-                                        {(socialMedia || []).filter((item) => item?.url).map((item) => {
+                                        {(socialMedia || []).filter((item) => item.url).map((item) => {
                                             const meta = getSocialLinkMeta(item.platform);
                                             const Icon = meta.icon;
                                             return (
@@ -1048,7 +1048,7 @@ const SettingsPage = () => {
                                                                 const nextUrl = event.target.value;
                                                                 updateSocialMediaList((items) => items.map((socialItem) => (
                                                                     String(socialItem.id) === String(item.id)
-                                                                        ? { ...socialItem, url: nextUrl }
+                                                                         { ...socialItem, url: nextUrl }
                                                                         : socialItem
                                                                 )));
                                                             }}

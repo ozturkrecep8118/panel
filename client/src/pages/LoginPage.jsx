@@ -84,7 +84,7 @@ const LoginPage = () => {
                         placeholder={t('auth.password')}
                     />
                     <button className="btn" type="submit" disabled={loading}>
-                        {loading ? t('auth.loading') : t('auth.submit')}
+                        {loading  t('auth.loading') : t('auth.submit')}
                     </button>
                 </form>
             </div>
