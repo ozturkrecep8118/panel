@@ -288,10 +288,10 @@ const readCookie = (key) => {
     };
 
     const clampCount = (base, f, delta) => {
-        const current = Number(base) || (f.min  0);
+        const current = Number(base) || (f.min ?? 0);
         const next = current + delta;
-        const min = f.min  0;
-        const max = f.max  Infinity;
+        const min = f.min ?? 0;
+        const max = f.max ?? Infinity;
         return Math.min(max, Math.max(min, next));
     };
 
