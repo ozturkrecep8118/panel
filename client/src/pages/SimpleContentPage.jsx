@@ -399,7 +399,7 @@ const readCookie = (key) => {
                             min={f.min}
                             max={f.max}
                             step={f.step}
-                            value={base  ''}
+                            value={base ?? ''}
                             onChange={(e) => set(f.key, e.target.value === '' ? '' : Number(e.target.value))}
                         />
                         {f.suffix && <span className="cm-field-unit cm-field-unit--suffix">{f.suffix}</span>}
