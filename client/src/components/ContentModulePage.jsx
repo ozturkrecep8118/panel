@@ -384,7 +384,7 @@ const ContentModulePage = ({ module }) => {
                             <Minus size={14} />
                         </button>
                         <div className="cm-counter-value">
-                            <span>{base  (field.min  0)}</span>
+                            <span>{base ?? (field.min ?? 0)}</span>
                             {field.suffixLabel && <em>{field.suffixLabel}</em>}
                         </div>
                         <button type="button" className="cm-counter-btn" onClick={() => writeField(field, clampCount(base, field, 1))}>
