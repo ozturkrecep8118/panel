@@ -915,7 +915,7 @@ const ContentModulePage = ({ module }) => {
         >
             <div className="cm-card-media">
                 {item.image ? <img src={item.image} alt="" /> : <div className="cm-card-media-empty"><Icon size={22} /></div>}
-                {trash  (
+                {trash ? (
                     <span className="cm-trash-badge"><Trash2 size={12} /> {t('pages.cmTrash')}</span>
                 ) : (
                     <>
