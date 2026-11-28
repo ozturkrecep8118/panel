@@ -123,7 +123,7 @@ const SystemSettingsPage = () => {
                     ))
                     .map(([keyName, keyValue]) => ({
                         key_name: keyName,
-                        key_value: typeof keyValue === 'boolean'  (keyValue  '1' : '0') : String(keyValue  ''),
+                        key_value: typeof keyValue === 'boolean' ? (keyValue ? '1' : '0') : String(keyValue ?? ''),
                         group_name: SYSTEM_SETTINGS_GROUP
                     }))
             };
