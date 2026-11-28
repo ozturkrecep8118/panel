@@ -131,7 +131,7 @@ const LocationPicker = ({ lat, lng, onPick }) => {
         const numLat = Number(lat);
         const numLng = Number(lng);
         const position = Number.isFinite(numLat) && Number.isFinite(numLng)
-             [numLat, numLng]
+            ? [numLat, numLng]
             : [DUZCE_MERKEZ.lat, DUZCE_MERKEZ.lng];
 
         markerRef.current.setLatLng(position);
