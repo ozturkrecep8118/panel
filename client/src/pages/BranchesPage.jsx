@@ -441,7 +441,7 @@ const BranchesPage = () => {
     };
 
     const handleStatusToggle = async (branch) => {
-        const nextStatus = Number(branch.status ? 1 : 0) === 1  0 : 1;
+        const nextStatus = Number(branch.status ? 1 : 0) === 1 ? 0 : 1;
 
         try {
             const token = localStorage.getItem('authToken');
