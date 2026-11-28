@@ -6,7 +6,7 @@ import { SiX } from 'react-icons/si';
 import api from '../services/api';
 import { DEFAULT_THEME, normalizeHexColor } from '../utils/theme';
 
-const SITE_LOGO_FALLBACK = '/logo.svg';
+const SITE_LOGO_FALLBACK = `${import.meta.env.BASE_URL}logo.svg`;
 
 const SIDE_LOGO_OPTIONS = [
     { key: 'logo_light', label: 'Açık Zemin', desc: 'Site Ayarlarındaki açık zemin logosu', icon: Sun },
@@ -491,7 +491,7 @@ const BUILTIN_TEMPLATES = [
       <table cellpadding="0" cellspacing="0" border="0" width="100%">
         <tr>
           <td width="200" valign="middle" align="left" style="padding-right:32px;">
-            <img src="/logo.svg" data-sig-logo alt="Logo" width="175" height="175" style="border-radius:50%;display:block;background:#ffffff;padding:9px;border:3px solid #e0e7ff;object-fit:contain;box-sizing:border-box;" />
+            <img src="${import.meta.env.BASE_URL}logo.svg" data-sig-logo alt="Logo" width="175" height="175" style="border-radius:50%;display:block;background:#ffffff;padding:9px;border:3px solid #e0e7ff;object-fit:contain;box-sizing:border-box;" />
           </td>
           <td valign="middle" style="padding:4px 26px;border-left:2px solid #e2e8f0;">
             <div style="font-size:24px;font-weight:800;color:#0f172a;letter-spacing:0.4px;">Ad Soyad</div>
@@ -533,7 +533,7 @@ const BUILTIN_TEMPLATES = [
       <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#f8faff;border:1px solid #e4e7f6;border-radius:18px;padding:28px 0;">
         <tr>
           <td width="200" valign="middle" align="left" style="padding:26px 30px 26px 30px;">
-            <img src="/logo.svg" data-sig-logo alt="Logo" width="175" height="175" style="border-radius:26px;display:block;background:#ffffff;padding:9px;border:3px solid #c7d2fe;object-fit:contain;box-sizing:border-box;" />
+            <img src="${import.meta.env.BASE_URL}logo.svg" data-sig-logo alt="Logo" width="175" height="175" style="border-radius:26px;display:block;background:#ffffff;padding:9px;border:3px solid #c7d2fe;object-fit:contain;box-sizing:border-box;" />
           </td>
           <td valign="middle" style="padding:4px 26px;border-left:2px solid #e4e7f6;">
             <div style="font-size:24px;font-weight:800;color:#0f172a;letter-spacing:0.4px;">Ad Soyad</div>
@@ -579,7 +579,7 @@ const BUILTIN_TEMPLATES = [
             <table cellpadding="0" cellspacing="0" border="0" width="100%">
               <tr>
                 <td width="205" valign="middle" align="center">
-                  <img src="/logo.svg" data-sig-logo alt="Logo" width="185" height="185" style="border-radius:28px;display:block;background:#ffffff;padding:7px;border:2px solid #dbeafe;object-fit:contain;box-sizing:border-box;" />
+                  <img src="${import.meta.env.BASE_URL}logo.svg" data-sig-logo alt="Logo" width="185" height="185" style="border-radius:28px;display:block;background:#ffffff;padding:7px;border:2px solid #dbeafe;object-fit:contain;box-sizing:border-box;" />
                 </td>
                 <td valign="middle" style="padding-left:24px;">
                   <div style="font-size:24px;font-weight:800;color:#0f172a;">Ad Soyad</div>
@@ -622,7 +622,7 @@ html: `<table cellpadding="0" cellspacing="0" border="0" width="100%" style="fon
       <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:linear-gradient(150deg,#0f172a,#1e293b);border:1px solid #334155;border-radius:18px;padding:28px 0;">
         <tr>
           <td width="200" valign="middle" align="left" style="padding:26px 30px 26px 30px;">
-            <img src="/logo.svg" data-sig-logo alt="Logo" width="175" height="175" style="border-radius:26px;display:block;background:#ffffff;padding:8px;border:3px solid #7dd3fc;object-fit:contain;box-shadow:0 0 0 4px rgba(56,189,248,0.15);box-sizing:border-box;" />
+            <img src="${import.meta.env.BASE_URL}logo.svg" data-sig-logo alt="Logo" width="175" height="175" style="border-radius:26px;display:block;background:#ffffff;padding:8px;border:3px solid #7dd3fc;object-fit:contain;box-shadow:0 0 0 4px rgba(56,189,248,0.15);box-sizing:border-box;" />
           </td>
           <td valign="middle" style="padding:4px 26px;border-left:2px solid #334155;">
             <div style="font-size:24px;font-weight:800;color:#f8fafc;letter-spacing:0.4px;">Ad Soyad</div>
