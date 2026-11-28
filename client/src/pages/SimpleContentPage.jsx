@@ -654,34 +654,21 @@ const readCookie = (key) => {
                     {module === 'facebookFeed' && (
                         <div className="cm-preview-box">
                             {data.page ? (
-                                    <div className="cm-ig-card">
-                                        <div className="cm-ig-head">
-                                            <div className="cm-ig-avatar cm-fb-avatar"><ThumbsUp size={18} /></div>
-                                            <div><div className="cm-ig-name">{data.page.replace(/^@/, '')}</div><div className="cm-ig-sub">Facebook</div></div>
-                                        </div>
-{data.embedCode
-                                             (
-                                                previewSrcDoc
-                                                     (
-                                                        <div className="cm-fb-embed-wrap">
-                                                            {!fbLoaded && <div className="cm-fb-tile cm-fb-tile--back"><ThumbsUp size={26} /><span>{t('pages.cmFbPreviewWaiting')}</span></div>}
-                                                            <iframe
-                                                                title={`${config.key}-preview`}
-                                                                className="cm-fb-frame"
-                                                                scrolling="no"
-                                                                srcDoc={previewSrcDoc}
-                                                                onLoad={() => setFbLoaded(true)}
-                                                            />
-                                                        </div>
-                                                    )
-                                                    : <div className="cm-fb-tile"><Loader2 size={18} className="spin" /><span>{t('pages.cmFbPreviewWaiting')}</span></div>
-                                            )
-                                            : (
-                                                <div className="cm-fb-tile"><ThumbsUp size={26} /><span>{t('pages.cmFbPreviewEmpty')}</span></div>
-                                            )}
+                                <div className="cm-ig-card">
+                                    <div className="cm-ig-head">
+                                        <div className="cm-ig-avatar cm-fb-avatar"><ThumbsUp size={18} /></div>
+                                        <div><div className="cm-ig-name">{data.page.replace(/^@/, '')}</div><div className="cm-ig-sub">Facebook</div></div>
                                     </div>
-                                )
-                                : <div className="cm-preview-empty">{t('pages.cmFbPreviewEmpty')}</div>}
+                                    <div className="cm-fb-embed-wrap">
+                                        {previewSrcDoc ? (
+                                            <>
+                                                {!fbLoaded && <div className="cm-fb-tile cm-fb-tile--back"><ThumbsUp size={26} /><span>{t('pages.cmFbPreviewWaiting')}</span></div>}
+                                                <iframe title={`${config.key}-preview`} className="cm-fb-frame" scrolling="no" srcDoc={previewSrcDoc} onLoad={() => setFbLoaded(true)} />
+                                            </>
+                                        ) : <div className="cm-fb-tile"><Loader2 size={18} className="spin" /><span>{t('pages.cmFbPreviewWaiting')}</span></div>}
+                                    </div>
+                                </div>
+                            ) : <div className="cm-preview-empty">{t('pages.cmFbPreviewEmpty')}</div>}
                         </div>
                     )}
                     {module === 'cookiePolicy' && (
