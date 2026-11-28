@@ -888,12 +888,12 @@ const ContentModulePage = ({ module }) => {
 
     const readRowExtra = (item, key) => {
         const extra = safeJson(item.extra, {});
-        return extra.[key]  '';
+        return extra?.[key] ?? '';
     };
 
     const readRowTrans = (item, key) => {
         const trans = safeJson(item.translations, {});
-        return trans.[mainLang].[key]  trans.[Object.keys(trans)[0] || ''].[key]  '';
+        return trans?.[mainLang]?.[key] ?? trans?.[Object.keys(trans)[0] || '']?.[key] ?? '';
     };
 
     const rowSnippet = (item) => {
