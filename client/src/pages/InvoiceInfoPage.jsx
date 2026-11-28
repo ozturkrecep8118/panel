@@ -110,7 +110,7 @@ const InvoiceInfoPage = () => {
             const payload = {
                 settings: Object.entries(form).map(([key_name, key_value]) => ({
                     key_name,
-                    key_value: typeof key_value === 'boolean'  (key_value ? '1' : '0') : String(key_value  ''),
+                    key_value: typeof key_value === 'boolean' ? (key_value ? '1' : '0') : String(key_value ?? ''),
                     group_name: 'institution'
                 }))
             };
