@@ -277,8 +277,8 @@ const ContentModulePage = ({ module }) => {
     const clampCount = (base, field, delta) => {
         const current = Number(base) || (field.min ?? 0);
         const next = current + delta;
-        const min = field.min  0;
-        const max = field.max  Infinity;
+        const min = field.min ?? 0;
+        const max = field.max ?? Infinity;
         return Math.min(max, Math.max(min, next));
     };
 

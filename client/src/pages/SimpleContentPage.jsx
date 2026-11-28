@@ -221,7 +221,7 @@ const SimpleContentPage = ({ module, embedded = false }) => {
     };
 
     const setTrans = (lang, key, value) => {
-        setData((prev) => ({ ...prev, translations: { ...prev.translations, [lang]: { ...prev.translations.[lang], [key]: value } } }));
+        setData((prev) => ({ ...prev, translations: { ...prev.translations, [lang]: { ...(prev.translations?.[lang] || {}), [key]: value } } }));
         setDirty(true);
     };
 
