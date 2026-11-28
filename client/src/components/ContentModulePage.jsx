@@ -946,7 +946,7 @@ const ContentModulePage = ({ module }) => {
                     {item.extra.price ? <span className="cm-tag cm-tag--accent">{item.extra.price}</span> : null}
                 </div>
             </div>
-            {trash  (
+            {trash ? (
                 <div className="cm-card-actions">
                     <button type="button" className="cm-icon-btn" title={t('pages.restore')} onClick={() => restore(item)}><RotateCcw size={16} /></button>
                     <button type="button" className="cm-icon-btn cm-icon-btn--danger" title={t('pages.purge')} onClick={() => purge(item)}><Trash2 size={16} /></button>
