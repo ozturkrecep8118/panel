@@ -295,9 +295,7 @@ const MainLayout = () => {
                             className="theme-toggle"
                             onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
                             aria-label="Toggle theme"
-                        >
-                            {theme === 'dark' ? 'â˜€ï¸' : 'ğŸŒ™'}
-                        </button>
+                        >{theme === 'dark' ? '??' : '??'}</button>
 
                         <div className="user-chip">
                             <img
