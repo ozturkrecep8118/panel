@@ -454,8 +454,8 @@ const readCookie = (key) => {
                             type="range"
                             min={f.min ?? 0}
                             max={f.max ?? 100}
-                            step={f.step  1}
-                            value={Number(base) || (f.min  0)}
+                            step={f.step ?? 1}
+                            value={Number(base) || (f.min ?? 0)}
                             onChange={(e) => set(f.key, Number(e.target.value))}
                         />
                         <div className="cm-slider-scale">
