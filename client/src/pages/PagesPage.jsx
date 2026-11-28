@@ -529,8 +529,8 @@ const PagesPage = () => {
         );
     });
 
-    const currentPath = form.id  getPath(form.id) : (form.parent_id  getPath(Number(form.parent_id)) : []);
-    const parentPage = form.parent_id  pageById[Number(form.parent_id)] : null;
+    const currentPath = form.id ? getPath(form.id) : (form.parent_id ? getPath(Number(form.parent_id)) : []);
+    const parentPage = form.parent_id ? pageById[Number(form.parent_id)] : null;
     const childCount = form.id ? (childrenMap[form.id] || []).length : 0;
 
     return (
