@@ -622,49 +622,33 @@ const readCookie = (key) => {
                     )}
                     {module === 'instagramFeed' && (
                         <div className="cm-preview-box">
-                            {data.username
-                                 (
-                                    <div className="cm-ig-card">
-                                        <div className="cm-ig-head">
-                                            <div className="cm-ig-avatar"><AtSign size={18} /></div>
-                                            <div><div className="cm-ig-name">@{data.username.replace(/^@/, '')}</div><div className="cm-ig-sub">Instagram</div></div>
-                                        </div>
+                            {data.username ? (
+                                <div className="cm-ig-card">
+                                    <div className="cm-ig-head">
+                                        <div className="cm-ig-avatar"><span>@</span></div>
+                                        <div><div className="cm-ig-name">{data.username.replace(/^@/, '')}</div><div className="cm-ig-sub">Instagram</div></div>
+                                    </div>
+                                    <div className="cm-ig-embed-wrap">
                                         {(() => {
                                             const srcMatch = String(data.embedCode || '').match(/src="([^"]+)"/) || null;
-                                            return (
-                                                <div className="cm-ig-embed-wrap">
-                                                    {srcMatch ? (
-                                                        <>
-                                                            {!igLoaded && (
-                                                                <div className="cm-ig-grid cm-ig-grid-back">
-                                                                    {Array.from({ length: 6 }).map((_, i) => (
-                                                                        <div className="cm-ig-tile" key={i}><ImageTone /></div>
-                                                                    ))}
-                                                                </div>
-                                                            )}
-                                                            <iframe
-                                                                className="cm-ig-frame"
-                                                                src={srcMatch[1]}
-                                                                title="instagram-preview"
-                                                                width="100%"
-                                                                height="480"
-                                                                onLoad={() => setIgLoaded(true)}
-                                                            />
-                                                        </>
-                                                    ) : data.embedCode ? (
-                                                        <div dangerouslySetInnerHTML={{ __html: data.embedCode }} />
-                                                    ) : (
-                                                        <div className="cm-ig-grid">
-                                                            {Array.from({ length: 6 }).map((_, i) => (
-                                                                <div className="cm-ig-tile" key={i}><ImageTone /></div>
-                                                            ))}
+                                            return srcMatch ? (
+                                                <>
+                                                    {!igLoaded && (
+                                                        <div className="cm-ig-grid cm-ig-grid-back">
+                                                            {Array.from({ length: 6 }).map((_, i) => <div className="cm-ig-tile" key={i}><ImageTone /></div>)}
                                                         </div>
                                                     )}
-                                                </div>
+                                                    <iframe className="cm-ig-frame" src={srcMatch[1]} title="instagram-preview" width="100%" height="480" onLoad={() => setIgLoaded(true)} />
+                                                </>
+                                            ) : data.embedCode ? (
+                                                <div dangerouslySetInnerHTML={{ __html: data.embedCode }} />
+                                            ) : (
+                                                <div className="cm-ig-grid">{Array.from({ length: 6 }).map((_, i) => <div className="cm-ig-tile" key={i}><ImageTone /></div>)}</div>
                                             );
                                         })()}
                                     </div>
-                                ) : <div className="cm-preview-empty">{t('pages.cmIgPreviewEmpty')}</div>}
+                                </div>
+                            ) : <div className="cm-preview-empty">{t('pages.cmIgPreviewEmpty')}</div>}
                         </div>
                     )}
                     {module === 'facebookFeed' && (
