@@ -180,7 +180,7 @@ const GalleryPage = () => {
         try {
             await api.put(`/admin/gallery/photos/${item.id}/status`, { status: nextStatus }, getAuthHeaders());
             setItems((prev) => sortGalleryItems(prev.map((entry) => (
-                entry.id === item.id  { ...entry, status: nextStatus } : entry
+                entry.id === item.id ? { ...entry, status: nextStatus } : entry
             ))));
         } catch (error) {
             console.error('Gallery status update failed:', error);

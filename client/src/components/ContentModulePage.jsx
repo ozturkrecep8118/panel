@@ -631,7 +631,7 @@ const ContentModulePage = ({ module }) => {
                 try {
                     const token = localStorage.getItem('authToken');
                     await api.put(`${endpoint}/${item.id}/status`, { active: item.active ? 0 : 1 }, { headers: { Authorization: `Bearer ${token}` } });
-                    setItems((prev) => prev.map((it) => (it.id === item.id  { ...it, active: item.active ? 0 : 1 } : it)));
+                    setItems((prev) => prev.map((it) => (it.id === item.id ? { ...it, active: item.active ? 0 : 1 } : it)));
                     toast.success(t('common.save'));
                 } catch (err) {
                     toast.error(t('common.error'));

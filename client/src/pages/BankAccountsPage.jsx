@@ -268,7 +268,7 @@ const BankAccountsPage = () => {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setAccounts((prev) => sortedAccounts(prev.map((item) => (
-                item.id === account.id  { ...item, status: nextStatus } : item
+                item.id === account.id ? { ...item, status: nextStatus } : item
             ))));
         } catch (error) {
             console.error('Bank account status update failed:', error);

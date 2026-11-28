@@ -147,7 +147,7 @@ const SlidersPage = () => {
         try {
             await api.put(`/admin/sliders/${item.id}/status`, { status: nextStatus }, getAuthHeaders());
             setItems((prev) => sortSliderItems(prev.map((entry) => (
-                entry.id === item.id  { ...entry, status: nextStatus } : entry
+                entry.id === item.id ? { ...entry, status: nextStatus } : entry
             ))));
         } catch (error) {
             console.error('Slider status update failed:', error);

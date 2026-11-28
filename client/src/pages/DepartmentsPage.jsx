@@ -179,7 +179,7 @@ const DepartmentsPage = () => {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setDepartments((prev) => sortedDepartments(prev.map((item) => (
-                item.id === department.id  { ...item, status: nextStatus } : item
+                item.id === department.id ? { ...item, status: nextStatus } : item
             ))));
         } catch (error) {
             console.error('Department status update failed:', error);

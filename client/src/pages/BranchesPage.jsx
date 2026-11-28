@@ -449,7 +449,7 @@ const BranchesPage = () => {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setBranches((prev) => sortedBranches(prev.map((item) => (
-                item.id === branch.id  { ...item, status: nextStatus } : item
+                item.id === branch.id ? { ...item, status: nextStatus } : item
             ))));
         } catch (error) {
             console.error('Branch status update failed:', error);
