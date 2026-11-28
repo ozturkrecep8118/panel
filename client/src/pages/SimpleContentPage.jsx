@@ -317,9 +317,9 @@ const readCookie = (key) => {
             case 'tags':
                 return (
                     <TagsInput
-                        value={Array.isArray(base)  base : []}
+                        value={Array.isArray(base) ? base : []}
                         onChange={(tags) => set(f.key, tags)}
-                        placeholder={f.placeholder  t(`pages.${f.placeholder}`) : t('pages.cmAddTag')}
+                        placeholder={f.placeholder ? t(`pages.${f.placeholder}`) : t('pages.cmAddTag')}
                         sensitive={f.sensitive}
                     />
                 );

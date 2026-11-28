@@ -314,7 +314,7 @@ const ContentModulePage = ({ module }) => {
                         type="email"
                         value={base || ''}
                         maxLength={field.maxLength}
-                        placeholder={field.placeholder  t(`pages.${field.placeholder}`) : t('pages.cmEmailPh')}
+                        placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : t('pages.cmEmailPh')}
                         onChange={(e) => writeField(field, e.target.value)}
                     />
                 );
@@ -324,7 +324,7 @@ const ContentModulePage = ({ module }) => {
                         type="tel"
                         value={base || ''}
                         maxLength={field.maxLength}
-                        placeholder={field.placeholder  t(`pages.${field.placeholder}`) : t('pages.cmPhonePh')}
+                        placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : t('pages.cmPhonePh')}
                         onChange={(e) => writeField(field, e.target.value)}
                     />
                 );
@@ -333,7 +333,7 @@ const ContentModulePage = ({ module }) => {
                     <input
                         type="password"
                         value={base || ''}
-                        placeholder={field.placeholder  t(`pages.${field.placeholder}`) : t('pages.cmPasswordPh')}
+                        placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : t('pages.cmPasswordPh')}
                         onChange={(e) => writeField(field, e.target.value)}
                     />
                 );
@@ -520,7 +520,7 @@ const ContentModulePage = ({ module }) => {
                     <TagsInput
                         value={Array.isArray(base)  base : []}
                         onChange={(tags) => writeField(field, tags)}
-                        placeholder={field.placeholder  t(`pages.${field.placeholder}`) : t('pages.cmAddTag')}
+                        placeholder={field.placeholder ? t(`pages.${field.placeholder}`) : t('pages.cmAddTag')}
                         sensitive={field.sensitive}
                     />
                 );
