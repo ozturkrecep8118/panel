@@ -12,8 +12,8 @@ import ChatWidget from './ChatWidget';
 import RightPanel from './RightPanel';
 
 const languageOptions = [
-    { value: 'tr', label: 'TÃ¼rkÃ§e', flag: 'ğŸ‡¹ğŸ‡·' },
-    { value: 'en', label: 'English', flag: 'ğŸ‡¬ğŸ‡§' }
+    { value: 'tr', label: 'T?rk?e', flag: 'TR' },
+    { value: 'en', label: 'English', flag: 'EN' }
 ];
 
 const MainLayout = () => {
