@@ -424,10 +424,10 @@ const ContentModulePage = ({ module }) => {
                     <div className="cm-slider">
                         <input
                             type="range"
-                            min={field.min  0}
-                            max={field.max  100}
-                            step={field.step  1}
-                            value={Number(base) || (field.min  0)}
+                            min={field.min ?? 0}
+                            max={field.max ?? 100}
+                            step={field.step ?? 1}
+                            value={Number(base) || (field.min ?? 0)}
                             onChange={(e) => writeField(field, Number(e.target.value))}
                         />
                         <div className="cm-slider-scale">
@@ -449,7 +449,7 @@ const ContentModulePage = ({ module }) => {
                                 />
                                 <span className="cm-toggle-thumb" />
                             </div>
-                            <span className="cm-toggle-status">{Boolean(base)  t('pages.cmActive') : t('pages.cmInactive')}</span>
+                            <span className="cm-toggle-status">{Boolean(base) ? t('pages.cmActive') : t('pages.cmInactive')}</span>
                         </label>
                     </div>
                 );
@@ -873,7 +873,7 @@ const ContentModulePage = ({ module }) => {
         if (search.trim()) {
             const q = search.trim().toLowerCase();
             list = list.filter((it) => {
-                const text = ((it.title || '') + ' ' + (config.listField  trimText(readRowExtra(it, config.listField.key)) : '')).toLowerCase();
+                const text = ((it.title || '') + ' ' + (config.listField ? trimText(readRowExtra(it, config.listField.key)) : '')).toLowerCase();
                 return text.includes(q);
             });
         }
@@ -1001,13 +1001,13 @@ const ContentModulePage = ({ module }) => {
                                 className={`cm-filter-chip${statusFilter === f ? ' on' : ''}`}
                                 onClick={() => setStatusFilter(f)}
                             >
-                                {t(`pages.${f === 'all'  'cmStatusAll' : f === 'active'  'cmStatusActive' : 'cmStatusInactive'}`)}
+                                {t(`pages.${f === 'all' ? 'cmStatusAll' : f === 'active' ? 'cmStatusActive' : 'cmStatusInactive'}`)}
                             </button>
                         ))}
                     </div>
                     <div className="cm-view-switch">
-                        <button type="button" className={`cm-view-btn${view === 'grid'  ' on' : ''}`} onClick={() => setView('grid')}><LayoutGrid size={16} /></button>
-                        <button type="button" className={`cm-view-btn${view === 'list'  ' on' : ''}`} onClick={() => setView('list')}><List size={16} /></button>
+                        <button type="button" className={`cm-view-btn${view === 'grid' ? ' on' : ''}`} onClick={() => setView('grid')}><LayoutGrid size={16} /></button>
+                        <button type="button" className={`cm-view-btn${view === 'list' ? ' on' : ''}`} onClick={() => setView('list')}><List size={16} /></button>
                     </div>
                     <div className="cm-sort-wrap" ref={sortMenuRef}>
                         <button type="button" className="cm-sort-btn" onClick={() => setShowSortMenu(!showSortMenu)}>
@@ -1117,12 +1117,12 @@ const ContentModulePage = ({ module }) => {
                     <div className="cm-drawer" onClick={(e) => e.stopPropagation()}>
                         <div className="cm-drawer-head">
                             <div>
-                                <span className={`cm-drawer-head-badge${drawer.mode === 'add'  ' add' : ' edit'}`}>
-                                    {drawer.mode === 'add'  <Plus size={11} /> : <Pencil size={11} />}
-                                    {drawer.mode === 'add'  t('pages.cmModeAdd') : t('pages.cmModeEdit')}
+                                <span className={`cm-drawer-head-badge${drawer.mode === 'add' ? ' add' : ' edit'}`}>
+                                    {drawer.mode === 'add' ? <Plus size={11} /> : <Pencil size={11} />}
+                                    {drawer.mode === 'add' ? t('pages.cmModeAdd') : t('pages.cmModeEdit')}
                                 </span>
                             </div>
-                            <h3>{drawer.mode === 'add'  t(`pages.${config.plural}Add`) : drawer.form.title || t(`pages.${config.singular}`)}</h3>
+                            <h3>{drawer.mode === 'add' ? t(`pages.${config.plural}Add`) : (drawer.form.title || t(`pages.${config.singular}`))}</h3>
                             <button type="button" className="cm-icon-btn" onClick={() => !saving && setDrawer(null)}><X size={18} /></button>
                         </div>
                         <div className="cm-drawer-body">

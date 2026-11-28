@@ -370,7 +370,7 @@ const readCookie = (key) => {
                                 <input type="checkbox" checked={Boolean(base)} onChange={(e) => set(f.key, e.target.checked)} />
                                 <span className="cm-toggle-thumb" />
                             </div>
-                            <span className="cm-toggle-status">{Boolean(base)  t('pages.cmActive') : t('pages.cmInactive')}</span>
+                            <span className="cm-toggle-status">{Boolean(base) ? t('pages.cmActive') : t('pages.cmInactive')}</span>
                         </label>
                     </div>
                 );
@@ -400,7 +400,7 @@ const readCookie = (key) => {
                             max={f.max}
                             step={f.step}
                             value={base  ''}
-                            onChange={(e) => set(f.key, e.target.value === ''  '' : Number(e.target.value))}
+                            onChange={(e) => set(f.key, e.target.value === '' ? '' : Number(e.target.value))}
                         />
                         {f.suffix && <span className="cm-field-unit cm-field-unit--suffix">{f.suffix}</span>}
                     </div>

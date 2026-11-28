@@ -63,7 +63,7 @@ const buildProfileUrl = (platformValue, rawValue) => {
     if (/^https:\/\//i.test(trimmed)) return trimmed;
     const platform = PLATFORMS.find((item) => item.value === platformValue);
     const handle = trimmed.replace(/^@/, '').replace(/^\/+/, '');
-    return platform  platform.build(handle) : trimmed;
+    return platform ? platform.build(handle) : trimmed;
 };
 
 const STORAGE_KEY = 'chatHistory';
@@ -88,9 +88,9 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
     const open = openProp !== undefined  openProp : internalOpen;
     const setOpen = (value) => {
         if (onOpenChange) {
-            onOpenChange(typeof value === 'function'  value(open) : value);
+            onOpenChange(typeof value === 'function' ? value(open) : value);
         } else {
-            setInternalOpen(typeof value === 'function'  value(internalOpen) : value);
+            setInternalOpen(typeof value === 'function' ? value(internalOpen) : value);
         }
     };
 
@@ -183,7 +183,7 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
             try {
                 const settingsResponse = await api.get('/admin/settings');
                 const list = settingsResponse.data.data.socialMedia || [];
-                sortOrder = list.length  Math.max(...list.map((item) => Number(item.sort_order) || 1)) + 1 : 1;
+                sortOrder = list.length ? Math.max(...list.map((item) => Number(item.sort_order) || 1)) + 1 : 1;
             } catch (settingsError) {
                 console.error('Settings fetch failed during social save:', settingsError);
             }
@@ -274,7 +274,7 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
             const history = messages
                 .filter((item) => item.id !== 'welcome')
                 .slice(-8)
-                .map((item) => ({ role: item.role === 'user'  'user' : 'assistant', content: item.content }));
+                .map((item) => ({ role: item.role === 'user' ? 'user' : 'assistant', content: item.content }));
 
             const response = await api.post('/admin/ai-chat', { message: text, history }, {
                 headers: { Authorization: `Bearer ${token}` }
@@ -372,7 +372,7 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
                         )}
                         {messages.map((message) => (
                             <div key={message.id} className="chat-msg">
-                                <div className={`chat-bubble ${message.role === 'user'  'chat-bubble--user' : 'chat-bubble--bot'}`}>
+                                <div className={`chat-bubble ${message.role === 'user' ? 'chat-bubble--user' : 'chat-bubble--bot'}`}>
                                     {message.role === 'bot'  (
                                         <div className="chat-md" dangerouslySetInnerHTML={{ __html: renderMarkdown(message.content) }} />
                                     ) : (
