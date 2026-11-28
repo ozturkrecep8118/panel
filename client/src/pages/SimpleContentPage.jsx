@@ -248,7 +248,7 @@ const readCookie = (key) => {
     const validateForm = () => {
         const errors = {};
         (config.fields || []).forEach((field) => {
-            const value = field.trans  data.translations.[mainLang].[field.key] : data.[field.key];
+            const value = field.trans ? data.translations.[mainLang].[field.key] : data.[field.key];
             const error = validateField(field, value, t);
             if (error) errors[field.key] = error;
         });

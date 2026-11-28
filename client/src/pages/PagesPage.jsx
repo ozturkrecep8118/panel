@@ -171,7 +171,7 @@ const PagesPage = () => {
         let guard = 0;
         while (cur && guard < 25) {
             path.unshift(cur);
-            cur = cur.parent_id  pageById[cur.parent_id] : null;
+            cur = cur.parent_id ? pageById[cur.parent_id] : null;
             guard += 1;
         }
         return path;
@@ -530,7 +530,7 @@ const PagesPage = () => {
     });
 
     const currentPath = form.id  getPath(form.id) : (form.parent_id  getPath(Number(form.parent_id)) : []);
-    const parentPage = form.parent_id  pageById[Number(form.parent_id)] : null;
+    const parentPage = form.parent_id ? pageById[Number(form.parent_id)] : null;
     const childCount = form.id  (childrenMap[form.id] || []).length : 0;
 
     return (

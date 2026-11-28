@@ -41,7 +41,7 @@ const buildEmbedFromCoords = (lat, lng) => (
 
 const extractIframeSrc = (code = '') => {
     const match = String(code).match(/src=["']([^"']+)["']/i);
-    return match  match[1] : '';
+    return match ? match[1] : '';
 };
 
 const sortedBranches = (list) => [...list].sort((a, b) => {
@@ -226,7 +226,7 @@ const BranchesPage = () => {
     const removeListEntry = (field, index) => {
         setBranchForm((prev) => ({
             ...prev,
-            [field]: prev[field].length > 1  prev[field].filter((_, i) => i !== index) : prev[field]
+            [field]: prev[field].length > 1 ? prev[field].filter((_, i) => i !== index) : prev[field]
         }));
     };
 
