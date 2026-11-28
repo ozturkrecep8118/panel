@@ -513,12 +513,12 @@ const SlidersPage = () => {
                                         <td className="text-center">
                                             <button
                                                 type="button"
-                                                className={`badge badge-clickable ${Number(item.status ? 1 : 0) === 1  'badge-success' : ''}`}
+                                                className={`badge badge-clickable ${Number(item.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
                                                 title="Durumu deÄŸiÅŸtir"
                                                 aria-label={`${item.title} durumunu deÄŸiÅŸtir`}
                                                 onClick={() => handleStatusToggle(item)}
                                             >
-                                                {Number(item.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
+                                                {Number(item.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
                                             </button>
                                         </td>
                                         <td className="text-center col-actions">

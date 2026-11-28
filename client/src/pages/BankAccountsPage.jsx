@@ -563,12 +563,12 @@ const BankAccountsPage = () => {
                                         <td className="text-center">
                                             <button
                                                 type="button"
-                                                className={`badge badge-clickable ${Number(account.status ? 1 : 0) === 1  'badge-success' : ''}`}
+                                                className={`badge badge-clickable ${Number(account.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
                                                 title="Durumu deÄŸiÅŸtir"
                                                 aria-label={`${account.bank_name} durumunu deÄŸiÅŸtir`}
                                                 onClick={() => handleStatusToggle(account)}
                                             >
-                                                {Number(account.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
+                                                {Number(account.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
                                             </button>
                                         </td>
                                         <td className="text-center col-actions">

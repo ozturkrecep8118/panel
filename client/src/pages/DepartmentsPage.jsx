@@ -439,12 +439,12 @@ const DepartmentsPage = () => {
                                             <td className="text-center">
                                                 <button
                                                     type="button"
-                                                    className={`badge badge-clickable ${Number(department.status ? 1 : 0) === 1  'badge-success' : ''}`}
+                                                    className={`badge badge-clickable ${Number(department.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
                                                     title="Durumu deÄŸiÅŸtir"
                                                     aria-label={`${department.name} durumunu deÄŸiÅŸtir`}
                                                     onClick={() => handleStatusToggle(department)}
                                                 >
-                                                    {Number(department.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
+                                                    {Number(department.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
                                                 </button>
                                             </td>
                                             <td className="text-center col-actions">

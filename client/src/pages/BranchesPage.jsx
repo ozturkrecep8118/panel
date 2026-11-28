@@ -764,12 +764,12 @@ const BranchesPage = () => {
                                         <td className="text-center">
                                             <button
                                                 type="button"
-                                                className={`badge badge-clickable ${Number(branch.status ? 1 : 0) === 1  'badge-success' : ''}`}
+                                                className={`badge badge-clickable ${Number(branch.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
                                                 title="Durumu deÄŸiÅŸtir"
                                                 aria-label={`${branch.name} durumunu deÄŸiÅŸtir`}
                                                 onClick={() => handleStatusToggle(branch)}
                                             >
-                                                {Number(branch.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
+                                                {Number(branch.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
                                             </button>
                                         </td>
                                         <td className="text-center col-actions">
