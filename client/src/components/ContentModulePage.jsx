@@ -355,8 +355,8 @@ const ContentModulePage = ({ module }) => {
                             min={field.min}
                             max={field.max}
                             step={field.step}
-                            value={base  ''}
-                            onChange={(e) => writeField(field, e.target.value === ''  '' : Number(e.target.value))}
+                            value={base ?? ''}
+                            onChange={(e) => writeField(field, e.target.value === '' ? '' : Number(e.target.value))}
                         />
                         {field.suffix && <span className="cm-field-unit cm-field-unit--suffix">{field.suffix}</span>}
                     </div>
