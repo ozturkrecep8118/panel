@@ -119,7 +119,7 @@ const SystemSettingsPage = () => {
                 settings: Object.entries(form)
                     .filter(([keyName, keyValue]) => !(
                         (keyName === 'smtp_username' || keyName === 'smtp_password')
-                        && String(keyValue  '').trim() === ''
+                        && String(keyValue ?? '').trim() === ''
                     ))
                     .map(([keyName, keyValue]) => ({
                         key_name: keyName,
