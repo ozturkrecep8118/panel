@@ -702,7 +702,7 @@ const BranchesPage = () => {
 
             <div className="card" style={{ marginTop: 24 }}>
                 <h3>Åubeler</h3>
-                {branches.length  (
+                {branches.length ? (
                     <div className="table-scroll">
                         <table className="branches-table">
                             <thead>
