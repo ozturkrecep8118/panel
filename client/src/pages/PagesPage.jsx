@@ -190,7 +190,7 @@ const PagesPage = () => {
     };
 
     const parentOptions = useMemo(() => {
-        const exclude = form.id  descendantIds(form.id) : new Set();
+        const exclude = form.id ? descendantIds(form.id) : new Set();
         if (form.id) exclude.add(form.id);
         const list = [];
         const walk = (nodes, depth) => {
