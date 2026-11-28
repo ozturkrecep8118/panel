@@ -327,7 +327,7 @@ const readCookie = (key) => {
                 if (f.optionsFrom === 'languages') {
                     return (
                         <LanguagePicker
-                            value={Array.isArray(base)  base : []}
+                            value={Array.isArray(base) ? base : []}
                             onChange={(val) => set(f.key, val)}
                             siteLanguages={languages}
                         />
