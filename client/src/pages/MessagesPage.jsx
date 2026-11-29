@@ -88,7 +88,7 @@ const MessagesPage = () => {
                             <div style={{ color: '#475569', fontSize: 12 }}>{app.email} · {app.phone}</div>
                             <div style={{ marginTop: 8 }}>
                                 {app.cv_file ? (
-                                    <a href={(resolveAssetUrl(app.cv_file)||'#')} target="_blank" rel="noreferrer">CV indir</a>
+                                    <a href={resolveAssetUrl(app.cv_file) || '#'} target="_blank" rel="noreferrer">CV indir</a>
                                 ) : (
                                     <span>CV ekli değil</span>
                                 )}

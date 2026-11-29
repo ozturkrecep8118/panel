@@ -1,15 +1,15 @@
-﻿export const DEFAULT_THEME = {
+export const DEFAULT_THEME = {
     primary: '#4f46e5',
     secondary: '#10b981',
     fontFamily: "'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
 };
 
-export const isValidHex = (value) => /^#(:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(String(value || '').trim());
+export const isValidHex = (value) => /^#?(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(String(value || '').trim());
 
 const clampChannel = (value) => Math.max(0, Math.min(255, value));
 
 export const normalizeHexColor = (value, fallback = '') => {
-    let color = String(value  '').trim();
+    let color = String(value ?? '').trim();
     if (!color) return fallback;
     if (!color.startsWith('#')) {
         if (/^[0-9a-fA-F]+$/.test(color)) color = `#${color}`;
@@ -28,11 +28,11 @@ export const normalizeHexColor = (value, fallback = '') => {
         return `#${body.slice(0, 6)}`;
     }
 
-    // Yazarken anlÄ±k Ã¶nizleme: eksik haneleri sÄ±fÄ±rla tamamla (#f -> #f00000)
+    // Yazarken anlık önizleme: eksik haneleri sıfırla tamamla (#f -> #f00000)
     if (/^[0-9a-fA-F]{1,5}$/.test(body)) {
         const padded = body.padEnd(6, '0');
         if (body.length <= 5 && padded.length === 6) {
-            return body.length >= 2  `#${padded}` : fallback;
+            return body.length >= 2 ? `#${padded}` : fallback;
         }
     }
 
@@ -71,4 +71,3 @@ export const applyTheme = ({ primary, secondary, fontFamily } = {}) => {
         root.style.setProperty('--theme-font', String(fontFamily).trim());
     }
 };
-

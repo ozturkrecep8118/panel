@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Trash2, Recycle, Maximize2 } from 'lucide-react';
 import { toast } from 'react-toastify';
@@ -7,7 +7,7 @@ import TrashModal from '../components/TrashModal';
 import { useConfirm } from '../components/ConfirmModal';
 
 const sortGalleryItems = (list) => [...list].sort((a, b) => {
-    const statusDiff = Number(b.status ? 1 : 0) - Number(a.status ? 1 : 0);
+    const statusDiff = Number(b.status ?? 1) - Number(a.status ?? 1);
     if (statusDiff !== 0) return statusDiff;
     const orderDiff = (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
     if (orderDiff !== 0) return orderDiff;
@@ -17,7 +17,7 @@ const sortGalleryItems = (list) => [...list].sort((a, b) => {
 const GalleryPage = () => {
     const navigate = useNavigate();
     const location = useLocation();
-    const imageVersion = location.state.imgVersion || '';
+    const imageVersion = location.state?.imgVersion || '';
     const [items, setItems] = useState([]);
     const [showTrash, setShowTrash] = useState(false);
     const [trashedItems, setTrashedItems] = useState([]);
@@ -40,12 +40,12 @@ const GalleryPage = () => {
     const allSelected = visibleItems.length > 0 && visibleIds.every((id) => selectedIds.includes(id));
 
     const toggleSelect = (id) => {
-        setSelectedIds((prev) => (prev.includes(id)  prev.filter((entry) => entry !== id) : [...prev, id]));
+        setSelectedIds((prev) => (prev.includes(id) ? prev.filter((entry) => entry !== id) : [...prev, id]));
     };
 
     const toggleSelectAll = () => {
         setSelectedIds((prev) => (allSelected
-             prev.filter((id) => !visibleIds.includes(id))
+            ? prev.filter((id) => !visibleIds.includes(id))
             : [...new Set([...prev, ...visibleIds])]));
     };
 
@@ -54,7 +54,7 @@ const GalleryPage = () => {
     });
 
     const photoSrc = (url) => (
-        url + (imageVersion  `${url.includes('')  '&' : ''}v=${imageVersion}` : '')
+        url + (imageVersion ? `${url.includes('?') ? '&' : '?'}v=${imageVersion}` : '')
     );
 
     const loadData = async () => {
@@ -99,7 +99,7 @@ const GalleryPage = () => {
                 timeout: 0
             });
 
-            toast.success(`${files.length} fotoÄŸraf yÃ¼klendi.`);
+            toast.success(`${files.length} fotoğraf yüklendi.`);
             await loadData();
         } catch (error) {
             console.error('Gallery upload failed:', error);
@@ -111,10 +111,10 @@ const GalleryPage = () => {
 
     const handleDelete = async (id) => {
         const confirmed = await confirm({
-            title: 'FotoÄŸrafÄ± sil',
-            message: 'FotoÄŸraf Ã§Ã¶p kutusuna taÅŸÄ±nacak. Geri dÃ¶nÃ¼ÅŸÃ¼m kutusundan geri yÃ¼kleyebilirsiniz. Silmek istediÄŸinize emin misiniz',
+            title: 'Fotoğrafı sil?',
+            message: 'Fotoğraf çöp kutusuna taşınacak. Geri dönüşüm kutusundan geri yükleyebilirsiniz. Silmek istediğinize emin misiniz?',
             confirmText: 'Sil',
-            cancelText: 'Ä°ptal',
+            cancelText: 'İptal',
             variant: 'danger'
         });
 
@@ -132,10 +132,10 @@ const GalleryPage = () => {
         if (!selectedIds.length) return;
 
         const confirmed = await confirm({
-            title: 'SeÃ§ilenleri sil',
-            message: `${selectedIds.length} fotoÄŸraf Ã§Ã¶p kutusuna taÅŸÄ±nacak. Geri dÃ¶nÃ¼ÅŸÃ¼m kutusundan geri yÃ¼kleyebilirsiniz. Devam etmek istiyor musunuz`,
+            title: 'Seçilenleri sil?',
+            message: `${selectedIds.length} fotoğraf çöp kutusuna taşınacak. Geri dönüşüm kutusundan geri yükleyebilirsiniz. Devam etmek istiyor musunuz?`,
             confirmText: 'Sil',
-            cancelText: 'Ä°ptal',
+            cancelText: 'İptal',
             variant: 'danger'
         });
 
@@ -164,7 +164,7 @@ const GalleryPage = () => {
                 { status },
                 getAuthHeaders()
             )));
-            toast.success(status === 1  'SeÃ§ilen fotoÄŸraflar aktife alÄ±ndÄ±.' : 'SeÃ§ilen fotoÄŸraflar pasife alÄ±ndÄ±.');
+            toast.success(status === 1 ? 'Seçilen fotoğraflar aktife alındı.' : 'Seçilen fotoğraflar pasife alındı.');
             setSelectedIds([]);
             loadData();
         } catch (error) {
@@ -175,7 +175,7 @@ const GalleryPage = () => {
     };
 
     const handleToggle = async (item) => {
-        const nextStatus = Number(item.status ? 1 : 0) === 1 ? 0 : 1;
+        const nextStatus = Number(item.status ?? 1) === 1 ? 0 : 1;
 
         try {
             await api.put(`/admin/gallery/photos/${item.id}/status`, { status: nextStatus }, getAuthHeaders());
@@ -237,10 +237,10 @@ const GalleryPage = () => {
 
     const handlePurgePhoto = async (item) => {
         const confirmed = await confirm({
-            title: 'KalÄ±cÄ± olarak sil',
-            message: 'Bu fotoÄŸraf Ã§Ã¶p kutusundan kalÄ±cÄ± olarak silinecek. Bu iÅŸlem geri alÄ±namaz.',
-            confirmText: 'KalÄ±cÄ± Sil',
-            cancelText: 'Ä°ptal',
+            title: 'Kalıcı olarak sil?',
+            message: 'Bu fotoğraf çöp kutusundan kalıcı olarak silinecek. Bu işlem geri alınamaz.',
+            confirmText: 'Kalıcı Sil',
+            cancelText: 'İptal',
             variant: 'danger'
         });
 
@@ -260,7 +260,7 @@ const GalleryPage = () => {
 
             <div className="card">
                 <label
-                    className={`upload-dropzone gallery-dropzone${dragActive  ' drag-active' : ''}`}
+                    className={`upload-dropzone gallery-dropzone${dragActive ? ' drag-active' : ''}`}
                     onDragOver={(e) => {
                         e.preventDefault();
                         setDragActive(true);
@@ -269,7 +269,7 @@ const GalleryPage = () => {
                     onDrop={(e) => {
                         e.preventDefault();
                         setDragActive(false);
-                        if (e.dataTransfer.files.length) handleUpload(e.dataTransfer.files);
+                        if (e.dataTransfer.files?.length) handleUpload(e.dataTransfer.files);
                     }}
                 >
                     <input
@@ -280,25 +280,25 @@ const GalleryPage = () => {
                         onChange={(e) => handleUpload(e.target.files)}
                         disabled={uploading}
                     />
-                    <span className="upload-dropzone__icon">â‡ª</span>
-                    <span>{uploading  'YÃ¼kleniyor...' : 'FotoÄŸraf yÃ¼kle (tÄ±kla veya dosyalarÄ± buraya sÃ¼rÃ¼kle)'}</span>
+                    <span className="upload-dropzone__icon">⇪</span>
+                    <span>{uploading ? 'Yükleniyor...' : 'Fotoğraf yükle (tıkla veya dosyaları buraya sürükle)'}</span>
                 </label>
 
-                {items.length  (
+                {items.length ? (
                     <>
                         <div className="gallery-toolbar">
                             <input
                                 type="text"
                                 className="gallery-search"
-                                placeholder="BaÅŸlÄ±ÄŸa gÃ¶re ara..."
+                                placeholder="Başlığa göre ara..."
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                             />
                             <label className="gallery-select-all">
                                 <input type="checkbox" checked={allSelected} onChange={toggleSelectAll} />
-                                <span>TÃ¼mÃ¼nÃ¼ SeÃ§</span>
+                                <span>Tümünü Seç</span>
                             </label>
-                            <span className="gallery-selected-count">{selectedCount  `${selectedCount} fotoÄŸraf seÃ§ildi` : ''}</span>
+                            <span className="gallery-selected-count">{selectedCount ? `${selectedCount} fotoğraf seçildi` : ''}</span>
                             <div className="gallery-bulk-actions">
                                 <button
                                     type="button"
@@ -306,7 +306,7 @@ const GalleryPage = () => {
                                     disabled={!selectedCount || bulkStatusBusy || deletingBulk}
                                     onClick={() => handleBulkStatus(1)}
                                 >
-                                    Aktife Ã‡Ä±kar
+                                    Aktife Çıkar
                                 </button>
                                 <button
                                     type="button"
@@ -322,61 +322,105 @@ const GalleryPage = () => {
                                     disabled={!selectedCount || deletingBulk}
                                     onClick={handleBulkDelete}
                                 >
-                                    {deletingBulk  'Siliniyor...' : 'SeÃ§ilenleri Sil'}
+                                    {deletingBulk ? 'Siliniyor...' : 'Seçilenleri Sil'}
                                 </button>
                             </div>
                         </div>
-                        {visibleItems.length  (
+
+                        {visibleItems.length ? (
                             <div className="gallery-grid">
-                                {visibleItems.map((item) => (
-                                    <div
-                                        key={item.id}
-                                        className={`gallery-tile${Number(item.status ? 1 : 0) === 1  '' : ' gallery-tile--passive'}${selectedIds.includes(item.id)  ' gallery-tile--selected' : ''}`}
-                                        draggable
-                                        onClick={() => navigate(`/admin/gallery/${item.id}`)}
-                                        onDragStart={(e) => {
-                                            if (e.target.closest('.gallery-check')) { e.preventDefault(); return; }
-                                            setDraggedId(item.id);
-                                        }}
-                                        onDragOver={(e) => e.preventDefault()}
-                                        onDrop={() => { moveItem(draggedId, item.id); setDraggedId(null); }}
-                                        onDragEnd={() => setDraggedId(null)}
-                                    >
-                                        <div className="gallery-tile__img">
-                                            <img src={photoSrc(item.image)} alt={item.title} />
-                                            <label className="gallery-check" onClick={(e) => e.stopPropagation()}>
-                                                <input type="checkbox" checked={selectedIds.includes(item.id)} onChange={() => toggleSelect(item.id)} />
-                                            </label>
-                                            <span className={`badge gallery-tile__badge ${Number(item.status ? 1 : 0) === 1  'badge-success' : ''}`}>
-                                                {Number(item.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
-                                            </span>
-                                            <div className="gallery-tile__actions">
-                                                <button type="button" className="gallery-tile__action" title="Dzenle" onClick={(e) => { e.stopPropagation(); navigate(`/admin/gallery/${item.id}`); }}><Pencil size={14} /></button>
-                                                <button type="button" className={`gallery-tile__action${Number(item.status ? 1 : 0) === 1  ' is-active' : ''}`} title={Number(item.status ? 1 : 0) === 1  'Pasife Al' : 'Aktife Al'} onClick={(e) => { e.stopPropagation(); handleToggleStatus(item); }}>{Number(item.status ? 1 : 0) === 1  <Eye size={14} /> : <EyeOff size={14} />}</button>
-                                                <button type="button" className="gallery-tile__delete" title="Sil" onClick={(e) => { e.stopPropagation(); handleDelete(item.id); }}><Trash2 size={14} /></button>
-                                            </div>
+                            {visibleItems.map((item) => (
+                                <div
+                                    key={item.id}
+                                    className={`gallery-tile${Number(item.status ?? 1) === 1 ? '' : ' gallery-tile--passive'}${selectedIds.includes(item.id) ? ' gallery-tile--selected' : ''}`}
+                                    draggable
+                                    onClick={() => navigate(`/admin/gallery/${item.id}`)}
+                                    onDragStart={(e) => {
+                                        if (e.target.closest('.gallery-check')) {
+                                            e.preventDefault();
+                                            return;
+                                        }
+                                        e.dataTransfer.setData('text/plain', String(item.id));
+                                    }}
+                                    onDragOver={(e) => e.preventDefault()}
+                                    onDrop={(e) => {
+                                        e.preventDefault();
+                                        moveItem(e.dataTransfer.getData('text/plain'), item.id);
+                                    }}
+                                >
+                                    <label className="gallery-check" onClick={(e) => e.stopPropagation()}>
+                                        <input
+                                            type="checkbox"
+                                            checked={selectedIds.includes(item.id)}
+                                            onChange={() => toggleSelect(item.id)}
+                                            onClick={(e) => e.stopPropagation()}
+                                            aria-label="Fotoğrafı seç"
+                                        />
+                                    </label>
+                                    <img
+                                        src={photoSrc(item.image)}
+                                        alt={item.title || ''}
+                                        title="Detayını görüntüle"
+                                    />
+                                    {item.title && <span className="gallery-tile__title">{item.title}</span>}
+                                    <div className="gallery-tile__overlay">
+                                        <button
+                                            type="button"
+                                            className={`badge badge-clickable ${Number(item.status ?? 1) === 1 ? 'badge-success' : ''}`}
+                                            title={Number(item.status ?? 1) === 1 ? 'Pasife al' : 'Aktife al'}
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                handleToggle(item);
+                                            }}
+                                        >
+                                            {Number(item.status ?? 1) === 1 ? 'Aktif' : 'Pasif'}
+                                        </button>
+                                        <div className="gallery-tile__actions">
+                                            <button
+                                                type="button"
+                                                className="gallery-tile__detail"
+                                                title="Detayına git"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    navigate(`/admin/gallery/${item.id}`);
+                                                }}
+                                            >
+                                                <Maximize2 size={14} />
+                                            </button>
+                                            <button
+                                                type="button"
+                                                className="gallery-tile__delete"
+                                                title="Sil"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    handleDelete(item.id);
+                                                }}
+                                            >
+                                                <Trash2 size={14} />
+                                            </button>
                                         </div>
                                     </div>
-                                ))}
+                                </div>
+                            ))}
                             </div>
                         ) : (
-                            <p className="field-hint" style={{ textAlign: 'center' }}>Aramanza uygun fotoraf bulunamad.</p>
+                            <p className="field-hint" style={{ textAlign: 'center' }}>Aramanıza uygun fotoğraf bulunamadı.</p>
                         )}
                     </>
                 ) : (
-                    <p className="field-hint" style={{ textAlign: 'center' }}>Henz fotoraf eklenmemi.</p>
+                    <p className="field-hint" style={{ textAlign: 'center' }}>Henüz fotoğraf eklenmemiş.</p>
                 )}
             </div>
 
-            <button type="button" className="trash-fab" title="Geri Dnm" aria-label="Geri dnm kutusunu a" onClick={openTrash}>
+            <button type="button" className="trash-fab" title="Geri Dönüşüm" aria-label="Geri dönüşüm kutusunu aç" onClick={openTrash}>
                 <Recycle size={20} />
             </button>
 
             <TrashModal
                 visible={showTrash}
-                title="Geri Dnm - Foto Galeri"
+                title="Geri Dönüşüm - Foto Galeri"
                 items={trashedItems}
-                getPrimary={(item) => item.title.trim() || 'Fotoraf'}
+                getPrimary={(item) => item.title?.trim() || 'Fotoğraf'}
                 getSecondary={() => 'Galeri'}
                 getThumbnail={(item) => item.image}
                 onClose={() => setShowTrash(false)}

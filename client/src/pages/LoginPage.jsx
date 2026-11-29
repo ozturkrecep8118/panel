@@ -32,7 +32,7 @@ const LoginPage = () => {
             setUser(user);
             navigate('/admin/dashboard');
         } catch (err) {
-            const message = err?.response?.data?.message || 'Giri┼ş ba┼şar─▒s─▒z oldu.';
+            const message = err?.response?.data?.message || 'Giriş başarısız oldu.';
             setError(message);
             toast.error(message);
         } finally {

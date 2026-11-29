@@ -12,7 +12,7 @@ import ChatWidget from './ChatWidget';
 import RightPanel from './RightPanel';
 
 const languageOptions = [
-    { value: 'tr', label: 'T?rk?e', flag: 'TR' },
+    { value: 'tr', label: 'Türkçe', flag: 'TR' },
     { value: 'en', label: 'English', flag: 'EN' }
 ];
 
@@ -230,8 +230,8 @@ const MainLayout = () => {
                         <button
                             type="button"
                             className="icon-btn"
-                            title="Sol bar─▒ daralt / geni┼şlet"
-                            aria-label="Sol bar─▒ daralt / geni┼şlet"
+                            title="Sol barı daralt / genişlet"
+                            aria-label="Sol barı daralt / genişlet"
                             onClick={() =>
                                 setSidebarMode((prev) =>
                                     prev === 'full' ? 'compact' : prev === 'compact' ? 'hidden' : 'full'
@@ -243,8 +243,8 @@ const MainLayout = () => {
                         <button
                             type="button"
                             className={`icon-btn${sidebarFixed ? ' active' : ''}`}
-                            title={sidebarFixed ? 'Sol bar─▒ sabitli─şi kald─▒r' : 'Sol bar─▒ sayfaya sabitle'}
-                            aria-label="Sol bar─▒ sabitle"
+                            title={sidebarFixed ? 'Sol barı sabitliği kaldır' : 'Sol barı sayfaya sabitle'}
+                            aria-label="Sol barı sabitle"
                             onClick={() => setSidebarFixed((prev) => !prev)}
                         >
                             {sidebarFixed ? <PinOff size={18} /> : <Pin size={18} />}
@@ -252,8 +252,8 @@ const MainLayout = () => {
                         <button
                             type="button"
                             className={`icon-btn${rightPanelOpen ? ' active' : ''}`}
-                            title="Sa─ş paneli a├ğ / kapat"
-                            aria-label="Sa─ş paneli a├ğ / kapat"
+                            title="Sağ paneli aç / kapat"
+                            aria-label="Sağ paneli aç / kapat"
                             onClick={() => setRightPanelOpen((prev) => !prev)}
                         >
                             <PanelRight size={18} />
@@ -295,7 +295,9 @@ const MainLayout = () => {
                             className="theme-toggle"
                             onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
                             aria-label="Toggle theme"
-                        >{theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}</button>
+                        >
+                            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+                        </button>
 
                         <div className="user-chip">
                             <img

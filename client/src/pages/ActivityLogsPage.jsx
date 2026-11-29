@@ -55,8 +55,8 @@ const ACTION_LABELS = {
 };
 
 const MODULE_LABELS = {
-    settings: 'Site Ayarlar?ı',
-    system: 'Sistem Ayarlar?ı',
+    settings: 'Site Ayarları',
+    system: 'Sistem Ayarları',
     users: 'Kullanıcılar',
     roles: 'Roller & Yetkiler',
     pages: 'Sayfalar',
@@ -137,7 +137,7 @@ const FIELD_LABELS = {
     show_in_menu: 'Menüde Göster',
     show_in_footer: 'Alt Bilgide Göster',
     translations: 'Çeviriler',
-    settings: 'Ayarlar?',
+    settings: 'Ayarlar',
     description: 'Açıklama',
     content: 'İçerik',
     name: 'Ad',

@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Trash2, Pencil, GripVertical, Eye, EyeOff, Recycle } from 'lucide-react';
 import api from '../services/api';
 import EmptyState from '../components/EmptyState';
@@ -37,7 +37,7 @@ const DepartmentsPage = () => {
     const departmentDirty = JSON.stringify(departmentForm) !== JSON.stringify(savedDepartmentForm);
 
     const sortedDepartments = (list) => [...list].sort((a, b) => (
-        Number(b.status ? 1 : 0) - Number(a.status ? 1 : 0)
+        Number(b.status ?? 1) - Number(a.status ?? 1)
         || a.sort_order - b.sort_order
         || a.id - b.id
     ));
@@ -74,19 +74,19 @@ const DepartmentsPage = () => {
 
         if (accountIntent) {
             if (!username || !role_id) {
-                window.alert('KullanÄ±cÄ± hesabÄ± iÃ§in kullanÄ±cÄ± adÄ± ve rol alanlarÄ±nÄ± doldurun.');
+                window.alert('Kullanıcı hesabı için kullanıcı adı ve rol alanlarını doldurun.');
                 return;
             }
             if (!hasLinkedUser && !password) {
-                window.alert('Yeni kullanÄ±cÄ± hesabÄ± oluÅŸturmak iÃ§in parola girmelisiniz.');
+                window.alert('Yeni kullanıcı hesabı oluşturmak için parola girmelisiniz.');
                 return;
             }
             if (password && password.length < 6) {
-                window.alert('Parola en az 6 karakter olmalÄ±dÄ±r.');
+                window.alert('Parola en az 6 karakter olmalıdır.');
                 return;
             }
             if (!hasLinkedUser && !contact_email) {
-                window.alert('KullanÄ±cÄ± hesabÄ± oluÅŸturmak iÃ§in e-posta alanÄ±nÄ± doldurun.');
+                window.alert('Kullanıcı hesabı oluşturmak için e-posta alanını doldurun.');
                 return;
             }
         }
@@ -114,7 +114,7 @@ const DepartmentsPage = () => {
             fetchData();
         } catch (error) {
             console.error('Department save failed:', error);
-            window.alert(error.response.data.message || 'Departman kaydedilirken bir hata oluÅŸtu.');
+            window.alert(error.response?.data?.message || 'Departman kaydedilirken bir hata oluştu.');
         }
     };
 
@@ -127,7 +127,7 @@ const DepartmentsPage = () => {
         username: department.user_username || '',
         password: '',
         role_id: String(department.user_role_id || ''),
-        status: department.status ? 1 : 0,
+        status: department.status ?? 1,
         sort_order: Number(department.sort_order) || 0
     });
 
@@ -141,10 +141,10 @@ const DepartmentsPage = () => {
 
     const handleDelete = async (id) => {
         const confirmed = await confirm({
-            title: 'DepartmanÄ± sil',
-            message: 'Departman Ã§Ã¶p kutusuna taÅŸÄ±nacak. Geri dÃ¶nÃ¼ÅŸÃ¼m kutusundan geri yÃ¼kleyebilirsiniz. Silmek istediÄŸinize emin misiniz',
+            title: 'Departmanı sil?',
+            message: 'Departman çöp kutusuna taşınacak. Geri dönüşüm kutusundan geri yükleyebilirsiniz. Silmek istediğinize emin misiniz?',
             confirmText: 'Sil',
-            cancelText: 'Ä°ptal',
+            cancelText: 'İptal',
             variant: 'danger'
         });
 
@@ -171,7 +171,7 @@ const DepartmentsPage = () => {
     };
 
     const handleStatusToggle = async (department) => {
-        const nextStatus = Number(department.status ? 1 : 0) === 1 ? 0 : 1;
+        const nextStatus = Number(department.status ?? 1) === 1 ? 0 : 1;
 
         try {
             const token = localStorage.getItem('authToken');
@@ -263,10 +263,10 @@ const DepartmentsPage = () => {
 
     const handlePurgeDepartment = async (department) => {
         const confirmed = await confirm({
-            title: 'KalÄ±cÄ± olarak sil',
-            message: `"${department.name}" departmanÄ± Ã§Ã¶p kutusundan kalÄ±cÄ± olarak silinecek. Bu iÅŸlem geri alÄ±namaz.`,
-            confirmText: 'KalÄ±cÄ± Sil',
-            cancelText: 'Ä°ptal',
+            title: 'Kalıcı olarak sil?',
+            message: `"${department.name}" departmanı çöp kutusundan kalıcı olarak silinecek. Bu işlem geri alınamaz.`,
+            confirmText: 'Kalıcı Sil',
+            cancelText: 'İptal',
             variant: 'danger'
         });
 
@@ -289,40 +289,40 @@ const DepartmentsPage = () => {
 
     return (
         <div className="page">
-            <h2>Departman YÃ¶netimi</h2>
+            <h2>Departman Yönetimi</h2>
 
             <form onSubmit={handleSubmit} className="dept-form-layout">
                 <div className="card">
-                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>{editingId  'DepartmanÄ± DÃ¼zenle' : 'Departman Ekle'}</h3>
+                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>{editingId ? 'Departmanı Düzenle' : 'Departman Ekle'}</h3>
                     <div className="dept-fields-grid">
                         <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                            <span>Åube *</span>
+                            <span>Şube *</span>
                             <select value={departmentForm.branch_id} onChange={(e) => setDepartmentForm({ ...departmentForm, branch_id: e.target.value })} required>
-                                <option value="">Åube SeÃ§</option>
+                                <option value="">Şube Seç</option>
                                 {branches.map((branch) => (
                                     <option key={branch.id} value={branch.id}>{branch.name}</option>
                                 ))}
                             </select>
                         </label>
                         <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                            <span>Departman AdÄ± *</span>
-                            <input placeholder="Ã–rn. Muhasebe" value={departmentForm.name} onChange={(e) => setDepartmentForm({ ...departmentForm, name: e.target.value })} required />
+                            <span>Departman Adı *</span>
+                            <input placeholder="Örn. Muhasebe" value={departmentForm.name} onChange={(e) => setDepartmentForm({ ...departmentForm, name: e.target.value })} required />
                         </label>
                         <TranslationInputs
-                            getValue={(code) => translations[code].name || ''}
+                            getValue={(code) => translations[code]?.name || ''}
                             onChange={(code, value) => setTranslations((prev) => ({ ...prev, [code]: { ...(prev[code] || {}), name: value } }))}
                         />
                         <label style={{ gridColumn: '1 / -1', display: 'flex', flexDirection: 'column', gap: 6 }}>
-                            <span>AÃ§Ä±klama</span>
-                            <input placeholder="KÄ±sa aÃ§Ä±klama" value={departmentForm.description} onChange={(e) => setDepartmentForm({ ...departmentForm, description: e.target.value })} />
+                            <span>Açıklama</span>
+                            <input placeholder="Kısa açıklama" value={departmentForm.description} onChange={(e) => setDepartmentForm({ ...departmentForm, description: e.target.value })} />
                         </label>
                         <TranslationInputs
-                            getValue={(code) => translations[code].description || ''}
+                            getValue={(code) => translations[code]?.description || ''}
                             onChange={(code, value) => setTranslations((prev) => ({ ...prev, [code]: { ...(prev[code] || {}), description: value } }))}
                         />
                         <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                             <span>Ad Soyad</span>
-                            <input placeholder="Yetkili kiÅŸi adÄ± soyadÄ±" value={departmentForm.contact_name} onChange={(e) => setDepartmentForm({ ...departmentForm, contact_name: e.target.value })} />
+                            <input placeholder="Yetkili kişi adı soyadı" value={departmentForm.contact_name} onChange={(e) => setDepartmentForm({ ...departmentForm, contact_name: e.target.value })} />
                         </label>
                         <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                             <span>E-posta</span>
@@ -332,23 +332,23 @@ const DepartmentsPage = () => {
                 </div>
 
                 <div className="card dept-card-user">
-                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>KullanÄ±cÄ± Bilgileri</h3>
+                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>Kullanıcı Bilgileri</h3>
                     <div className="dept-fields-grid dept-fields-grid--single">
                         <p className="form-section-hint">
-                            Bu alanlarÄ± doldurursanÄ±z departmana baÄŸlÄ±, panelde oturum aÃ§abilen gerÃ§ek bir kullanÄ±cÄ± hesabÄ± oluÅŸturulur.
-                            {hasLinkedUser && ' Bu departmana baÄŸlÄ± bir hesap zaten var; parolayÄ± boÅŸ bÄ±rakÄ±rsanÄ±z deÄŸiÅŸmez.'}
+                            Bu alanları doldurursanız departmana bağlı, panelde oturum açabilen gerçek bir kullanıcı hesabı oluşturulur.
+                            {hasLinkedUser && ' Bu departmana bağlı bir hesap zaten var; parolayı boş bırakırsanız değişmez.'}
                         </p>
                         <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                            <span>KullanÄ±cÄ± AdÄ±</span>
-                            <input placeholder="Ã–rn. muhasebe_user" autoComplete="off" value={departmentForm.username} onChange={(e) => setDepartmentForm({ ...departmentForm, username: e.target.value })} />
+                            <span>Kullanıcı Adı</span>
+                            <input placeholder="Örn. muhasebe_user" autoComplete="off" value={departmentForm.username} onChange={(e) => setDepartmentForm({ ...departmentForm, username: e.target.value })} />
                         </label>
                         <div className="dept-user-row">
                             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                                 <span>Parola</span>
                                 <div className="input-with-icon">
                                     <input
-                                        type={showPassword  'text' : 'password'}
-                                        placeholder={hasLinkedUser  'DeÄŸiÅŸtirmek iÃ§in yazÄ±n' : 'En az 6 karakter'}
+                                        type={showPassword ? 'text' : 'password'}
+                                        placeholder={hasLinkedUser ? 'Değiştirmek için yazın' : 'En az 6 karakter'}
                                         autoComplete="new-password"
                                         value={departmentForm.password}
                                         onChange={(e) => setDepartmentForm({ ...departmentForm, password: e.target.value })}
@@ -356,18 +356,18 @@ const DepartmentsPage = () => {
                                     <button
                                         type="button"
                                         className="input-icon-btn"
-                                        title={showPassword  'ParolayÄ± gizle' : 'ParolayÄ± gÃ¶ster'}
-                                        aria-label={showPassword  'ParolayÄ± gizle' : 'ParolayÄ± gÃ¶ster'}
+                                        title={showPassword ? 'Parolayı gizle' : 'Parolayı göster'}
+                                        aria-label={showPassword ? 'Parolayı gizle' : 'Parolayı göster'}
                                         onClick={() => setShowPassword((prev) => !prev)}
                                     >
-                                        {showPassword  <EyeOff size={16} /> : <Eye size={16} />}
+                                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                                     </button>
                                 </div>
                             </label>
                             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                                 <span>Rol</span>
                                 <select value={departmentForm.role_id} onChange={(e) => setDepartmentForm({ ...departmentForm, role_id: e.target.value })}>
-                                    <option value="">Rol SeÃ§</option>
+                                    <option value="">Rol Seç</option>
                                     {roles.map((role) => (
                                         <option key={role.id} value={role.id}>{role.name}</option>
                                     ))}
@@ -380,29 +380,29 @@ const DepartmentsPage = () => {
 
             <div className="card">
                 <h3>Departmanlar</h3>
-                {departments.length  (
+                {departments.length ? (
                     <div className="table-scroll">
                         <table className="departments-table">
                             <thead>
                                 <tr>
-                                    <th className="col-sort">SÄ±ra</th>
-                                    <th>Åube</th>
+                                    <th className="col-sort">Sıra</th>
+                                    <th>Şube</th>
                                     <th>Departman</th>
-                                    <th>AÃ§Ä±klama</th>
+                                    <th>Açıklama</th>
                                     <th>Yetkili</th>
-                                    <th>KullanÄ±cÄ±</th>
+                                    <th>Kullanıcı</th>
                                     <th className="text-center">Durum</th>
-                                    <th className="text-center col-actions">Ä°ÅŸlem</th>
+                                    <th className="text-center col-actions">İşlem</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {departments.map((department, index) => {
-                                    const branchName = branches.find((b) => b.id === department.branch_id).name || 'â€”';
+                                    const branchName = branches.find((b) => b.id === department.branch_id)?.name || '—';
                                     return (
                                         <tr
                                             key={department.id}
                                             draggable
-                                            className={draggedDepartmentId === department.id  'dragging' : ''}
+                                            className={draggedDepartmentId === department.id ? 'dragging' : ''}
                                             onDragStart={() => setDraggedDepartmentId(department.id)}
                                             onDragOver={(event) => event.preventDefault()}
                                             onDrop={() => {
@@ -419,7 +419,7 @@ const DepartmentsPage = () => {
                                                         min="1"
                                                         value={Number(department.sort_order) || index + 1}
                                                         onChange={(e) => handleManualSortChange(department.id, e.target.value)}
-                                                        aria-label={`${department.name} sÄ±rasÄ±`}
+                                                        aria-label={`${department.name} sırası`}
                                                     />
                                                 </div>
                                             </td>
@@ -427,31 +427,31 @@ const DepartmentsPage = () => {
                                             <td>
                                                 <div className="cell-main">{department.name}</div>
                                             </td>
-                                            <td>{department.description || 'â€”'}</td>
+                                            <td>{department.description || '—'}</td>
                                             <td>
-                                                <div className="cell-main">{department.contact_name || 'â€”'}</div>
+                                                <div className="cell-main">{department.contact_name || '—'}</div>
                                                 {department.contact_email && <div className="cell-sub">{department.contact_email}</div>}
                                             </td>
                                             <td>
-                                                <div className="cell-main">{department.user_username || 'â€”'}</div>
+                                                <div className="cell-main">{department.user_username || '—'}</div>
                                                 {department.user_role_name && <div className="cell-sub">{department.user_role_name}</div>}
                                             </td>
                                             <td className="text-center">
                                                 <button
                                                     type="button"
-                                                    className={`badge badge-clickable ${Number(department.status ? 1 : 0) === 1  'badge-success' : ''}`}
-                                                    title="Durumu deÄŸiÅŸtir"
-                                                    aria-label={`${department.name} durumunu deÄŸiÅŸtir`}
+                                                    className={`badge badge-clickable ${Number(department.status ?? 1) === 1 ? 'badge-success' : ''}`}
+                                                    title="Durumu değiştir"
+                                                    aria-label={`${department.name} durumunu değiştir`}
                                                     onClick={() => handleStatusToggle(department)}
                                                 >
-                                                    {Number(department.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
+                                                    {Number(department.status ?? 1) === 1 ? 'Aktif' : 'Pasif'}
                                                 </button>
                                             </td>
                                             <td className="text-center col-actions">
-                                                <button type="button" className="icon-action-btn" title="DÃ¼zenle" aria-label={`${department.name} departmanÄ±nÄ± dÃ¼zenle`} onClick={() => handleEdit(department)}>
+                                                <button type="button" className="icon-action-btn" title="Düzenle" aria-label={`${department.name} departmanını düzenle`} onClick={() => handleEdit(department)}>
                                                     <Pencil size={15} />
                                                 </button>
-                                                <button type="button" className="icon-action-btn danger" title="Sil" aria-label={`${department.name} departmanÄ±nÄ± sil`} onClick={() => handleDelete(department.id)}>
+                                                <button type="button" className="icon-action-btn danger" title="Sil" aria-label={`${department.name} departmanını sil`} onClick={() => handleDelete(department.id)}>
                                                     <Trash2 size={15} />
                                                 </button>
                                             </td>
@@ -462,29 +462,29 @@ const DepartmentsPage = () => {
                         </table>
                     </div>
                 ) : (
-                    <EmptyState title="KayÄ±t BulunamadÄ±" description="HenÃ¼z departman eklenmemiÅŸ." />
+                    <EmptyState title="Kayıt Bulunamadı" description="Henüz departman eklenmemiş." />
                 )}
             </div>
 
             {departmentDirty && (
                 <div className="floating-save-bar">
                     <div className="floating-save-bar__content">
-                        <span className="floating-save-bar__message">KaydedilmemiÅŸ deÄŸiÅŸiklikleriniz var</span>
+                        <span className="floating-save-bar__message">Kaydedilmemiş değişiklikleriniz var</span>
                         <div className="floating-save-bar__actions">
-                            <button type="button" className="btn btn-ghost" onClick={resetForm}>VazgeÃ§</button>
-                            <button type="button" className="btn" onClick={() => handleSubmit({ preventDefault: () => { } })}>DeÄŸiÅŸiklikleri Kaydet</button>
+                            <button type="button" className="btn btn-ghost" onClick={resetForm}>Vazgeç</button>
+                            <button type="button" className="btn" onClick={() => handleSubmit({ preventDefault: () => { } })}>Değişiklikleri Kaydet</button>
                         </div>
                     </div>
                 </div>
             )}
 
-            <button type="button" className="trash-fab" title="Geri DÃ¶nÃ¼ÅŸÃ¼m" aria-label="Geri dÃ¶nÃ¼ÅŸÃ¼m kutusunu aÃ§" onClick={openTrash}>
+            <button type="button" className="trash-fab" title="Geri Dönüşüm" aria-label="Geri dönüşüm kutusunu aç" onClick={openTrash}>
                 <Recycle size={20} />
             </button>
 
             <TrashModal
                 visible={showTrash}
-                title="Geri DÃ¶nÃ¼ÅŸÃ¼m - Departmanlar"
+                title="Geri Dönüşüm - Departmanlar"
                 items={trashedDepartments}
                 getSecondary={(item) => item.branch_name || ''}
                 onClose={() => setShowTrash(false)}
@@ -496,7 +496,3 @@ const DepartmentsPage = () => {
 };
 
 export default DepartmentsPage;
-
-
-
-

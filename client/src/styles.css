@@ -3235,7 +3235,7 @@ th {
     cursor: not-allowed;
 }
 
-/* ===== Chat zenginle┼ştirme ===== */
+/* ===== Chat zenginleştirme ===== */
 .chat-icon-btn {
     border: none;
     background: transparent;
@@ -3296,7 +3296,7 @@ th {
     color: var(--text-soft, #94a3b8);
 }
 
-/* Markdown i├ğerik */
+/* Markdown içerik */
 .chat-md {
     white-space: normal;
 }
@@ -3370,7 +3370,7 @@ html.dark .chat-code {
     background: rgba(2, 6, 23, 0.7);
 }
 
-/* Aksiyon butonlar─▒ */
+/* Aksiyon butonları */
 .chat-actions {
     display: flex;
     flex-wrap: wrap;
@@ -3399,7 +3399,7 @@ html.dark .chat-code {
     transform: translateY(-1px);
 }
 
-/* H─▒zl─▒ ├Âneri ├ğubu─şu */
+/* Hızlı öneri çubuğu */
 .chat-quickbar {
     display: flex;
     align-items: center;
@@ -3474,7 +3474,7 @@ html.dark .chat-code {
     cursor: not-allowed;
 }
 
-/* Bo┼ş durum */
+/* Boş durum */
 .chat-empty {
     flex: 1;
     display: flex;
@@ -3489,7 +3489,7 @@ html.dark .chat-code {
     opacity: 0.75;
 }
 
-/* Alt temizleme ├ğubu─şu */
+/* Alt temizleme çubuğu */
 .chat-footer {
     display: flex;
     align-items: center;
@@ -3779,7 +3779,7 @@ html.dark .chat-code {
     }
 }
 
-/* ---------- Dil & Mod´┐¢l Sihirbaz´┐¢ ---------- */
+/* ---------- Dil & Mod�l Sihirbaz� ---------- */
 
 .wizard-toolbar {
     display: flex;
@@ -4066,7 +4066,7 @@ html.dark .chat-code {
     margin-top: 18px;
 }
 
-/* ---------- Dil Y´┐¢netimi ---------- */
+/* ---------- Dil Y�netimi ---------- */
 
 .language-manager {
     display: grid;
@@ -4193,7 +4193,7 @@ html.dark .chat-code {
     color: var(--text);
 }
 
-/* ---------- ´┐¢eviri Alanlar´┐¢ ---------- */
+/* ---------- �eviri Alanlar� ---------- */
 
 .translation-field {
     display: flex;
@@ -4233,7 +4233,7 @@ html.dark .chat-code {
     resize: vertical;
 }
 
-/* ---------- Sistem Ayarlar´┐¢ ---------- */
+/* ---------- Sistem Ayarlar� ---------- */
 
 .system-grid {
     display: grid;
@@ -4356,7 +4356,7 @@ html.dark .chat-code {
     color: var(--text-soft);
 }
 
-/* ---------- ´┐¢´┐¢lem Kay´┐¢tlar´┐¢ ---------- */
+/* ---------- ��lem Kay�tlar� ---------- */
 
 .activity-filters {
     display: grid;
@@ -4553,7 +4553,7 @@ html.dark .chat-code {
     }
 }
 
-/* ===== Dil Y´┐¢netimi v2 ===== */
+/* ===== Dil Y�netimi v2 ===== */
 .language-list-card {
     padding: 18px !important;
 }
@@ -4633,7 +4633,7 @@ html.dark .chat-code {
     background: rgba(245, 158, 11, 0.08);
 }
 
-/* ===== ´┐¢´┐¢lem Kay´┐¢tlar´┐¢: tablo ba´┐¢´┐¢ + T´┐¢rk´┐¢e detaylar ===== */
+/* ===== ��lem Kay�tlar�: tablo ba�� + T�rk�e detaylar ===== */
 .activity-table-head {
     display: flex;
     align-items: center;
@@ -4695,7 +4695,7 @@ html.dark .chat-code {
     color: var(--text-soft);
 }
 
-/* ===== ´┐¢´┐¢lem Kay´┐¢tlar´┐¢ v2 tamamlama ===== */
+/* ===== ��lem Kay�tlar� v2 tamamlama ===== */
 .page-header-block {
     display: flex;
     flex-direction: column;
@@ -4841,7 +4841,7 @@ html.dark .chat-code {
     color: #fff;
 }
 
-/* ===== Sistem Ayarlar´┐¢ d´┐¢zeni ===== */
+/* ===== Sistem Ayarlar� d�zeni ===== */
 .system-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -8276,7 +8276,7 @@ html.dark .sig-side-btn { color: #cbd5e1; }
     white-space: nowrap;
 }
 
-/* ===== Roller & Yetkiler - g├Ârsel iyile┼ştirme ===== */
+/* ===== Roller & Yetkiler - görsel iyileştirme ===== */
 .role-perm-scroll {
     border: 1px solid #e2e8f0;
     border-radius: 12px;
@@ -8411,7 +8411,7 @@ html.dark .sig-side-btn { color: #cbd5e1; }
     cursor: pointer;
 }
 
-/* ===== Roller & Yetkiler - yap─▒land─▒r─▒labilir izin modeli + geli┼şmi┼ş ara├ğlar ===== */
+/* ===== Roller & Yetkiler - yapılandırılabilir izin modeli + gelişmiş araçlar ===== */
 .role-col-label {
     display: inline-flex;
     align-items: center;
@@ -8542,7 +8542,7 @@ html.dark .sig-side-btn { color: #cbd5e1; }
     align-items: center;
 }
 
-/* ===== Roller & Yetkiler - a├ğ─▒l─▒r men├╝ler ve d├╝zen ===== */
+/* ===== Roller & Yetkiler - açılır menüler ve düzen ===== */
 .role-list-head {
     display: flex;
     align-items: center;
@@ -8660,7 +8660,7 @@ html.dark .sig-side-btn { color: #cbd5e1; }
     padding: 7px 12px 7px 30px;
 }
 
-/* ===== Roller & Yetkiler - geli┼şmi┼ş istatistik, s─▒ralama, kopyalama ve geri al ===== */
+/* ===== Roller & Yetkiler - gelişmiş istatistik, sıralama, kopyalama ve geri al ===== */
 .role-stats {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -8835,7 +8835,7 @@ html.dark .sig-side-btn { color: #cbd5e1; }
     white-space: nowrap;
 }
 
-/* ===== Roller & Yetkiler - hero ba┼şl─▒k, avatar, geli┼şmi┼ş g├Âr├╝n├╝m ===== */
+/* ===== Roller & Yetkiler - hero başlık, avatar, gelişmiş görünüm ===== */
 .role-hero {
     display: flex;
     align-items: center;
@@ -9953,7 +9953,7 @@ html.dark .sig-side-btn { color: #cbd5e1; }
 .dashboard-alerts .pages-alert { margin-top: 0; }
 
 /* ==========================================================================
-   ─░├ğerik Mod├╝lleri (Content Modules) ÔÇö dinamik CRUD aray├╝z├╝
+   İçerik Modülleri (Content Modules) — dinamik CRUD arayüzü
    ========================================================================== */
 .cm-page { display: flex; flex-direction: column; gap: 18px; padding-bottom: 40px; }
 
@@ -10441,7 +10441,7 @@ html.dark .cm-lang-pick-menu { background: #0b1220; }
 .cm-color-swatch:hover { transform: scale(1.15); border-color: var(--primary); }
 .cm-color-swatch.active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
 
-/* ---- Basit i├ğerik sayfalar─▒ ---- */
+/* ---- Basit içerik sayfaları ---- */
 .cm-simple-layout { display: grid; grid-template-columns: 1fr 340px; gap: 16px; align-items: start; }
 .cm-simple-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
 .cm-preview-card { position: sticky; top: 16px; }
@@ -10998,7 +10998,7 @@ html.dark .chat-quick-menu { background: var(--panel, #1e293b); }
 html.dark .chat-quick-item:hover:not(:disabled) { background: rgba(148, 163, 184, 0.12); }
 html.dark .chat-copy-btn:hover { color: var(--primary); }
 
-/* ===== Sol bar g├Âstergeleri (geni┼ş / kompakt / gizli / sabit) ===== */
+/* ===== Sol bar göstergeleri (geniş / kompakt / gizli / sabit) ===== */
 .app-shell { --sidebar-w: 260px; }
 .app-shell.sidebar-mode-compact { --sidebar-w: 76px; }
 .app-shell.sidebar-mode-hidden { --sidebar-w: 0px; }
@@ -11117,7 +11117,7 @@ html.dark .chat-copy-btn:hover { color: var(--primary); }
     color: var(--primary);
 }
 
-/* ===== Sa─ş widget paneli ===== */
+/* ===== Sağ widget paneli ===== */
 .right-panel {
     width: 300px;
     min-width: 300px;
@@ -11446,7 +11446,7 @@ html.dark .chat-copy-btn:hover { color: var(--primary); }
     opacity: 0.8;
 }
 
-/* ===== ├ûzellik sat─▒rlar─▒ (toggle / buton) ===== */
+/* ===== Özellik satırları (toggle / buton) ===== */
 .rp-feature {
     display: flex;
     align-items: center;
@@ -11552,7 +11552,7 @@ html.dark .chat-copy-btn:hover { color: var(--primary); }
     color: var(--primary);
 }
 
-/* Tam y├╝kseklikteki aksiyon kartlar─▒ */
+/* Tam yükseklikteki aksiyon kartları */
 .rp-action {
     display: flex;
     align-items: center;
@@ -11617,12 +11617,12 @@ html.dark .chat-copy-btn:hover { color: var(--primary); }
     color: var(--text-soft);
 }
 
-/* Sa─ş panel a├ğ─▒kken sohbet konumunu sola kayd─▒r */
+/* Sağ panel açıkken sohbet konumunu sola kaydır */
 .right-panel-open .chat-launcher {
     right: calc(300px + 24px);
 }
 
-/* Dar ekranda sa─ş paneli gizle (topbar butonu ile a├ğ─▒labilir) */
+/* Dar ekranda sağ paneli gizle (topbar butonu ile açılabilir) */
 @media (max-width: 1280px) {
     .right-panel-open .chat-launcher {
         right: 24px;

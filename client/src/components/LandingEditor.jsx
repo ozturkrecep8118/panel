@@ -46,7 +46,7 @@ const FEATURE_ICONS = [
 ];
 
 const fallbackLanding = {
-    brand: { name: 'Admin', suffix: 'Panel', tagline: 'Y?netim Paneli' },
+    brand: { name: 'Admin', suffix: 'Panel', tagline: 'Yönetim Paneli' },
     hero: {
         badge: '',
         title: '',
@@ -220,7 +220,7 @@ const LandingEditor = () => {
                 { key_name: 'landing_content', key_value: JSON.stringify(landing), group_name: 'content' },
                 ...Object.entries(general).map(([key, value]) => ({
                     key_name: key,
-                    key_value: String(value ? ''),
+                    key_value: String(value ?? ''),
                     group_name: 'general'
                 }))
             ];
@@ -360,7 +360,7 @@ const LandingEditor = () => {
                     <div className="website-array">
                         {(hero.trust || []).map((item, index) => (
                             <div className="website-array-row" key={`trust-${index}`}>
-                                <input value={item.value ? ''} onChange={(e) => setArrayItem('hero.trust', index, 'value', e.target.value)} placeholder="Değer" />
+                                <input value={item.value ?? ''} onChange={(e) => setArrayItem('hero.trust', index, 'value', e.target.value)} placeholder="Değer" />
                                 <input value={item.suffix || ''} onChange={(e) => setArrayItem('hero.trust', index, 'suffix', e.target.value)} placeholder="Sonek" />
                                 <input value={item.label || ''} onChange={(e) => setArrayItem('hero.trust', index, 'label', e.target.value)} placeholder="Etiket" />
                                 {renderIconButton(() => removeArrayItem('hero.trust', index), 'Kaldır')}
@@ -380,10 +380,10 @@ const LandingEditor = () => {
                     <div className="website-array">
                         {stats.map((item, index) => (
                             <div className="website-array-row website-array-row--stat" key={`stat-${index}`}>
-                                <input value={item.value ? ''} onChange={(e) => setArrayItem('stats', index, 'value', e.target.value)} placeholder="Değer (örn. 42580)" />
+                                <input value={item.value ?? ''} onChange={(e) => setArrayItem('stats', index, 'value', e.target.value)} placeholder="Değer (örn. 42580)" />
                                 <input value={item.suffix || ''} onChange={(e) => setArrayItem('stats', index, 'suffix', e.target.value)} placeholder="Sonek (örn. +)" />
                                 <input value={item.label || ''} onChange={(e) => setArrayItem('stats', index, 'label', e.target.value)} placeholder="Etiket" />
-                                <input type="number" value={item.decimals ? 0} onChange={(e) => setArrayItem('stats', index, 'decimals', Number(e.target.value))} placeholder="Ondalık" />
+                                <input type="number" value={item.decimals ?? 0} onChange={(e) => setArrayItem('stats', index, 'decimals', Number(e.target.value))} placeholder="Ondalık" />
                                 {renderIconButton(() => removeArrayItem('stats', index), 'Kaldır')}
                             </div>
                         ))}

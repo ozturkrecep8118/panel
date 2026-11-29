@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'react-toastify';
 import { Eye, EyeOff, Image as ImageIcon, Mail, ShieldCheck } from 'lucide-react';
 import api from '../services/api';
@@ -24,7 +24,7 @@ const SYSTEM_SETTINGS_GROUP = 'system';
 const toBoolean = (value) => value === '1' || value === true || value === 'true';
 
 const stableStringify = (value) => {
-    if (value === null || typeof value !== 'object') return JSON.stringify(value  null);
+    if (value === null || typeof value !== 'object') return JSON.stringify(value ?? null);
     if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
     return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
 };
@@ -53,7 +53,7 @@ const SystemSettingsPage = () => {
                 });
 
                 const values = {};
-                (response.data.data.siteSettings || []).forEach((item) => {
+                (response.data?.data?.siteSettings || []).forEach((item) => {
                     values[item.key_name] = item.key_value;
                 });
 
@@ -67,7 +67,7 @@ const SystemSettingsPage = () => {
                     smtp_port: values.smtp_port || '',
                     smtp_username: '',
                     smtp_password: '',
-                    smtp_secure: values.smtp_secure === undefined  false : toBoolean(values.smtp_secure),
+                    smtp_secure: values.smtp_secure === undefined ? false : toBoolean(values.smtp_secure),
                     smtp_sender_name: values.smtp_sender_name || ''
                 };
 
@@ -119,7 +119,7 @@ const SystemSettingsPage = () => {
                 settings: Object.entries(form)
                     .filter(([keyName, keyValue]) => !(
                         (keyName === 'smtp_username' || keyName === 'smtp_password')
-                        && String(keyValue  '').trim() === ''
+                        && String(keyValue ?? '').trim() === ''
                     ))
                     .map(([keyName, keyValue]) => ({
                         key_name: keyName,
@@ -136,14 +136,14 @@ const SystemSettingsPage = () => {
             setShowSuccess(true);
         } catch (error) {
             console.error('System settings save failed:', error);
-            toast.error('Ayarlar kaydedilirken bir hata oluÅŸtu.');
+            toast.error('Ayarlar kaydedilirken bir hata oluştu.');
         } finally {
             setSaving(false);
         }
     };
 
     const renderToggleRow = (field, label, disabled = false, title) => (
-        <div className={`sys-toggle-row${disabled  ' disabled' : ''}`} title={title}>
+        <div className={`sys-toggle-row${disabled ? ' disabled' : ''}`} title={title}>
             <span>{label}</span>
             <button
                 type="button"
@@ -159,16 +159,16 @@ const SystemSettingsPage = () => {
 
     return (
         <div className="page">
-            <h2>Sistem AyarlarÄ±</h2>
+            <h2>Sistem Ayarları</h2>
 
-            {loading  (
-                <div className="card"><p>Ykleniyor...</p></div>
+            {loading ? (
+                <div className="card"><p>Yükleniyor...</p></div>
             ) : (
                 <>
                     <div className="card sys-card">
-                        <h4><ImageIcon size={16} /> VarsayÄ±lan GÃ¶rseller</h4>
+                        <h4><ImageIcon size={16} /> Varsayılan Görseller</h4>
                         <p className="field-hint">
-                            Ä°Ã§erikte resim bulunmadÄ±ÄŸÄ±nda sÄ±rasÄ±yla bu gÃ¶rseller gÃ¶sterilir.
+                            İçerikte resim bulunmadığında sırasıyla bu görseller gösterilir.
                         </p>
                         <div className="system-images">
                             {[1, 2].map((index) => {
@@ -179,19 +179,19 @@ const SystemSettingsPage = () => {
                                             <label className="upload-label">{index}. Resim</label>
                                             {form[field] && (
                                                 <div className="upload-action-row">
-                                                    <button type="button" className="upload-action upload-action--view" onClick={() => handleImageOpen(form[field])} aria-label={`${index}. resmi yeni sekmede aÃ§`}>â†—</button>
-                                                    <button type="button" className="upload-action upload-action--delete" onClick={() => updateField(field, '')} aria-label={`${index}. resmi sil`}>ğŸ—‘</button>
+                                                    <button type="button" className="upload-action upload-action--view" onClick={() => handleImageOpen(form[field])} aria-label={`${index}. resmi yeni sekmede aç`}>↗</button>
+                                                    <button type="button" className="upload-action upload-action--delete" onClick={() => updateField(field, '')} aria-label={`${index}. resmi sil`}>🗑</button>
                                                 </div>
                                             )}
                                         </div>
                                         <label className="upload-dropzone">
-                                            <input type="file" accept="image/*" onChange={(e) => handleImageUpload(field, e.target.files.[0])} />
-                                            <span className="upload-dropzone__icon">â‡ª</span>
-                                            <span>{form[field]  'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
+                                            <input type="file" accept="image/*" onChange={(e) => handleImageUpload(field, e.target.files?.[0])} />
+                                            <span className="upload-dropzone__icon">⇪</span>
+                                            <span>{form[field] ? 'Görseli değiştir' : 'Görsel yükle veya sürükle'}</span>
                                         </label>
                                         <div className="image-preview">
-                                            {form[field] 
-                                                <img src={form[field]} alt={`${index}. resim`} />
+                                            {form[field]
+                                                ? <img src={form[field]} alt={`${index}. resim`} />
                                                 : <span className="image-placeholder">{index}. Resim</span>}
                                         </div>
                                     </div>
@@ -227,7 +227,7 @@ const SystemSettingsPage = () => {
                         </div>
 
                         <div className="card sys-card">
-                            <h4><Mail size={16} /> SMTP Mail AyarlarÄ±</h4>
+                            <h4><Mail size={16} /> SMTP Mail Ayarları</h4>
                             <div className="sys-field-row">
                                 <label className="sys-field">
                                     <span>SMTP Sunucu Adresi</span>
@@ -251,20 +251,20 @@ const SystemSettingsPage = () => {
                             </div>
                             <div className="sys-field-row">
                                 <label className="sys-field">
-                                    <span>SMTP KullanÄ±cÄ± AdÄ±</span>
+                                    <span>SMTP Kullanıcı Adı</span>
                                     <input
                                         type="text"
                                         autoComplete="new-password"
                                         value={form.smtp_username}
                                         onChange={(e) => updateField('smtp_username', e.target.value)}
                                     />
-                                    <small className="smtp-keep-hint">BoÅŸ bÄ±rakÄ±lÄ±rsa kayÄ±tlÄ± kullanÄ±cÄ± adÄ± korunur</small>
+                                    <small className="smtp-keep-hint">Boş bırakılırsa kayıtlı kullanıcı adı korunur</small>
                                 </label>
                                 <label className="sys-field">
-                                    <span>SMTP Åifresi</span>
+                                    <span>SMTP Şifresi</span>
                                     <div className="password-input-wrap">
                                         <input
-                                            type={showSmtpPassword  'text' : 'password'}
+                                            type={showSmtpPassword ? 'text' : 'password'}
                                             autoComplete="new-password"
                                             value={form.smtp_password}
                                             onChange={(e) => updateField('smtp_password', e.target.value)}
@@ -273,18 +273,18 @@ const SystemSettingsPage = () => {
                                             type="button"
                                             className="password-toggle"
                                             onClick={() => setShowSmtpPassword((prev) => !prev)}
-                                            aria-label={showSmtpPassword  'Åifreyi gizle' : 'Åifreyi gÃ¶ster'}
+                                            aria-label={showSmtpPassword ? 'Şifreyi gizle' : 'Şifreyi göster'}
                                         >
-                                            {showSmtpPassword  <EyeOff size={15} /> : <Eye size={15} />}
+                                            {showSmtpPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                                         </button>
                                     </div>
-                                    <small className="smtp-keep-hint">BoÅŸ bÄ±rakÄ±lÄ±rsa kayÄ±tlÄ± ÅŸifre korunur</small>
+                                    <small className="smtp-keep-hint">Boş bırakılırsa kayıtlı şifre korunur</small>
                                 </label>
                             </div>
                             <div className="sys-field-row">
                                 {renderToggleRow('smtp_secure', 'SSL/TLS Kullan')}
                                 <label className="sys-field">
-                                    <span>GÃ¶nderen AdÄ±</span>
+                                    <span>Gönderen Adı</span>
                                     <input
                                         type="text"
                                         autoComplete="off"
@@ -310,6 +310,3 @@ const SystemSettingsPage = () => {
 };
 
 export default SystemSettingsPage;
-
-
-
