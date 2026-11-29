@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Trash2, Pencil, GripVertical, Building2, Plus, Minus, MapPin, Recycle } from 'lucide-react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -32,7 +32,7 @@ const initialBranch = {
 
 const splitList = (value = '') => {
     const parts = String(value).split(',').map((item) => item.trim()).filter(Boolean);
-    return parts.length  parts : [''];
+    return parts.length ? parts : [''];
 };
 
 const buildEmbedFromCoords = (lat, lng) => (
