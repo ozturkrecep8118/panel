@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
 import FloatingSaveBar from '../components/FloatingSaveBar';
@@ -175,8 +175,8 @@ const InvoiceInfoPage = () => {
                             <label className="upload-label">Kurum Logosu</label>
                         </div>
                         <div className="image-preview" style={{ minHeight: 120 }}>
-                            {siteLogos.logo_light  (
-                                <img src={siteLogos.logo_light} alt="Site logosu (ak zemin)" />
+                            {siteLogos.logo_light ? (
+                                <img src={siteLogos.logo_light} alt="Site logosu (açık zemin)" />
                             ) : (
                                 <span>Ã–nizleme yok</span>
                             )}
