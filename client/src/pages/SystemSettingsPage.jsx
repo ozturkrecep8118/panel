@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'react-toastify';
 import { Eye, EyeOff, Image as ImageIcon, Mail, ShieldCheck } from 'lucide-react';
 import api from '../services/api';
@@ -24,7 +24,7 @@ const SYSTEM_SETTINGS_GROUP = 'system';
 const toBoolean = (value) => value === '1' || value === true || value === 'true';
 
 const stableStringify = (value) => {
-    if (value === null || typeof value !== 'object') return JSON.stringify(value  null);
+    if (value === null || typeof value !== 'object') return JSON.stringify(value ?? null);
     if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
     return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
 };
