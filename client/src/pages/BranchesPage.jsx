@@ -510,7 +510,7 @@ const BranchesPage = () => {
 
             <div className="branch-layout">
                 <div className="card branch-main-card">
-                    <h3>{editingId  'Åubeyi DÃ¼zenle' : 'Åube Ekle'}</h3>
+                    <h3>{editingId ? 'Åubeyi DÃ¼zenle' : 'Åube Ekle'}</h3>
 
                     <div className="upload-box">
                         <div className="upload-box__header">
@@ -525,7 +525,7 @@ const BranchesPage = () => {
                         <label className="upload-dropzone">
                             <input ref={fileInputRef} type="file" accept="image/*" onChange={(e) => handleImageUpload(e.target.files.[0])} disabled={uploadingImage} />
                             <span className="upload-dropzone__icon">â‡ª</span>
-                            <span>{uploadingImage  'YÃ¼kleniyor...' : branchForm.image  'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
+                            <span>{uploadingImage  'YÃ¼kleniyor...' : branchForm.image ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                         </label>
                         <div className="image-preview branch-image-preview">
                             {branchForm.image  <img src={branchForm.image} alt="Åube gÃ¶rseli Ã¶nizleme" /> : <span>Ã–nizleme yok</span>}
@@ -610,13 +610,13 @@ const BranchesPage = () => {
                     <div className="map-actions-row">
                         {pickingLocation  (
                             <>
-                                <span className={`map-picking-hint${locationPicked  ' success' : ''}`}>
+                                <span className={`map-picking-hint${locationPicked ? ' success' : ''}`}>
                                     {locationPicked
                                          `Konum seildi  ${branchForm.lat}, ${branchForm.lng}  kaydedilmeye hazr`
                                         : 'Konumu semek iin haritada bir noktaya tklayn'}
                                 </span>
                                 <button type="button" className="map-select-btn" onClick={() => setPickingLocation(false)}>
-                                    {locationPicked  'Tamam' : 'Ä°ptal'}
+                                    {locationPicked ? 'Tamam' : 'Ä°ptal'}
                                 </button>
                             </>
                         ) : (
@@ -721,7 +721,7 @@ const BranchesPage = () => {
                                     <tr
                                         key={branch.id}
                                         draggable
-                                        className={draggedBranchId === branch.id  'dragging' : ''}
+                                        className={draggedBranchId === branch.id ? 'dragging' : ''}
                                         onDragStart={() => setDraggedBranchId(branch.id)}
                                         onDragOver={(event) => event.preventDefault()}
                                         onDrop={() => {
@@ -764,12 +764,12 @@ const BranchesPage = () => {
                                         <td className="text-center">
                                             <button
                                                 type="button"
-                                                className={`badge badge-clickable ${Number(branch.status ? 1 : 0) === 1  'badge-success' : ''}`}
+                                                className={`badge badge-clickable ${Number(branch.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
                                                 title="Durumu deÄŸiÅŸtir"
                                                 aria-label={`${branch.name} durumunu deÄŸiÅŸtir`}
                                                 onClick={() => handleStatusToggle(branch)}
                                             >
-                                                {Number(branch.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
+                                                {Number(branch.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
                                             </button>
                                         </td>
                                         <td className="text-center col-actions">
@@ -795,7 +795,7 @@ const BranchesPage = () => {
                     visible
                     onSave={() => handleSubmit()}
                     onDiscard={resetBranchForm}
-                    message={editingId  'DÃ¼zenlemeleriniz kaydedilmedi' : 'KaydedilmemiÅŸ deÄŸiÅŸiklikleriniz var'}
+                    message={editingId ? 'DÃ¼zenlemeleriniz kaydedilmedi' : 'KaydedilmemiÅŸ deÄŸiÅŸiklikleriniz var'}
                 />
             )}
 

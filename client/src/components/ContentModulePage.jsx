@@ -409,10 +409,10 @@ const ContentModulePage = ({ module }) => {
                                 <button
                                     type="button"
                                     key={i}
-                                    className={`cm-star${i < val  ' on' : ''}`}
+                                    className={`cm-star${i < val ? ' on' : ''}`}
                                     onClick={() => writeField(field, i + 1)}
                                 >
-                                    <Star size={22} fill={i < val  'currentColor' : 'none'} />
+                                    <Star size={22} fill={i < val ? 'currentColor' : 'none'} />
                                 </button>
                             );
                         })}
@@ -905,7 +905,7 @@ const ContentModulePage = ({ module }) => {
 
     const renderItemCard = (item, trash = false) => (
         <div
-            className={`cm-card${item.active  '' : ' cm-card--off'}${trash  ' cm-card--trash' : ''}${draggedItem.id === item.id  ' cm-card--dragging' : ''}${dragOverItem.id === item.id  ' cm-card--dragover' : ''}`}
+            className={`cm-card${item.active ? '' : ' cm-card--off'}${trash ? ' cm-card--trash' : ''}${draggedItem.id === item.id ? ' cm-card--dragging' : ''}${dragOverItem.id === item.id ? ' cm-card--dragover' : ''}`}
             key={item.id}
             draggable={!trash && canEdit}
             onDragStart={(e) => handleDragStart(e, item)}
@@ -919,7 +919,7 @@ const ContentModulePage = ({ module }) => {
                     <span className="cm-trash-badge"><Trash2 size={12} /> {t('pages.cmTrash')}</span>
                 ) : (
                     <>
-                        <label className={`cm-mini-toggle${item.active  ' on' : ''}`}>
+                        <label className={`cm-mini-toggle${item.active ? ' on' : ''}`}>
                             <input type="checkbox" checked={Boolean(item.active)} onChange={() => canEdit && toggleActive(item)} />
                             <span className="cm-mini-thumb" />
                         </label>
@@ -998,7 +998,7 @@ const ContentModulePage = ({ module }) => {
                             <button
                                 key={f}
                                 type="button"
-                                className={`cm-filter-chip${statusFilter === f  ' on' : ''}`}
+                                className={`cm-filter-chip${statusFilter === f ? ' on' : ''}`}
                                 onClick={() => setStatusFilter(f)}
                             >
                                 {t(`pages.${f === 'all'  'cmStatusAll' : f === 'active'  'cmStatusActive' : 'cmStatusInactive'}`)}
@@ -1021,7 +1021,7 @@ const ContentModulePage = ({ module }) => {
                                     { value: 'date', label: t('pages.cmSortDate') },
                                     { value: 'status', label: t('pages.cmSortStatus') }
                                 ].map((opt) => (
-                                    <button key={opt.value} type="button" className={`cm-sort-option${sortBy === opt.value  ' active' : ''}`} onClick={() => { setSortBy(opt.value); setShowSortMenu(false); }}>
+                                    <button key={opt.value} type="button" className={`cm-sort-option${sortBy === opt.value ? ' active' : ''}`} onClick={() => { setSortBy(opt.value); setShowSortMenu(false); }}>
                                         {opt.label}
                                     </button>
                                 ))}
@@ -1077,7 +1077,7 @@ const ContentModulePage = ({ module }) => {
                     <div className="cm-list">
                         {filtered.map((item) => (
                             <div
-                                className={`cm-row${item.active  '' : ' cm-row--off'}${draggedItem.id === item.id  ' cm-row--dragging' : ''}${dragOverItem.id === item.id  ' cm-row--dragover' : ''}`}
+                                className={`cm-row${item.active ? '' : ' cm-row--off'}${draggedItem.id === item.id ? ' cm-row--dragging' : ''}${dragOverItem.id === item.id ? ' cm-row--dragover' : ''}`}
                                 key={item.id}
                                 draggable={canEdit}
                                 onDragStart={(e) => handleDragStart(e, item)}
@@ -1099,7 +1099,7 @@ const ContentModulePage = ({ module }) => {
                                     <div className="cm-card-title">{item.title}</div>
                                     <div className="cm-card-snippet">{rowSnippet(item)}</div>
                                 </div>
-                                <span className={`cm-status${item.active  ' on' : ''}`}>{item.active  t('pages.cmActive') : t('pages.cmInactive')}</span>
+                                <span className={`cm-status${item.active ? ' on' : ''}`}>{item.active  t('pages.cmActive') : t('pages.cmInactive')}</span>
                                 <div className="cm-card-actions">
                                     <button type="button" className="cm-icon-btn" title="YukarÄ±" onClick={() => canEdit && move(item, -1)}><ArrowUp size={15} /></button>
                                     <button type="button" className="cm-icon-btn" title="AÅŸaÄŸÄ±" onClick={() => canEdit && move(item, 1)}><ArrowDown size={15} /></button>
@@ -1138,7 +1138,7 @@ const ContentModulePage = ({ module }) => {
                                         <div className="cm-field-group-title">{t(`pages.cmFieldGroup${groupKey.charAt(0).toUpperCase()}${groupKey.slice(1)}`)}</div>
                                         {groups[groupKey].map((field) => (
                                             showField(field) && (
-                                                <div className={`cm-field${fieldErrors[field.key]  ' cm-field--error' : ''}`} key={field.key}>
+                                                <div className={`cm-field${fieldErrors[field.key] ? ' cm-field--error' : ''}`} key={field.key}>
                                                     <div className="cm-field-head">
                                                         <label className="cm-field-label">
                                                             {t(`pages.${field.label}`)}
@@ -1212,14 +1212,14 @@ const ContentModulePage = ({ module }) => {
             {confirmDialog && (
                 <div className="cm-overlay cm-overlay--confirm" onClick={() => setConfirmDialog(null)}>
                     <div className="cm-confirm-dialog" onClick={(e) => e.stopPropagation()}>
-                        <div className={`cm-confirm-icon${confirmDialog.danger  ' danger' : ''}`}>
+                        <div className={`cm-confirm-icon${confirmDialog.danger ? ' danger' : ''}`}>
                             <AlertTriangle size={28} />
                         </div>
                         <h3 className="cm-confirm-title">{confirmDialog.title}</h3>
                         <p className="cm-confirm-message">{confirmDialog.message}</p>
                         <div className="cm-confirm-actions">
                             <button type="button" className="btn btn-ghost" onClick={() => setConfirmDialog(null)}>{t('common.cancel')}</button>
-                            <button type="button" className={`btn ${confirmDialog.danger  'btn-danger' : 'btn-primary'}`} onClick={() => { confirmDialog.onConfirm(); setConfirmDialog(null); }}>
+                            <button type="button" className={`btn ${confirmDialog.danger ? 'btn-danger' : 'btn-primary'}`} onClick={() => { confirmDialog.onConfirm(); setConfirmDialog(null); }}>
                                 {t('common.confirm')}
                             </button>
                         </div>

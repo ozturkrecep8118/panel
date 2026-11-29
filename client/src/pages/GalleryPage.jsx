@@ -164,7 +164,7 @@ const GalleryPage = () => {
                 { status },
                 getAuthHeaders()
             )));
-            toast.success(status === 1  'SeÃ§ilen fotoÄŸraflar aktife alÄ±ndÄ±.' : 'SeÃ§ilen fotoÄŸraflar pasife alÄ±ndÄ±.');
+            toast.success(status === 1 ? 'SeÃ§ilen fotoÄŸraflar aktife alÄ±ndÄ±.' : 'SeÃ§ilen fotoÄŸraflar pasife alÄ±ndÄ±.');
             setSelectedIds([]);
             loadData();
         } catch (error) {
@@ -260,7 +260,7 @@ const GalleryPage = () => {
 
             <div className="card">
                 <label
-                    className={`upload-dropzone gallery-dropzone${dragActive  ' drag-active' : ''}`}
+                    className={`upload-dropzone gallery-dropzone${dragActive ? ' drag-active' : ''}`}
                     onDragOver={(e) => {
                         e.preventDefault();
                         setDragActive(true);
@@ -281,7 +281,7 @@ const GalleryPage = () => {
                         disabled={uploading}
                     />
                     <span className="upload-dropzone__icon">â‡ª</span>
-                    <span>{uploading  'YÃ¼kleniyor...' : 'FotoÄŸraf yÃ¼kle (tÄ±kla veya dosyalarÄ± buraya sÃ¼rÃ¼kle)'}</span>
+                    <span>{uploading ? 'YÃ¼kleniyor...' : 'FotoÄŸraf yÃ¼kle (tÄ±kla veya dosyalarÄ± buraya sÃ¼rÃ¼kle)'}</span>
                 </label>
 
                 {items.length  (
@@ -322,7 +322,7 @@ const GalleryPage = () => {
                                     disabled={!selectedCount || deletingBulk}
                                     onClick={handleBulkDelete}
                                 >
-                                    {deletingBulk  'Siliniyor...' : 'SeÃ§ilenleri Sil'}
+                                    {deletingBulk ? 'Siliniyor...' : 'SeÃ§ilenleri Sil'}
                                 </button>
                             </div>
                         </div>
@@ -331,7 +331,7 @@ const GalleryPage = () => {
                                 {visibleItems.map((item) => (
                                     <div
                                         key={item.id}
-                                        className={`gallery-tile${Number(item.status ? 1 : 0) === 1  '' : ' gallery-tile--passive'}${selectedIds.includes(item.id)  ' gallery-tile--selected' : ''}`}
+                                        className={`gallery-tile${Number(item.status ? 1 : 0) === 1 ? '' : ' gallery-tile--passive'}${selectedIds.includes(item.id) ? ' gallery-tile--selected' : ''}`}
                                         draggable
                                         onClick={() => navigate(`/admin/gallery/${item.id}`)}
                                         onDragStart={(e) => {
@@ -347,12 +347,12 @@ const GalleryPage = () => {
                                             <label className="gallery-check" onClick={(e) => e.stopPropagation()}>
                                                 <input type="checkbox" checked={selectedIds.includes(item.id)} onChange={() => toggleSelect(item.id)} />
                                             </label>
-                                            <span className={`badge gallery-tile__badge ${Number(item.status ? 1 : 0) === 1  'badge-success' : ''}`}>
-                                                {Number(item.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
+                                            <span className={`badge gallery-tile__badge ${Number(item.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}>
+                                                {Number(item.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
                                             </span>
                                             <div className="gallery-tile__actions">
                                                 <button type="button" className="gallery-tile__action" title="Dzenle" onClick={(e) => { e.stopPropagation(); navigate(`/admin/gallery/${item.id}`); }}><Pencil size={14} /></button>
-                                                <button type="button" className={`gallery-tile__action${Number(item.status ? 1 : 0) === 1  ' is-active' : ''}`} title={Number(item.status ? 1 : 0) === 1  'Pasife Al' : 'Aktife Al'} onClick={(e) => { e.stopPropagation(); handleToggleStatus(item); }}>{Number(item.status ? 1 : 0) === 1  <Eye size={14} /> : <EyeOff size={14} />}</button>
+                                                <button type="button" className={`gallery-tile__action${Number(item.status ? 1 : 0) === 1 ? ' is-active' : ''}`} title={Number(item.status ? 1 : 0) === 1 ? 'Pasife Al' : 'Aktife Al'} onClick={(e) => { e.stopPropagation(); handleToggleStatus(item); }}>{Number(item.status ? 1 : 0) === 1  <Eye size={14} /> : <EyeOff size={14} />}</button>
                                                 <button type="button" className="gallery-tile__delete" title="Sil" onClick={(e) => { e.stopPropagation(); handleDelete(item.id); }}><Trash2 size={14} /></button>
                                             </div>
                                         </div>

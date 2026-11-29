@@ -284,7 +284,7 @@ const SlidersPage = () => {
 
             <form onSubmit={handleSubmit} className="dept-form-layout">
                 <div className="card">
-                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>{editingId  'KaydÄ± DÃ¼zenle' : 'Yeni KayÄ±t Ekle'}</h3>
+                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>{editingId ? 'KaydÄ± DÃ¼zenle' : 'Yeni KayÄ±t Ekle'}</h3>
                     <div className="dept-fields-grid dept-fields-grid--single">
                         <div className="sp-form-row">
                             <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -330,7 +330,7 @@ const SlidersPage = () => {
                                 <label className="upload-dropzone">
                                     <input ref={webFileRef} type="file" accept="image/*" onChange={(e) => handleImageUpload('web_image', e.target.files.[0])} disabled={uploadingField === 'web_image'} />
                                     <span className="upload-dropzone__icon">â‡ª</span>
-                                    <span>{uploadingField === 'web_image'  'YÃ¼kleniyor...' : form.web_image  'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
+                                    <span>{uploadingField === 'web_image'  'YÃ¼kleniyor...' : form.web_image ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                 </label>
                                 <div className="image-preview slider-image-preview">
                                     {form.web_image  <img src={form.web_image} alt="Web gÃ¶rseli Ã¶nizleme" /> : <span>Ã–nizleme yok</span>}
@@ -350,7 +350,7 @@ const SlidersPage = () => {
                                 <label className="upload-dropzone">
                                     <input ref={mobileFileRef} type="file" accept="image/*" onChange={(e) => handleImageUpload('mobile_image', e.target.files.[0])} disabled={uploadingField === 'mobile_image'} />
                                     <span className="upload-dropzone__icon">â‡ª</span>
-                                    <span>{uploadingField === 'mobile_image'  'YÃ¼kleniyor...' : form.mobile_image  'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
+                                    <span>{uploadingField === 'mobile_image'  'YÃ¼kleniyor...' : form.mobile_image ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                 </label>
                                 <div className="image-preview slider-image-preview">
                                     {form.mobile_image  <img src={form.mobile_image} alt="Mobil gÃ¶rseli Ã¶nizleme" /> : <span>Ã–nizleme yok</span>}
@@ -415,7 +415,7 @@ const SlidersPage = () => {
 
                     {form.type === 'slider'  (
                         <div
-                            className={`sp-slider${previewImage  '' : ' sp-empty'}${device === 'mobile'  ' sp-mobile' : ''}`}
+                            className={`sp-slider${previewImage ? '' : ' sp-empty'}${device === 'mobile'  ' sp-mobile' : ''}`}
                             style={previewImage  { backgroundImage: `url(${previewImage})` } : undefined}
                         >
                             <div className="sp-overlay">
@@ -429,7 +429,7 @@ const SlidersPage = () => {
                         </div>
                     ) : (
                         <div
-                            className={`sp-banner${previewImage  '' : ' sp-empty'}${device === 'mobile'  ' sp-mobile' : ''}`}
+                            className={`sp-banner${previewImage ? '' : ' sp-empty'}${device === 'mobile'  ' sp-mobile' : ''}`}
                             style={previewImage  { backgroundImage: `url(${previewImage})` } : undefined}
                         >
                             <div className="sp-overlay sp-overlay--banner">
@@ -513,12 +513,12 @@ const SlidersPage = () => {
                                         <td className="text-center">
                                             <button
                                                 type="button"
-                                                className={`badge badge-clickable ${Number(item.status ? 1 : 0) === 1  'badge-success' : ''}`}
+                                                className={`badge badge-clickable ${Number(item.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
                                                 title="Durumu deÄŸiÅŸtir"
                                                 aria-label={`${item.title} durumunu deÄŸiÅŸtir`}
                                                 onClick={() => handleStatusToggle(item)}
                                             >
-                                                {Number(item.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
+                                                {Number(item.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
                                             </button>
                                         </td>
                                         <td className="text-center col-actions">
@@ -546,7 +546,7 @@ const SlidersPage = () => {
                         <div className="floating-save-bar__actions">
                             <button type="button" className="btn btn-ghost" onClick={() => setForm(savedForm)}>VazgeÃ§</button>
                             <button type="button" className="btn" onClick={() => handleSubmit()} disabled={saving}>
-                                {saving  'Kaydediliyor...' : 'DeÄŸiÅŸiklikleri Kaydet'}
+                                {saving ? 'Kaydediliyor...' : 'DeÄŸiÅŸiklikleri Kaydet'}
                             </button>
                         </div>
                     </div>

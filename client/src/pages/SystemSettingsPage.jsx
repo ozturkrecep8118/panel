@@ -143,7 +143,7 @@ const SystemSettingsPage = () => {
     };
 
     const renderToggleRow = (field, label, disabled = false, title) => (
-        <div className={`sys-toggle-row${disabled  ' disabled' : ''}`} title={title}>
+        <div className={`sys-toggle-row${disabled ? ' disabled' : ''}`} title={title}>
             <span>{label}</span>
             <button
                 type="button"
@@ -187,7 +187,7 @@ const SystemSettingsPage = () => {
                                         <label className="upload-dropzone">
                                             <input type="file" accept="image/*" onChange={(e) => handleImageUpload(field, e.target.files.[0])} />
                                             <span className="upload-dropzone__icon">â‡ª</span>
-                                            <span>{form[field]  'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
+                                            <span>{form[field] ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                                         </label>
                                         <div className="image-preview">
                                             {form[field] 
@@ -264,7 +264,7 @@ const SystemSettingsPage = () => {
                                     <span>SMTP Åifresi</span>
                                     <div className="password-input-wrap">
                                         <input
-                                            type={showSmtpPassword  'text' : 'password'}
+                                            type={showSmtpPassword ? 'text' : 'password'}
                                             autoComplete="new-password"
                                             value={form.smtp_password}
                                             onChange={(e) => updateField('smtp_password', e.target.value)}
@@ -273,7 +273,7 @@ const SystemSettingsPage = () => {
                                             type="button"
                                             className="password-toggle"
                                             onClick={() => setShowSmtpPassword((prev) => !prev)}
-                                            aria-label={showSmtpPassword  'Åifreyi gizle' : 'Åifreyi gÃ¶ster'}
+                                            aria-label={showSmtpPassword ? 'Åifreyi gizle' : 'Åifreyi gÃ¶ster'}
                                         >
                                             {showSmtpPassword  <EyeOff size={15} /> : <Eye size={15} />}
                                         </button>

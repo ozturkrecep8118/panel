@@ -315,9 +315,9 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
         <>
             <button
                 type="button"
-                className={`chat-launcher${open  ' open' : ''}`}
+                className={`chat-launcher${open ? ' open' : ''}`}
                 title="Ã–ztÃ¼rk AI"
-                aria-label={open  'Ã–ztÃ¼rk AI sohbetini kapat' : 'Ã–ztÃ¼rk AI sohbetini aÃ§'}
+                aria-label={open ? 'Ã–ztÃ¼rk AI sohbetini kapat' : 'Ã–ztÃ¼rk AI sohbetini aÃ§'}
                 onClick={() => setOpen((prev) => !prev)}
             >
                 {open  <X size={22} /> : <Bot size={24} />}
@@ -388,7 +388,7 @@ const ChatWidget = ({ open: openProp, onOpenChange }) => {
                                             onClick={() => copyMessage(message)}
                                         >
                                             {copiedId === message.id  <Check size={12} /> : <Copy size={12} />}
-                                            <span>{copiedId === message.id  'KopyalandÄ±' : 'Kopyala'}</span>
+                                            <span>{copiedId === message.id ? 'KopyalandÄ±' : 'Kopyala'}</span>
                                         </button>
                                     )}
                                     {message.time && <span className="chat-time">{message.time}</span>}

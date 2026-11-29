@@ -437,10 +437,10 @@ const readCookie = (key) => {
                                 <button
                                     type="button"
                                     key={i}
-                                    className={`cm-star${i < val  ' on' : ''}`}
+                                    className={`cm-star${i < val ? ' on' : ''}`}
                                     onClick={() => set(f.key, i + 1)}
                                 >
-                                    <Star size={22} fill={i < val  'currentColor' : 'none'} />
+                                    <Star size={22} fill={i < val ? 'currentColor' : 'none'} />
                                 </button>
                             );
                         })}
@@ -536,10 +536,10 @@ const readCookie = (key) => {
                 <div className="cm-simple-card">
                     <div className="cm-simple-panel">
                         <div className="cm-simple-status">
-                            <span className={`cm-big-badge${data.active  ' on' : ''}`}>
+                            <span className={`cm-big-badge${data.active ? ' on' : ''}`}>
                                 {data.active  t('common.active') : t('common.inactive')}
                             </span>
-                            <label className={`cm-hero-switch${data.active  ' on' : ''}`}>
+                            <label className={`cm-hero-switch${data.active ? ' on' : ''}`}>
                                 <input type="checkbox" checked={Boolean(data.active)} onChange={(e) => set('active', e.target.checked)} />
                                 <span className="cm-hero-thumb" />
                             </label>
@@ -559,7 +559,7 @@ const readCookie = (key) => {
                                 <div className="cm-field-group" key={groupKey}>
                                     <div className="cm-field-group-title">{t(`pages.cmFieldGroup${groupKey.charAt(0).toUpperCase()}${groupKey.slice(1)}`)}</div>
                                     {groups[groupKey].map((f) => (
-                                        <div className={`cm-field${fieldErrors[f.key]  ' cm-field--error' : ''}`} key={f.key}>
+                                        <div className={`cm-field${fieldErrors[f.key] ? ' cm-field--error' : ''}`} key={f.key}>
                                             <label className="cm-field-label">
                                                 {t(`pages.${f.label}`)}
                                                 {f.trans && <span className="cm-trans-badge"><Languages size={11} /> {t('common.multiLang')}</span>}
@@ -607,7 +607,7 @@ const readCookie = (key) => {
                                         <div className="cm-gt-widget-list">
                                             {gtPreviewLangs.map((l) => (
                                                 <div
-                                                    className={`cm-gt-widget-lang${String(l.code).toLowerCase() === gtPageLang  ' current' : ''}`}
+                                                    className={`cm-gt-widget-lang${String(l.code).toLowerCase() === gtPageLang ? ' current' : ''}`}
                                                     key={l.code}
                                                 >
                                                     <Flag lang={l.code} size="sm" />

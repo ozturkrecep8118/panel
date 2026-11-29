@@ -370,7 +370,7 @@ const BankAccountsPage = () => {
 
             <div className="branch-layout" style={{ marginBottom: 24 }}>
                 <div className="card branch-main-card">
-                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>{editingId  'HesabÄ± DÃ¼zenle' : 'Yeni Banka HesabÄ±'}</h3>
+                    <h3 style={{ textAlign: 'center', marginBottom: 18 }}>{editingId ? 'HesabÄ± DÃ¼zenle' : 'Yeni Banka HesabÄ±'}</h3>
                     <form
                         onSubmit={handleSubmit}
                         style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 16, width: '100%' }}
@@ -453,14 +453,14 @@ const BankAccountsPage = () => {
                                         onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                                     />
                                 )}
-                                <span className={`bcp-bank${previewBank  '' : ' bcp-empty'}`}>{previewBank || 'Banka AdÄ±'}</span>
+                                <span className={`bcp-bank${previewBank ? '' : ' bcp-empty'}`}>{previewBank || 'Banka AdÄ±'}</span>
                             </div>
                             <span className="bcp-currency">{form.currency}</span>
                         </div>
 
                         <div>
                             <div className="bcp-label">Hesap NumarasÄ±</div>
-                            <div className={`bcp-number${previewAccount  '' : ' bcp-empty'}`}>
+                            <div className={`bcp-number${previewAccount ? '' : ' bcp-empty'}`}>
                                 {previewAccount || maskPattern(currentAccLen)}
                             </div>
                         </div>
@@ -468,7 +468,7 @@ const BankAccountsPage = () => {
                         <div className="bcp-row">
                             <div style={{ minWidth: 0 }}>
                                 <div className="bcp-label">Hesap Sahibi</div>
-                                <div className={`bcp-holder${previewHolder  '' : ' bcp-empty'}`}>{previewHolder || 'Ad Soyad / Ãœnvan'}</div>
+                                <div className={`bcp-holder${previewHolder ? '' : ' bcp-empty'}`}>{previewHolder || 'Ad Soyad / Ãœnvan'}</div>
                             </div>
                             {(form.swift.trim() || form.branch_name.trim()) && (
                                 <div style={{ textAlign: 'right' }}>
@@ -492,14 +492,14 @@ const BankAccountsPage = () => {
                     <div className="iban-copy-row">
                         <div style={{ minWidth: 0 }}>
                             <span className="iban-copy-title">IBAN</span>
-                            <div className={`iban-copy-value${previewIban  '' : ' iban-copy-empty'}`}>
+                            <div className={`iban-copy-value${previewIban ? '' : ' iban-copy-empty'}`}>
                                 {previewIban || 'TRâ€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢'}
                             </div>
                         </div>
                         {previewIban && (
                             <button type="button" className="map-select-btn" onClick={handleCopyIban}>
                                 <Copy size={14} />
-                                {copiedIban  'KopyalandÄ±' : 'Kopyala'}
+                                {copiedIban ? 'KopyalandÄ±' : 'Kopyala'}
                             </button>
                         )}
                     </div>
@@ -527,7 +527,7 @@ const BankAccountsPage = () => {
                                     <tr
                                         key={account.id}
                                         draggable
-                                        className={draggedAccountId === account.id  'dragging' : ''}
+                                        className={draggedAccountId === account.id ? 'dragging' : ''}
                                         onDragStart={() => setDraggedAccountId(account.id)}
                                         onDragOver={(event) => event.preventDefault()}
                                         onDrop={() => {
@@ -563,12 +563,12 @@ const BankAccountsPage = () => {
                                         <td className="text-center">
                                             <button
                                                 type="button"
-                                                className={`badge badge-clickable ${Number(account.status ? 1 : 0) === 1  'badge-success' : ''}`}
+                                                className={`badge badge-clickable ${Number(account.status ? 1 : 0) === 1 ? 'badge-success' : ''}`}
                                                 title="Durumu deÄŸiÅŸtir"
                                                 aria-label={`${account.bank_name} durumunu deÄŸiÅŸtir`}
                                                 onClick={() => handleStatusToggle(account)}
                                             >
-                                                {Number(account.status ? 1 : 0) === 1  'Aktif' : 'Pasif'}
+                                                {Number(account.status ? 1 : 0) === 1 ? 'Aktif' : 'Pasif'}
                                             </button>
                                         </td>
                                         <td className="text-center col-actions">
