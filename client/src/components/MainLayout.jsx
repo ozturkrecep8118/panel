@@ -230,8 +230,8 @@ const MainLayout = () => {
                         <button
                             type="button"
                             className="icon-btn"
-                            title="Sol bar─▒ daralt / geni┼şlet"
-                            aria-label="Sol bar─▒ daralt / geni┼şlet"
+                            title="Sol bar daralt / geni┼şlet"
+                            aria-label="Sol bar daralt / geni┼şlet"
                             onClick={() =>
                                 setSidebarMode((prev) =>
                                     prev === 'full' ? 'compact' : prev === 'compact' ? 'hidden' : 'full'
@@ -243,8 +243,8 @@ const MainLayout = () => {
                         <button
                             type="button"
                             className={`icon-btn${sidebarFixed ? ' active' : ''}`}
-                            title={sidebarFixed ? 'Sol bar─▒ sabitli─şi kald─▒r' : 'Sol bar─▒ sayfaya sabitle'}
-                            aria-label="Sol bar─▒ sabitle"
+                            title={sidebarFixed ? 'Sol bar sabitli─şi kaldr' : 'Sol bar sayfaya sabitle'}
+                            aria-label="Sol bar sabitle"
                             onClick={() => setSidebarFixed((prev) => !prev)}
                         >
                             {sidebarFixed ? <PinOff size={18} /> : <Pin size={18} />}

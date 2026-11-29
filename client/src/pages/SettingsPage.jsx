@@ -361,9 +361,9 @@ const SettingsPage = () => {
 
     const tabLabelMap = useMemo(() => ({
         site: 'Site Bilgileri',
-        social: 'Sosyal Medya Hesaplar─▒',
-        forms: 'Form Ayarlar─▒',
-        custom: '├ûzel Kod Alanlar─▒'
+        social: 'Sosyal Medya Hesaplar',
+        forms: 'Form Ayarlar',
+        custom: '├ûzel Kod Alanlar'
     }), []);
 
     const handleGeneralSave = async () => {
@@ -551,8 +551,8 @@ const SettingsPage = () => {
 
     const handleDeleteSocial = async (id) => {
         const confirmed = await confirm({
-            title: 'Sosyal medya kayd─▒n─▒ sil?',
-            message: 'Bu i┼şlem geri al─▒namaz. Kayd─▒ silmek istedi─şinize emin misiniz?',
+            title: 'Sosyal medya kaydn sil?',
+            message: 'Bu i┼şlem geri alnamaz. Kayd silmek istedi─şinize emin misiniz?',
             confirmText: 'Sil',
             cancelText: '─░ptal',
             variant: 'danger'
@@ -683,7 +683,7 @@ const SettingsPage = () => {
                     sender_name: 'CORK Admin'
                 },
                 {
-                    form_name: '─░nsan Kaynaklar─▒ Formu',
+                    form_name: '─░nsan Kaynaklar Formu',
                     form_code: 'hr_form',
                     to_email: formMailConfig.hr_form || '',
                     cc: '',
@@ -757,7 +757,7 @@ const SettingsPage = () => {
     return (
         <div className="page settings-page">
             <div className="page-header-row">
-                <h2 className="page-title">Site Ayarlar─▒</h2>
+                <h2 className="page-title">Site Ayarları</h2>
             </div>
 
             {loading ? (
@@ -838,7 +838,7 @@ const SettingsPage = () => {
                                             {parseKeywords(general.keywords).map((keyword) => (
                                                 <span key={keyword} className="keyword-chip">
                                                     {keyword}
-                                                    <button type="button" onClick={() => removeKeywordTag(keyword)} aria-label={`${keyword} etiketini kald─▒r`}>├ù</button>
+                                                    <button type="button" onClick={() => removeKeywordTag(keyword)} aria-label={`${keyword} etiketini kaldr`}>├ù</button>
                                                 </span>
                                             ))}
                                         </div>
@@ -858,12 +858,12 @@ const SettingsPage = () => {
                                         </div>
 
                                         <div className="toggle-row">
-                                            <span className="toggle-label">Bak─▒m Modu</span>
+                                            <span className="toggle-label">Bakm Modu</span>
                                             <button
                                                 type="button"
                                                 className={`toggle-switch ${general.maintenance_mode ? 'on' : ''}`}
                                                 onClick={() => setGeneral((prev) => ({ ...prev, maintenance_mode: !prev.maintenance_mode }))}
-                                                aria-label="Bak─▒m modu durumunu de─şi┼ştir"
+                                                aria-label="Bakm modu durumunu de─şi┼ştir"
                                             >
                                                 <span className="toggle-thumb" />
                                             </button>
@@ -909,7 +909,7 @@ const SettingsPage = () => {
                                             </label>
                                         </div>
                                         <label>
-                                            <span>Yaz─▒ Tipi (Font Family)</span>
+                                            <span>Yaz Tipi (Font Family)</span>
                                             <input
                                                 type="text"
                                                 value={general.font_family ?? ''}
@@ -917,7 +917,7 @@ const SettingsPage = () => {
                                                 onChange={(e) => setGeneral((prev) => ({ ...prev, font_family: e.target.value }))}
                                             />
                                             <p className="field-hint">
-                                CSS font-family de─şeri yaz─▒n. ├ûrnek: Poppins, Georgia, "Segoe UI", sans-serif
+                                CSS font-family de─şeri yazn. ├ûrnek: Poppins, Georgia, "Segoe UI", sans-serif
                                             </p>
                                         </label>
                                     </div>
@@ -927,11 +927,11 @@ const SettingsPage = () => {
                                 <div className="logo-upload-panel">
                                     <div className="upload-box">
                                         <div className="upload-box__header">
-                                            <label className="upload-label">A├ğ─▒k Zemin Logo</label>
+                                            <label className="upload-label">A├ğk Zemin Logo</label>
                                             {general.logo_light && (
                                                 <div className="upload-action-row">
-                                                    <button type="button" className="upload-action upload-action--view" onClick={() => handleImageOpen(general.logo_light)} aria-label="A├ğ─▒k zemin logosunu yeni sekmede a├ğ">Ôåù</button>
-                                                    <button type="button" className="upload-action upload-action--delete" onClick={() => handleImageRemove('logo_light')} aria-label="A├ğ─▒k zemin logosunu sil">­şùæ</button>
+                                                    <button type="button" className="upload-action upload-action--view" onClick={() => handleImageOpen(general.logo_light)} aria-label="A├ğk zemin logosunu yeni sekmede a├ğ">Ôåù</button>
+                                                    <button type="button" className="upload-action upload-action--delete" onClick={() => handleImageRemove('logo_light')} aria-label="A├ğk zemin logosunu sil">­şùæ</button>
                                                 </div>
                                             )}
                                         </div>
@@ -941,7 +941,7 @@ const SettingsPage = () => {
                                             <span>{general.logo_light ? 'G├Ârseli de─şi┼ştir' : 'G├Ârsel y├╝kle veya s├╝r├╝kle'}</span>
                                         </label>
                                         <div className="image-preview">
-                                            {general.logo_light ? <img src={resolveAssetUrl(general.logo_light)} alt="A├ğ─▒k zemin logo" /> : <span>├ûnizleme yok</span>}
+                                            {general.logo_light ? <img src={resolveAssetUrl(general.logo_light)} alt="A├ğk zemin logo" /> : <span>├ûnizleme yok</span>}
                                         </div>
                                     </div>
 
@@ -970,8 +970,8 @@ const SettingsPage = () => {
                                             <label className="upload-label">Favicon</label>
                                             {general.favicon && (
                                                 <div className="upload-action-row">
-                                                    <button type="button" className="upload-action upload-action--view" onClick={() => handleImageOpen(general.favicon)} aria-label="Favicon'─▒ yeni sekmede a├ğ">Ôåù</button>
-                                                    <button type="button" className="upload-action upload-action--delete" onClick={() => handleImageRemove('favicon')} aria-label="Favicon'─▒ sil">­şùæ</button>
+                                                    <button type="button" className="upload-action upload-action--view" onClick={() => handleImageOpen(general.favicon)} aria-label="Favicon' yeni sekmede a├ğ">Ôåù</button>
+                                                    <button type="button" className="upload-action upload-action--delete" onClick={() => handleImageRemove('favicon')} aria-label="Favicon' sil">­şùæ</button>
                                                 </div>
                                             )}
                                         </div>
@@ -1032,7 +1032,7 @@ const SettingsPage = () => {
                                                             setDraggedSocialId(null);
                                                         }}
                                                     >
-                                                        <button type="button" className="social-row-handle" aria-label="S├╝r├╝kle ve ta┼ş─▒">
+                                                        <button type="button" className="social-row-handle" aria-label="S├╝r├╝kle ve ta┼ş">
                                                             <GripVertical size={16} />
                                                         </button>
 
@@ -1066,7 +1066,7 @@ const SettingsPage = () => {
                                                             type="button"
                                                             className="social-row-delete"
                                                             onClick={() => handleDeleteSocial(item.id)}
-                                                            aria-label={`${item.platform || 'Sosyal medya'} hesab─▒n─▒ sil`}
+                                                            aria-label={`${item.platform || 'Sosyal medya'} hesabn sil`}
                                                         >
                                                             <Trash2 size={15} />
                                                         </button>
@@ -1078,7 +1078,7 @@ const SettingsPage = () => {
 
                                     <div className="social-manager-panel social-manager-panel--form">
                                         <div className="social-manager-header">
-                                            <h3>Yeni Sosyal Medya Hesab─▒ Ekle</h3>
+                                            <h3>Yeni Sosyal Medya Hesab Ekle</h3>
                                         </div>
 
                                         <div className="social-form-block">
@@ -1122,7 +1122,7 @@ const SettingsPage = () => {
                                                 )}
                                             </div>
 
-                                            <label className="social-form-label">Kullan─▒c─▒ Ad─▒ / Profil Linki</label>
+                                            <label className="social-form-label">Kullanc Ad / Profil Linki</label>
                                             <input
                                                 type="text"
                                                 value={socialFormValue}
@@ -1136,7 +1136,7 @@ const SettingsPage = () => {
                                                 onClick={handleAddSocialAccount}
                                             >
                                                 <Plus size={15} />
-                                                Hesab─▒ Ekle
+                                                Hesab Ekle
                                             </button>
                                         </div>
                                     </div>
@@ -1164,7 +1164,7 @@ const SettingsPage = () => {
 
                                     <div className="form-mail-card">
                                         <label className="mail-field">
-                                            <span>─░nsan Kaynaklar─▒ Formu E-posta Adresleri</span>
+                                            <span>─░nsan Kaynaklar Formu E-posta Adresleri</span>
                                             <div className="mail-input-wrap">
                                                 <span className="mail-input-icon"><Mail size={15} /></span>
                                                 <input
@@ -1194,7 +1194,7 @@ const SettingsPage = () => {
                                 </div>
 
                                 <p className="form-mail-note">
-                                    Sitenizde bulunan formlar─▒n bir kopyas─▒ yukar─▒da belirtilen mail adreslerine g├Ânderilecektir. Virg├╝l ile ay─▒rarak birden fazla mail adresi girebilirsiniz. (├ûrn: info@site.com, destek@site.com)
+                                    Sitenizde bulunan formlarn bir kopyas yukarda belirtilen mail adreslerine g├Ânderilecektir. Virg├╝l ile ayrarak birden fazla mail adresi girebilirsiniz. (├ûrn: info@site.com, destek@site.com)
                                 </p>
                             </div>
                         )}
@@ -1210,7 +1210,7 @@ const SettingsPage = () => {
                                     />
                                 </label>
                                 <label>
-                                    <span>Site Sonu ├ûzel Kod Alan─▒</span>
+                                    <span>Site Sonu ├ûzel Kod Alan</span>
                                     <textarea
                                         rows={8}
                                         value={customCode.footer_custom_code}
