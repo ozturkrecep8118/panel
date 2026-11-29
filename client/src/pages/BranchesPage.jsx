@@ -219,7 +219,7 @@ const BranchesPage = () => {
     const updateListEntry = (field, index, value) => {
         setBranchForm((prev) => ({
             ...prev,
-            [field]: prev[field].map((item, i) => (i === index  value : item))
+            [field]: prev[field].map((item, i) => (i === index ? value : item))
         }));
     };
 
@@ -345,7 +345,7 @@ const BranchesPage = () => {
                 map_code: branchForm.map_code,
                 lat: branchForm.lat === ''  null : Number(branchForm.lat),
                 lng: branchForm.lng === ''  null : Number(branchForm.lng),
-                status: Number(branchForm.status) === 0  0 : 1,
+                status: Number(branchForm.status) === 0 ? 0 : 1,
                 translations
             };
 
@@ -528,7 +528,7 @@ const BranchesPage = () => {
                             <span>{uploadingImage  'YÃ¼kleniyor...' : branchForm.image ? 'GÃ¶rseli deÄŸiÅŸtir' : 'GÃ¶rsel yÃ¼kle veya sÃ¼rÃ¼kle'}</span>
                         </label>
                         <div className="image-preview branch-image-preview">
-                            {branchForm.image  <img src={branchForm.image} alt="Åube gÃ¶rseli Ã¶nizleme" /> : <span>Ã–nizleme yok</span>}
+                            {branchForm.image ? <img src={branchForm.image} alt="Åube gÃ¶rseli Ã¶nizleme" /> : <span>Ã–nizleme yok</span>}
                         </div>
                     </div>
 
@@ -641,7 +641,7 @@ const BranchesPage = () => {
                                 lng={branchForm.lng}
                                 onPick={handleMapPick}
                             />
-                        ) : mapPreviewSrc  (
+                        ) : mapPreviewSrc ? (
                             <div className="map-preview-box">
                                 <iframe src={mapPreviewSrc} title="Harita Ã¶nizleme" loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" />
                             </div>
@@ -745,7 +745,7 @@ const BranchesPage = () => {
                                         <td>
                                             <div className="branch-name-cell">
                                                 <span className="social-row-icon branch-row-icon">
-                                                    {branch.image  <img src={branch.image} alt="" /> : <Building2 size={17} />}
+                                                    {branch.image ? <img src={branch.image} alt="" /> : <Building2 size={17} />}
                                                 </span>
                                                 <strong>{branch.name}</strong>
                                             </div>
@@ -759,7 +759,7 @@ const BranchesPage = () => {
                                             <div className="cell-sub">{branch.email || 'â€”'}</div>
                                         </td>
                                         <td>
-                                            {(branch.opening_hours || branch.closing_hours)  `${branch.opening_hours || '--:--'} - ${branch.closing_hours || '--:--'}` : 'â€”'}
+                                            {(branch.opening_hours || branch.closing_hours) ? `${branch.opening_hours || '--:--'} - ${branch.closing_hours || '--:--'}` : 'â€”'}
                                         </td>
                                         <td className="text-center">
                                             <button

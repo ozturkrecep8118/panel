@@ -26,7 +26,7 @@ const GalleryPhotoDetailPage = () => {
     const [lines, setLines] = useState({ left: 8, right: 92, top: 8, bottom: 92 });
 
     const bustedImage = photo.image
-         photo.image + (cacheBust  `${photo.image.includes('')  '&' : ''}v=${cacheBust}` : '')
+         photo.image + (cacheBust ? `${photo.image.includes('?') ? '&' : '?'}v=${cacheBust}` : '')
         : '';
 
     useEffect(() => {
@@ -409,7 +409,7 @@ const GalleryPhotoDetailPage = () => {
                     <div className="gallery-resize-panel">
                         <h4><Scaling size={15} /> BoyutlandÄ±r</h4>
                         <p className="gallery-detail-meta" style={{ textAlign: 'left' }}>
-                            Mevcut boyut: {natural  `${natural.w}  ${natural.h} px` : '...'}
+                            Mevcut boyut: {natural ? `${natural.w}  ${natural.h} px` : '...'}
                         </p>
                         <label>
                             <span>GeniÅŸlik (px)</span>

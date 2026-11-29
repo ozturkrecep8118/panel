@@ -67,7 +67,7 @@ const SystemSettingsPage = () => {
                     smtp_port: values.smtp_port || '',
                     smtp_username: '',
                     smtp_password: '',
-                    smtp_secure: values.smtp_secure === undefined  false : toBoolean(values.smtp_secure),
+                    smtp_secure: values.smtp_secure === undefined ? false : toBoolean(values.smtp_secure),
                     smtp_sender_name: values.smtp_sender_name || ''
                 };
 
@@ -119,7 +119,7 @@ const SystemSettingsPage = () => {
                 settings: Object.entries(form)
                     .filter(([keyName, keyValue]) => !(
                         (keyName === 'smtp_username' || keyName === 'smtp_password')
-                        && String(keyValue  '').trim() === ''
+                        && String(keyValue ?? '').trim() === ''
                     ))
                     .map(([keyName, keyValue]) => ({
                         key_name: keyName,
@@ -275,7 +275,7 @@ const SystemSettingsPage = () => {
                                             onClick={() => setShowSmtpPassword((prev) => !prev)}
                                             aria-label={showSmtpPassword ? 'Åifreyi gizle' : 'Åifreyi gÃ¶ster'}
                                         >
-                                            {showSmtpPassword  <EyeOff size={15} /> : <Eye size={15} />}
+                                            {showSmtpPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                                         </button>
                                     </div>
                                     <small className="smtp-keep-hint">BoÅŸ bÄ±rakÄ±lÄ±rsa kayÄ±tlÄ± ÅŸifre korunur</small>
