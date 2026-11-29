@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Trash2, Pencil, GripVertical, Eye, EyeOff, Recycle } from 'lucide-react';
 import api from '../services/api';
 import EmptyState from '../components/EmptyState';
@@ -360,7 +360,7 @@ const DepartmentsPage = () => {
                                         aria-label={showPassword ? 'ParolayÄ± gizle' : 'ParolayÄ± gÃ¶ster'}
                                         onClick={() => setShowPassword((prev) => !prev)}
                                     >
-                                        {showPassword  <EyeOff size={16} /> : <Eye size={16} />}
+                                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                                     </button>
                                 </div>
                             </label>
